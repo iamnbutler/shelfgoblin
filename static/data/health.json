@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T16:59:26.376Z",
+  "generatedAt": "2026-11-30T21:29:19.850Z",
   "definitions": {
     "completeness": "Data presence, not bibliography completeness: equal weight for source-description, original-summary, extracted-metadata, jev-assessment, audio-edition, audio-date, narrator, runtime, cover-asset, reader-sample. Stale or unverified retained values can earn presence credit; corrupt unusable values cannot.",
     "evidenceQuality": "Current evidence/review checks, never a rating of a book: equal weight for source-description, reviewed-metadata, audio-verified, audio-date, cover-observation, reader-adequacy, reader-traits, reader-observation, source-freshness. Only present/current checks earn credit. No model confidence is converted into a quality score.",
@@ -22,8 +22,8 @@
     "confirmedAudioWorks": 515,
     "verifiedAudioDates": 512,
     "coverAssets": 192,
-    "reviewedMetadata": 83,
-    "adequateReaderSamples": 34,
+    "reviewedMetadata": 82,
+    "adequateReaderSamples": 35,
     "meanCompleteness": 82,
     "meanEvidenceQuality": 44
   },
@@ -5492,10 +5492,10 @@
         "explanation": "54/63 equally weighted checks across all 6 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
-        "percent": 52,
-        "earned": 29,
+        "percent": 48,
+        "earned": 27,
         "possible": 56,
-        "explanation": "29/56 equally weighted checks across all 6 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
+        "explanation": "27/56 equally weighted checks across all 6 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
       },
       "checks": [
         {
@@ -5511,9 +5511,9 @@
         {
           "id": "original-summary",
           "label": "Original summary",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 works are present/current; 0 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "5/6 works are present/current; 0 missing, 0 unknown, 1 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -5521,9 +5521,9 @@
         {
           "id": "extracted-metadata",
           "label": "Extracted metadata",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 works are present/current; 0 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "5/6 works are present/current; 0 missing, 0 unknown, 1 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -5533,7 +5533,7 @@
           "label": "Reviewed metadata",
           "status": "missing",
           "available": true,
-          "explanation": "1/6 works are present/current; 5 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "0/6 works are present/current; 5 missing, 0 unknown, 1 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -5541,9 +5541,9 @@
         {
           "id": "jev-assessment",
           "label": "Jev metadata assessment",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 works are present/current; 0 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "5/6 works are present/current; 0 missing, 0 unknown, 1 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -5673,7 +5673,7 @@
           "label": "Source checks",
           "status": "present",
           "available": true,
-          "explanation": "14/14 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-ascension/",
           "observedAt": "2026-11-29T16:58:56.286Z",
           "dueAt": "2026-12-06T16:58:56.286Z"
@@ -5681,31 +5681,31 @@
         {
           "id": "series-summary",
           "label": "Series original summary",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An original synopsis is retained in a source-bound editorial review.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
-          "observedAt": "2026-09-19T04:24:13.795Z",
+          "explanation": "A summary is retained but no current extraction or source-bound review establishes it for this evidence.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": "2026-09-19T03:42:22.915Z",
           "dueAt": null
         },
         {
           "id": "series-extracted-metadata",
           "label": "Series extracted metadata",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An immutable extraction supports the current editorial review. A model-only change does not require another purchase.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
+          "explanation": "Retained extraction settings or source inputs no longer match. Inspect cached evidence before planning another model call.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
           "observedAt": "2026-09-19T03:42:22.915Z",
           "dueAt": null
         },
         {
           "id": "series-reviewed-metadata",
           "label": "Series reviewed metadata",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An editorial review binds the exact evidence, contributing URLs, taxonomy, and immutable extraction receipt. An empty approved feature list is valid.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
-          "observedAt": "2026-09-19T04:24:13.795Z",
+          "explanation": "A previous review no longer resolves against the current evidence, source URLs, taxonomy, or retained receipt.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": null,
           "dueAt": null
         },
         {
@@ -5721,9 +5721,29 @@
       ],
       "issues": [
         {
+          "code": "original-summary:stale",
+          "status": "stale",
+          "message": "Original summary: 1/6 works are stale."
+        },
+        {
+          "code": "extracted-metadata:stale",
+          "status": "stale",
+          "message": "Extracted metadata: 1/6 works are stale."
+        },
+        {
           "code": "reviewed-metadata:missing",
           "status": "missing",
           "message": "Reviewed metadata: 5/6 works are missing."
+        },
+        {
+          "code": "reviewed-metadata:stale",
+          "status": "stale",
+          "message": "Reviewed metadata: 1/6 works are stale."
+        },
+        {
+          "code": "jev-assessment:stale",
+          "status": "stale",
+          "message": "Jev metadata assessment: 1/6 works are stale."
         },
         {
           "code": "cover-asset:missing",
@@ -5771,6 +5791,21 @@
           "message": "Publishable reader context: 1/6 works are unknown."
         },
         {
+          "code": "series-summary",
+          "status": "stale",
+          "message": "A summary is retained but no current extraction or source-bound review establishes it for this evidence."
+        },
+        {
+          "code": "series-extracted-metadata",
+          "status": "stale",
+          "message": "Retained extraction settings or source inputs no longer match. Inspect cached evidence before planning another model call."
+        },
+        {
+          "code": "series-reviewed-metadata",
+          "status": "stale",
+          "message": "A previous review no longer resolves against the current evidence, source URLs, taxonomy, or retained receipt."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -5799,6 +5834,13 @@
           "checkedAt": "2026-11-29T16:58:56.286Z",
           "fetchedAt": "2026-11-29T16:58:56.286Z",
           "nextCheckAt": "2026-12-06T16:58:56.286Z"
+        },
+        {
+          "url": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "status": "present",
+          "checkedAt": "2026-11-30T21:28:58.208Z",
+          "fetchedAt": "2026-11-30T21:28:58.208Z",
+          "nextCheckAt": "2027-02-28T21:28:58.208Z"
         },
         {
           "url": "https://api.audible.com/1.0/catalog/products/177424800X",
@@ -13992,16 +14034,16 @@
       "knownWorks": 12,
       "confirmedAudioWorks": 12,
       "completeness": {
-        "percent": 85,
-        "earned": 105,
+        "percent": 86,
+        "earned": 106,
         "possible": 123,
-        "explanation": "105/123 equally weighted checks across all 12 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
+        "explanation": "106/123 equally weighted checks across all 12 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
-        "percent": 48,
-        "earned": 53,
+        "percent": 46,
+        "earned": 51,
         "possible": 110,
-        "explanation": "53/110 equally weighted checks across all 12 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
+        "explanation": "51/110 equally weighted checks across all 12 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
       },
       "checks": [
         {
@@ -14139,7 +14181,7 @@
           "label": "Usable reader comments",
           "status": "missing",
           "available": true,
-          "explanation": "5/12 works are present/current; 7 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "6/12 works are present/current; 6 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -14149,7 +14191,7 @@
           "label": "Reader sample adequacy",
           "status": "missing",
           "available": true,
-          "explanation": "5/12 works are present/current; 7 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "6/12 works are present/current; 6 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -14159,7 +14201,7 @@
           "label": "Current reader traits",
           "status": "missing",
           "available": true,
-          "explanation": "5/12 works are present/current; 7 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "3/12 works are present/current; 7 missing, 0 unknown, 2 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -14169,7 +14211,7 @@
           "label": "Publishable reader context",
           "status": "missing",
           "available": true,
-          "explanation": "1/12 works are present/current; 7 missing, 0 unknown, 4 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "0/12 works are present/current; 7 missing, 1 unknown, 4 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -14249,12 +14291,12 @@
         {
           "code": "reader-sample:missing",
           "status": "missing",
-          "message": "Usable reader comments: 7/12 works are missing."
+          "message": "Usable reader comments: 6/12 works are missing."
         },
         {
           "code": "reader-adequacy:missing",
           "status": "missing",
-          "message": "Reader sample adequacy: 7/12 works are missing."
+          "message": "Reader sample adequacy: 6/12 works are missing."
         },
         {
           "code": "reader-traits:missing",
@@ -14262,9 +14304,19 @@
           "message": "Current reader traits: 7/12 works are missing."
         },
         {
+          "code": "reader-traits:stale",
+          "status": "stale",
+          "message": "Current reader traits: 2/12 works are stale."
+        },
+        {
           "code": "reader-observation:missing",
           "status": "missing",
           "message": "Publishable reader context: 7/12 works are missing."
+        },
+        {
+          "code": "reader-observation:unknown",
+          "status": "unknown",
+          "message": "Publishable reader context: 1/12 works are unknown."
         },
         {
           "code": "reader-observation:stale",
@@ -24638,12 +24690,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "stale",
+          "status": "present",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://sarahlinauthor.blogspot.com/p/street-cultivation.html",
-          "observedAt": "2026-11-21T16:12:36.457Z",
-          "dueAt": "2026-11-28T16:12:36.457Z"
+          "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://api.audible.com/1.0/catalog/products/1541438299",
+          "observedAt": "2026-09-19T04:55:31.767Z",
+          "dueAt": "2026-12-18T04:55:31.767Z"
         },
         {
           "id": "series-summary",
@@ -24733,11 +24785,6 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
-          "code": "source-freshness",
-          "status": "stale",
-          "message": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
-        },
-        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -24771,10 +24818,10 @@
         },
         {
           "url": "https://sarahlinauthor.blogspot.com/p/street-cultivation.html",
-          "status": "stale",
-          "checkedAt": "2026-11-21T16:12:36.457Z",
-          "fetchedAt": "2026-11-21T16:12:36.457Z",
-          "nextCheckAt": "2026-11-28T16:12:36.457Z"
+          "status": "present",
+          "checkedAt": "2026-11-30T21:28:58.129Z",
+          "fetchedAt": "2026-11-30T21:28:58.129Z",
+          "nextCheckAt": "2026-12-07T21:28:58.129Z"
         }
       ]
     },
@@ -33130,12 +33177,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "stale",
+          "status": "present",
           "available": true,
-          "explanation": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://sarahlinauthor.blogspot.com/p/the-weirkey-chronicles.html",
-          "observedAt": "2026-11-21T16:12:34.479Z",
-          "dueAt": "2026-11-28T16:12:34.479Z"
+          "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B09NF763LH",
+          "observedAt": "2026-09-19T04:55:24.121Z",
+          "dueAt": "2026-12-18T04:55:24.121Z"
         },
         {
           "id": "series-summary",
@@ -33220,11 +33267,6 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
-          "code": "source-freshness",
-          "status": "stale",
-          "message": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
-        },
-        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -33279,10 +33321,10 @@
         },
         {
           "url": "https://sarahlinauthor.blogspot.com/p/the-weirkey-chronicles.html",
-          "status": "stale",
-          "checkedAt": "2026-11-21T16:12:34.479Z",
-          "fetchedAt": "2026-11-21T16:12:34.479Z",
-          "nextCheckAt": "2026-11-28T16:12:34.479Z"
+          "status": "present",
+          "checkedAt": "2026-11-30T21:28:56.538Z",
+          "fetchedAt": "2026-11-30T21:28:56.538Z",
+          "nextCheckAt": "2026-12-07T21:28:56.538Z"
         }
       ]
     },
@@ -56097,7 +56139,8 @@
       "title": "Sufficiently Advanced Magic",
       "author": "Andrew Rowe",
       "formats": [
-        "audiobook"
+        "audiobook",
+        "ebook"
       ],
       "publicationStatus": "released",
       "completeness": {
@@ -56107,10 +56150,10 @@
         "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 67,
-        "earned": 6,
+        "percent": 56,
+        "earned": 5,
         "possible": 9,
-        "explanation": "6/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "5/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -56119,47 +56162,47 @@
           "status": "present",
           "available": true,
           "explanation": "At least 100 characters of attributable description are retained privately. Length alone does not establish factual or literary quality.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
-          "observedAt": "2026-09-19T03:36:07.580Z",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": "2026-11-30T21:28:58.208Z",
           "dueAt": null
         },
         {
           "id": "original-summary",
           "label": "Original summary",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An original synopsis is retained in a source-bound editorial review.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
-          "observedAt": "2026-09-19T04:24:13.795Z",
+          "explanation": "A summary is retained but no current extraction or source-bound review establishes it for this evidence.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": "2026-09-19T03:42:31.978Z",
           "dueAt": null
         },
         {
           "id": "extracted-metadata",
           "label": "Extracted metadata",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An immutable extraction supports the current editorial review. A model-only change does not require another purchase.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
+          "explanation": "Retained extraction settings or source inputs no longer match. Inspect cached evidence before planning another model call.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
           "observedAt": "2026-09-19T03:42:31.978Z",
           "dueAt": null
         },
         {
           "id": "reviewed-metadata",
           "label": "Reviewed metadata",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "An editorial review binds the exact evidence, contributing URLs, taxonomy, and immutable extraction receipt. An empty approved feature list is valid.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
-          "observedAt": "2026-09-19T04:24:13.795Z",
+          "explanation": "A previous review no longer resolves against the current evidence, source URLs, taxonomy, or retained receipt.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": null,
           "dueAt": null
         },
         {
           "id": "jev-assessment",
           "label": "Jev metadata assessment",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "A structured assessment matches the current metadata, model, and rubric. This is a retained inference, not an editorial review or a rating of the book.",
-          "sourceUrl": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
+          "explanation": "The retained Jev assessment no longer matches current metadata or settings.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
           "observedAt": "2026-09-19T03:41:57.009Z",
           "dueAt": null
         },
@@ -56288,13 +56331,33 @@
           "label": "Source checks",
           "status": "present",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B072YT93QD",
-          "observedAt": "2026-09-19T03:37:14.667Z",
-          "dueAt": "2026-12-18T03:37:14.667Z"
+          "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "observedAt": "2026-11-30T21:28:58.208Z",
+          "dueAt": "2027-02-28T21:28:58.208Z"
         }
       ],
       "issues": [
+        {
+          "code": "original-summary",
+          "status": "stale",
+          "message": "A summary is retained but no current extraction or source-bound review establishes it for this evidence."
+        },
+        {
+          "code": "extracted-metadata",
+          "status": "stale",
+          "message": "Retained extraction settings or source inputs no longer match. Inspect cached evidence before planning another model call."
+        },
+        {
+          "code": "reviewed-metadata",
+          "status": "stale",
+          "message": "A previous review no longer resolves against the current evidence, source URLs, taxonomy, or retained receipt."
+        },
+        {
+          "code": "jev-assessment",
+          "status": "stale",
+          "message": "The retained Jev assessment no longer matches current metadata or settings."
+        },
         {
           "code": "cover-observation",
           "status": "stale",
@@ -56313,9 +56376,9 @@
       ],
       "flags": {
         "sourceDescription": true,
-        "summary": true,
-        "metadataExtracted": true,
-        "metadataReviewed": true,
+        "summary": false,
+        "metadataExtracted": false,
+        "metadataReviewed": false,
         "audiobook": true,
         "audioVerified": true,
         "audioDateVerified": true,
@@ -56350,6 +56413,13 @@
         "checkedAt": "2026-09-19T04:30:14.155Z"
       },
       "sources": [
+        {
+          "url": "https://aethonbooks.com/book/sufficiently-advanced-magic/",
+          "status": "present",
+          "checkedAt": "2026-11-30T21:28:58.208Z",
+          "fetchedAt": "2026-11-30T21:28:58.208Z",
+          "nextCheckAt": "2027-02-28T21:28:58.208Z"
+        },
         {
           "url": "https://api.audible.com/1.0/catalog/products/B072YT93QD",
           "status": "present",
@@ -89489,10 +89559,10 @@
         "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 78,
-        "earned": 7,
+        "percent": 56,
+        "earned": 5,
         "possible": 9,
-        "explanation": "7/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "5/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -89630,9 +89700,9 @@
           "label": "Usable reader comments",
           "status": "present",
           "available": true,
-          "explanation": "44 usable comments are selected from 50 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "explanation": "45 usable comments are selected from 51 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
           "sourceUrl": "https://hardcover.app/books/unsouled",
-          "observedAt": "2026-09-19T03:50:02.438Z",
+          "observedAt": "2026-11-30T21:29:07.227Z",
           "dueAt": null
         },
         {
@@ -89640,17 +89710,17 @@
           "label": "Reader sample adequacy",
           "status": "present",
           "available": true,
-          "explanation": "44/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "explanation": "45/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
           "sourceUrl": "https://hardcover.app/books/unsouled",
-          "observedAt": "2026-09-19T03:50:02.438Z",
+          "observedAt": "2026-11-30T21:29:07.227Z",
           "dueAt": null
         },
         {
           "id": "reader-traits",
           "label": "Current reader traits",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "All four reader-trait receipts match the exact selected sample and current rubric; an unknown trait value is a valid result.",
+          "explanation": "Retained reader traits are incomplete or no longer match the eligible selected sample and current rubric.",
           "sourceUrl": "https://hardcover.app/books/unsouled",
           "observedAt": "2026-09-19T05:52:15.613Z",
           "dueAt": null
@@ -89658,11 +89728,11 @@
         {
           "id": "reader-observation",
           "label": "Publishable reader context",
-          "status": "present",
+          "status": "unknown",
           "available": true,
-          "explanation": "The public reader context contains current reviewed findings with independent support in the selected evidence.",
+          "explanation": "The public reader context has no supported finding to show: review is empty, stale, refused, or the selected sample is inadequate. Retained prose alone does not fill this gap.",
           "sourceUrl": "https://hardcover.app/books/unsouled",
-          "observedAt": "2026-09-19T03:50:02.438Z",
+          "observedAt": "2026-11-30T21:29:07.227Z",
           "dueAt": null
         },
         {
@@ -89681,6 +89751,16 @@
           "code": "cover-observation",
           "status": "stale",
           "message": "The cover URL has not been checked within 30 days; cached bytes and the earlier observation remain retained."
+        },
+        {
+          "code": "reader-traits",
+          "status": "stale",
+          "message": "Retained reader traits are incomplete or no longer match the eligible selected sample and current rubric."
+        },
+        {
+          "code": "reader-observation",
+          "status": "unknown",
+          "message": "The public reader context has no supported finding to show: review is empty, stale, refused, or the selected sample is inadequate. Retained prose alone does not fill this gap."
         },
         {
           "code": "source-freshness",
@@ -89708,12 +89788,12 @@
         "releaseDate": "2019-09-25"
       },
       "reader": {
-        "retainedCount": 50,
-        "selectedCount": 44,
+        "retainedCount": 51,
+        "selectedCount": 45,
         "eligible": true,
         "minimum": 5,
-        "currentTraits": true,
-        "observation": "corrected",
+        "currentTraits": false,
+        "observation": "withheld",
         "sourceUrls": [
           "https://hardcover.app/books/unsouled"
         ]
@@ -89760,10 +89840,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 67,
-        "earned": 6,
+        "percent": 56,
+        "earned": 5,
         "possible": 9,
-        "explanation": "6/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "5/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -89901,9 +89981,9 @@
           "label": "Usable reader comments",
           "status": "present",
           "available": true,
-          "explanation": "30 usable comments are selected from 33 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "explanation": "34 usable comments are selected from 37 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
           "sourceUrl": "https://hardcover.app/books/soulsmith",
-          "observedAt": "2026-09-19T16:42:03.252Z",
+          "observedAt": "2026-11-30T21:29:11.951Z",
           "dueAt": null
         },
         {
@@ -89911,17 +89991,17 @@
           "label": "Reader sample adequacy",
           "status": "present",
           "available": true,
-          "explanation": "30/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "explanation": "34/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
           "sourceUrl": "https://hardcover.app/books/soulsmith",
-          "observedAt": "2026-09-19T16:42:03.252Z",
+          "observedAt": "2026-11-30T21:29:11.951Z",
           "dueAt": null
         },
         {
           "id": "reader-traits",
           "label": "Current reader traits",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "All four reader-trait receipts match the exact selected sample and current rubric; an unknown trait value is a valid result.",
+          "explanation": "Retained reader traits are incomplete or no longer match the eligible selected sample and current rubric.",
           "sourceUrl": "https://hardcover.app/books/soulsmith",
           "observedAt": "2026-09-20T18:47:05.323Z",
           "dueAt": null
@@ -89933,7 +90013,7 @@
           "available": true,
           "explanation": "An earlier observation exists, but none resolves for the current selected evidence.",
           "sourceUrl": "https://hardcover.app/books/soulsmith",
-          "observedAt": "2026-09-19T16:42:03.252Z",
+          "observedAt": "2026-11-30T21:29:11.951Z",
           "dueAt": null
         },
         {
@@ -89957,6 +90037,11 @@
           "code": "cover-observation",
           "status": "missing",
           "message": "No validated observation is bound to the current cached cover bytes."
+        },
+        {
+          "code": "reader-traits",
+          "status": "stale",
+          "message": "Retained reader traits are incomplete or no longer match the eligible selected sample and current rubric."
         },
         {
           "code": "reader-observation",
@@ -89989,11 +90074,11 @@
         "releaseDate": "2019-09-25"
       },
       "reader": {
-        "retainedCount": 33,
-        "selectedCount": 30,
+        "retainedCount": 37,
+        "selectedCount": 34,
         "eligible": true,
         "minimum": 5,
-        "currentTraits": true,
+        "currentTraits": false,
         "observation": "missing",
         "sourceUrls": [
           "https://hardcover.app/books/soulsmith"
@@ -90035,16 +90120,16 @@
       ],
       "publicationStatus": "released",
       "completeness": {
-        "percent": 80,
-        "earned": 8,
+        "percent": 90,
+        "earned": 9,
         "possible": 10,
-        "explanation": "8/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
+        "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 56,
+        "earned": 5,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "5/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -90180,21 +90265,21 @@
         {
           "id": "reader-sample",
           "label": "Usable reader comments",
-          "status": "missing",
-          "available": false,
-          "explanation": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "status": "present",
+          "available": true,
+          "explanation": "22 usable comments are selected from 26 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "sourceUrl": "https://hardcover.app/books/blackflame",
+          "observedAt": "2026-11-30T21:29:16.667Z",
           "dueAt": null
         },
         {
           "id": "reader-adequacy",
           "label": "Reader sample adequacy",
-          "status": "missing",
-          "available": false,
-          "explanation": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "status": "present",
+          "available": true,
+          "explanation": "22/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "sourceUrl": "https://hardcover.app/books/blackflame",
+          "observedAt": "2026-11-30T21:29:16.667Z",
           "dueAt": null
         },
         {
@@ -90203,7 +90288,7 @@
           "status": "missing",
           "available": false,
           "explanation": "No current set of reader-trait receipts is retained.",
-          "sourceUrl": null,
+          "sourceUrl": "https://hardcover.app/books/blackflame",
           "observedAt": null,
           "dueAt": null
         },
@@ -90213,8 +90298,8 @@
           "status": "missing",
           "available": false,
           "explanation": "No retained reader observation is available.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "sourceUrl": "https://hardcover.app/books/blackflame",
+          "observedAt": "2026-11-30T21:29:16.667Z",
           "dueAt": null
         },
         {
@@ -90238,16 +90323,6 @@
           "code": "cover-observation",
           "status": "missing",
           "message": "No validated observation is bound to the current cached cover bytes."
-        },
-        {
-          "code": "reader-sample",
-          "status": "missing",
-          "message": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook."
-        },
-        {
-          "code": "reader-adequacy",
-          "status": "missing",
-          "message": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
         },
         {
           "code": "reader-traits",
@@ -90275,8 +90350,8 @@
         "audioDateVerified": true,
         "coverAsset": false,
         "coverReviewed": false,
-        "readerSample": false,
-        "readerAdequate": false
+        "readerSample": true,
+        "readerAdequate": true
       },
       "audio": {
         "retainedEditionCount": 2,
@@ -90285,13 +90360,15 @@
         "releaseDate": "2019-09-25"
       },
       "reader": {
-        "retainedCount": 0,
-        "selectedCount": 0,
-        "eligible": false,
+        "retainedCount": 26,
+        "selectedCount": 22,
+        "eligible": true,
         "minimum": 5,
         "currentTraits": false,
         "observation": "missing",
-        "sourceUrls": []
+        "sourceUrls": [
+          "https://hardcover.app/books/blackflame"
+        ]
       },
       "cover": {
         "url": "https://m.media-amazon.com/images/I/51THgr6OECL._SL500_.jpg",
