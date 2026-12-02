@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T21:29:19.850Z",
+  "generatedAt": "2026-12-02T05:52:03.275Z",
   "definitions": {
     "completeness": "Data presence, not bibliography completeness: equal weight for source-description, original-summary, extracted-metadata, jev-assessment, audio-edition, audio-date, narrator, runtime, cover-asset, reader-sample. Stale or unverified retained values can earn presence credit; corrupt unusable values cannot.",
     "evidenceQuality": "Current evidence/review checks, never a rating of a book: equal weight for source-description, reviewed-metadata, audio-verified, audio-date, cover-observation, reader-adequacy, reader-traits, reader-observation, source-freshness. Only present/current checks earn credit. No model confidence is converted into a quality score.",
@@ -1109,8 +1109,8 @@
           "available": true,
           "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-dragon-idols-reincarnation-tale/",
-          "observedAt": "2026-11-24T19:32:18.854Z",
-          "dueAt": "2026-12-01T19:32:18.854Z"
+          "observedAt": "2026-12-02T05:51:33.803Z",
+          "dueAt": "2026-12-09T05:51:33.803Z"
         },
         {
           "id": "series-summary",
@@ -1205,9 +1205,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-dragon-idols-reincarnation-tale/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:18.854Z",
-          "fetchedAt": "2026-11-24T19:32:18.854Z",
-          "nextCheckAt": "2026-12-01T19:32:18.854Z"
+          "checkedAt": "2026-12-02T05:51:33.803Z",
+          "fetchedAt": "2026-12-02T05:51:33.803Z",
+          "nextCheckAt": "2026-12-09T05:51:33.803Z"
         },
         {
           "url": "https://aethonbooks.com/book/__trashed/",
@@ -1510,8 +1510,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-dream-of-wings-flame/",
-          "observedAt": "2026-11-24T19:32:20.143Z",
-          "dueAt": "2026-12-01T19:32:20.143Z"
+          "observedAt": "2026-12-02T05:51:35.743Z",
+          "dueAt": "2026-12-09T05:51:35.743Z"
         },
         {
           "id": "series-summary",
@@ -1611,9 +1611,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-dream-of-wings-flame/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:20.143Z",
-          "fetchedAt": "2026-11-24T19:32:20.143Z",
-          "nextCheckAt": "2026-12-01T19:32:20.143Z"
+          "checkedAt": "2026-12-02T05:51:35.743Z",
+          "fetchedAt": "2026-12-02T05:51:35.743Z",
+          "nextCheckAt": "2026-12-09T05:51:35.743Z"
         },
         {
           "url": "https://aethonbooks.com/book/a-dream-of-wings-flame/",
@@ -1859,8 +1859,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-summoner-awakens/",
-          "observedAt": "2026-11-24T19:32:21.427Z",
-          "dueAt": "2026-12-01T19:32:21.427Z"
+          "observedAt": "2026-12-02T05:51:37.029Z",
+          "dueAt": "2026-12-09T05:51:37.029Z"
         },
         {
           "id": "series-summary",
@@ -1965,9 +1965,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-summoner-awakens/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:21.427Z",
-          "fetchedAt": "2026-11-24T19:32:21.427Z",
-          "nextCheckAt": "2026-12-01T19:32:21.427Z"
+          "checkedAt": "2026-12-02T05:51:37.029Z",
+          "fetchedAt": "2026-12-02T05:51:37.029Z",
+          "nextCheckAt": "2026-12-09T05:51:37.029Z"
         },
         {
           "url": "https://aethonbooks.com/book/ascension/",
@@ -2000,9 +2000,9 @@
         {
           "url": "https://soundbooththeater.com/series/a-summoner-awakens/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:21.689Z",
-          "fetchedAt": "2026-11-24T19:32:21.689Z",
-          "nextCheckAt": "2026-12-01T19:32:21.689Z"
+          "checkedAt": "2026-12-02T05:51:37.249Z",
+          "fetchedAt": "2026-12-02T05:51:37.249Z",
+          "nextCheckAt": "2026-12-09T05:51:37.249Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/a-summoner-awakens-book-2-ascension/",
@@ -3900,9 +3900,9 @@
         {
           "url": "https://podiumentertainment.com/series/1729/all-the-skills",
           "status": "present",
-          "checkedAt": "2026-11-24T19:31:56.942Z",
-          "fetchedAt": "2026-11-24T19:31:56.942Z",
-          "nextCheckAt": "2026-12-01T19:31:56.942Z"
+          "checkedAt": "2026-12-02T05:51:13.618Z",
+          "fetchedAt": "2026-12-02T05:51:13.618Z",
+          "nextCheckAt": "2026-12-09T05:51:13.618Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/134665/all-the-skills-6",
@@ -4152,8 +4152,8 @@
           "available": true,
           "explanation": "12/12 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/an-outcast-in-another-world/",
-          "observedAt": "2026-11-24T19:32:22.718Z",
-          "dueAt": "2026-12-01T19:32:22.718Z"
+          "observedAt": "2026-12-02T05:51:38.315Z",
+          "dueAt": "2026-12-09T05:51:38.315Z"
         },
         {
           "id": "series-summary",
@@ -4293,9 +4293,9 @@
         {
           "url": "https://aethonbooks.com/book-series/an-outcast-in-another-world/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:22.718Z",
-          "fetchedAt": "2026-11-24T19:32:22.718Z",
-          "nextCheckAt": "2026-12-01T19:32:22.718Z"
+          "checkedAt": "2026-12-02T05:51:38.315Z",
+          "fetchedAt": "2026-12-02T05:51:38.315Z",
+          "nextCheckAt": "2026-12-09T05:51:38.315Z"
         },
         {
           "url": "https://aethonbooks.com/book/ascendant-insanity/",
@@ -4576,8 +4576,8 @@
           "available": true,
           "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/apocalypse-cultivation/",
-          "observedAt": "2026-11-24T19:32:24.001Z",
-          "dueAt": "2026-12-01T19:32:24.001Z"
+          "observedAt": "2026-12-02T05:51:40.215Z",
+          "dueAt": "2026-12-09T05:51:40.215Z"
         },
         {
           "id": "series-summary",
@@ -4667,9 +4667,9 @@
         {
           "url": "https://aethonbooks.com/book-series/apocalypse-cultivation/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:24.001Z",
-          "fetchedAt": "2026-11-24T19:32:24.001Z",
-          "nextCheckAt": "2026-12-01T19:32:24.001Z"
+          "checkedAt": "2026-12-02T05:51:40.215Z",
+          "fetchedAt": "2026-12-02T05:51:40.215Z",
+          "nextCheckAt": "2026-12-09T05:51:40.215Z"
         },
         {
           "url": "https://aethonbooks.com/book/savage-webs/",
@@ -5298,8 +5298,8 @@
           "available": true,
           "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/apocalypse-tamer/",
-          "observedAt": "2026-11-24T19:32:25.288Z",
-          "dueAt": "2026-12-01T19:32:25.288Z"
+          "observedAt": "2026-12-02T05:51:42.094Z",
+          "dueAt": "2026-12-09T05:51:42.094Z"
         },
         {
           "id": "series-summary",
@@ -5409,9 +5409,9 @@
         {
           "url": "https://aethonbooks.com/book-series/apocalypse-tamer/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:25.288Z",
-          "fetchedAt": "2026-11-24T19:32:25.288Z",
-          "nextCheckAt": "2026-12-01T19:32:25.288Z"
+          "checkedAt": "2026-12-02T05:51:42.094Z",
+          "fetchedAt": "2026-12-02T05:51:42.094Z",
+          "nextCheckAt": "2026-12-09T05:51:42.094Z"
         },
         {
           "url": "https://aethonbooks.com/book/apocalypse-tamer-2/",
@@ -5887,9 +5887,9 @@
         {
           "url": "https://podiumentertainment.com/series/388/fantasy/arcane-ascension",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:08.819Z",
-          "fetchedAt": "2026-11-24T19:32:08.819Z",
-          "nextCheckAt": "2026-12-01T19:32:08.819Z"
+          "checkedAt": "2026-12-02T05:51:42.405Z",
+          "fetchedAt": "2026-12-02T05:51:42.405Z",
+          "nextCheckAt": "2026-12-09T05:51:42.405Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/3480/fantasy/sufficiently-advanced-magic",
@@ -8118,9 +8118,9 @@
         {
           "url": "https://aethonbooks.com/book-series/awaken-online/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:01.904Z",
-          "fetchedAt": "2026-11-24T19:32:01.904Z",
-          "nextCheckAt": "2026-12-01T19:32:01.904Z"
+          "checkedAt": "2026-12-02T05:51:16.950Z",
+          "fetchedAt": "2026-12-02T05:51:16.950Z",
+          "nextCheckAt": "2026-12-09T05:51:16.950Z"
         },
         {
           "url": "https://aethonbooks.com/book/awaken-online-catharsis/",
@@ -8914,8 +8914,8 @@
           "available": true,
           "explanation": "19/19 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/battle-mage-farmer/",
-          "observedAt": "2026-11-24T19:31:57.140Z",
-          "dueAt": "2026-12-01T19:31:57.140Z"
+          "observedAt": "2026-12-02T05:51:13.795Z",
+          "dueAt": "2026-12-09T05:51:13.795Z"
         },
         {
           "id": "series-summary",
@@ -9025,9 +9025,9 @@
         {
           "url": "https://aethonbooks.com/book-series/battle-mage-farmer/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:31:57.140Z",
-          "fetchedAt": "2026-11-24T19:31:57.140Z",
-          "nextCheckAt": "2026-12-01T19:31:57.140Z"
+          "checkedAt": "2026-12-02T05:51:13.795Z",
+          "fetchedAt": "2026-12-02T05:51:13.795Z",
+          "nextCheckAt": "2026-12-09T05:51:13.795Z"
         },
         {
           "url": "https://aethonbooks.com/book/conservation/",
@@ -17116,9 +17116,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:25.794Z",
+          "checkedAt": "2026-12-02T05:51:42.863Z",
           "fetchedAt": "2026-11-24T19:32:25.794Z",
-          "nextCheckAt": "2026-12-01T19:32:25.794Z"
+          "nextCheckAt": "2026-12-08T00:00:00.000Z"
         },
         {
           "url": "https://podiumentertainment.com/series/56/dungeon-life",
@@ -19193,9 +19193,9 @@
         {
           "url": "https://podiumentertainment.com/series/809/immortal-great-souls",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:10.206Z",
-          "fetchedAt": "2026-11-24T19:32:10.206Z",
-          "nextCheckAt": "2026-12-01T19:32:10.206Z"
+          "checkedAt": "2026-12-02T05:51:24.232Z",
+          "fetchedAt": "2026-12-02T05:51:24.232Z",
+          "nextCheckAt": "2026-12-09T05:51:24.232Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/129079/the-lost-cube",
@@ -20389,9 +20389,9 @@
         {
           "url": "https://podiumentertainment.com/series/1919/mother-of-learning",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:07.366Z",
-          "fetchedAt": "2026-11-24T19:32:07.366Z",
-          "nextCheckAt": "2026-12-01T19:32:07.366Z"
+          "checkedAt": "2026-12-02T05:51:22.904Z",
+          "fetchedAt": "2026-12-02T05:51:22.904Z",
+          "nextCheckAt": "2026-12-09T05:51:22.904Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/2508/mother-of-learning-arc-4",
@@ -20627,8 +20627,8 @@
           "available": true,
           "explanation": "14/14 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/new-era-online/",
-          "observedAt": "2026-11-24T19:31:59.040Z",
-          "dueAt": "2026-12-01T19:31:59.040Z"
+          "observedAt": "2026-12-02T05:51:15.081Z",
+          "dueAt": "2026-12-09T05:51:15.081Z"
         },
         {
           "id": "series-summary",
@@ -20743,9 +20743,9 @@
         {
           "url": "https://aethonbooks.com/book-series/new-era-online/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:31:59.040Z",
-          "fetchedAt": "2026-11-24T19:31:59.040Z",
-          "nextCheckAt": "2026-12-01T19:31:59.040Z"
+          "checkedAt": "2026-12-02T05:51:15.081Z",
+          "fetchedAt": "2026-12-02T05:51:15.081Z",
+          "nextCheckAt": "2026-12-09T05:51:15.081Z"
         },
         {
           "url": "https://api.audible.com/1.0/catalog/products/B076DL3FF4",
@@ -20792,9 +20792,9 @@
         {
           "url": "https://soundbooththeater.com/series/new-era-online/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:31:59.263Z",
-          "fetchedAt": "2026-11-24T19:31:59.263Z",
-          "nextCheckAt": "2026-12-01T19:31:59.263Z"
+          "checkedAt": "2026-12-02T05:51:14.389Z",
+          "fetchedAt": "2026-12-02T05:51:14.389Z",
+          "nextCheckAt": "2026-12-09T05:51:14.389Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/life-reset-a-litrpg-novel/",
@@ -21228,9 +21228,9 @@
         {
           "url": "https://www.podiumentertainment.com/series/166/fantasy/noobtown",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:01.090Z",
-          "fetchedAt": "2026-11-24T19:32:01.090Z",
-          "nextCheckAt": "2026-12-01T19:32:01.090Z"
+          "checkedAt": "2026-12-02T05:51:15.981Z",
+          "fetchedAt": "2026-12-02T05:51:15.981Z",
+          "nextCheckAt": "2026-12-09T05:51:15.981Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/120223/fantasy/the-noob-returns",
@@ -22422,9 +22422,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -25766,9 +25766,9 @@
         {
           "url": "https://www.mountaindalepress.store/pages/series/completionist-chronicles",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:15.300Z",
-          "fetchedAt": "2026-11-24T19:32:15.300Z",
-          "nextCheckAt": "2026-12-01T19:32:15.300Z"
+          "checkedAt": "2026-12-02T05:51:29.469Z",
+          "fetchedAt": "2026-12-02T05:51:29.469Z",
+          "nextCheckAt": "2026-12-09T05:51:29.469Z"
         },
         {
           "url": "https://www.mountaindalepress.store/products/implode-signed-hardcover-preorder",
@@ -26219,9 +26219,9 @@
         {
           "url": "https://podiumentertainment.com/series/1504/the-daily-grind",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:11.543Z",
-          "fetchedAt": "2026-11-24T19:32:11.543Z",
-          "nextCheckAt": "2026-12-01T19:32:11.543Z"
+          "checkedAt": "2026-12-02T05:51:25.648Z",
+          "fetchedAt": "2026-12-02T05:51:25.648Z",
+          "nextCheckAt": "2026-12-09T05:51:25.648Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/27159/the-daily-grind-5",
@@ -26614,9 +26614,9 @@
         {
           "url": "https://www.mountaindalepress.store/pages/series/divine-dungeon",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:16.685Z",
-          "fetchedAt": "2026-11-24T19:32:16.685Z",
-          "nextCheckAt": "2026-12-01T19:32:16.685Z"
+          "checkedAt": "2026-12-02T05:51:30.904Z",
+          "fetchedAt": "2026-12-02T05:51:30.904Z",
+          "nextCheckAt": "2026-12-09T05:51:30.904Z"
         },
         {
           "url": "https://www.mountaindalepress.store/products/dungeon-born-signed-hardcover",
@@ -30578,9 +30578,9 @@
         {
           "url": "https://podiumentertainment.com/series/387/the-perfect-run",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:05.960Z",
-          "fetchedAt": "2026-11-24T19:32:05.960Z",
-          "nextCheckAt": "2026-12-01T19:32:05.960Z"
+          "checkedAt": "2026-12-02T05:51:21.554Z",
+          "fetchedAt": "2026-12-02T05:51:21.554Z",
+          "nextCheckAt": "2026-12-09T05:51:21.554Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/1696/the-perfect-run",
@@ -32043,9 +32043,9 @@
         {
           "url": "https://aethonbooks.com/book-series/the-ten-realms/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:03.190Z",
-          "fetchedAt": "2026-11-24T19:32:03.190Z",
-          "nextCheckAt": "2026-12-01T19:32:03.190Z"
+          "checkedAt": "2026-12-02T05:51:18.812Z",
+          "fetchedAt": "2026-12-02T05:51:18.812Z",
+          "nextCheckAt": "2026-12-09T05:51:18.812Z"
         },
         {
           "url": "https://aethonbooks.com/book/the-two-week-curse/",
@@ -32204,9 +32204,9 @@
         {
           "url": "https://michaelchatfield.com/collections/the-ten-realms",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:04.934Z",
-          "fetchedAt": "2026-11-24T19:32:04.934Z",
-          "nextCheckAt": "2026-12-01T19:32:04.934Z"
+          "checkedAt": "2026-12-02T05:51:20.475Z",
+          "fetchedAt": "2026-12-02T05:51:20.475Z",
+          "nextCheckAt": "2026-12-09T05:51:20.475Z"
         },
         {
           "url": "https://michaelchatfield.com/collections/the-ten-realms/products/the-eighth-realm-book",
@@ -32811,9 +32811,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:27.116Z",
-          "fetchedAt": "2026-11-24T19:32:27.116Z",
-          "nextCheckAt": "2026-12-01T19:32:27.116Z"
+          "checkedAt": "2026-12-02T05:51:44.174Z",
+          "fetchedAt": "2026-12-02T05:51:44.174Z",
+          "nextCheckAt": "2026-12-09T05:51:44.174Z"
         },
         {
           "url": "https://wanderinginn.com/new-landing-page/",
@@ -33677,9 +33677,9 @@
         {
           "url": "https://soundbooththeater.com/series/the-wraiths-haunt-series/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:00.642Z",
-          "fetchedAt": "2026-11-24T19:32:00.642Z",
-          "nextCheckAt": "2026-12-01T19:32:00.642Z"
+          "checkedAt": "2026-12-02T05:51:15.765Z",
+          "fetchedAt": "2026-12-02T05:51:15.765Z",
+          "nextCheckAt": "2026-12-09T05:51:15.765Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/dungeon-lord-abominable-creatures-the-wraiths-haunt-book-3/",
@@ -36667,8 +36667,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/psychokinetic-eyeball-pulling/",
-          "observedAt": "2026-11-24T19:32:17.561Z",
-          "dueAt": "2026-12-01T19:32:17.561Z"
+          "observedAt": "2026-12-02T05:51:31.815Z",
+          "dueAt": "2026-12-09T05:51:31.815Z"
         },
         {
           "id": "series-summary",
@@ -36773,9 +36773,9 @@
         {
           "url": "https://aethonbooks.com/book-series/psychokinetic-eyeball-pulling/",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:17.561Z",
-          "fetchedAt": "2026-11-24T19:32:17.561Z",
-          "nextCheckAt": "2026-12-01T19:32:17.561Z"
+          "checkedAt": "2026-12-02T05:51:31.815Z",
+          "fetchedAt": "2026-12-02T05:51:31.815Z",
+          "nextCheckAt": "2026-12-09T05:51:31.815Z"
         },
         {
           "url": "https://aethonbooks.com/book/psychokinetic-eyeball-pulling-2/",
@@ -106777,7 +106777,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
-          "observedAt": "2026-11-24T19:32:25.794Z",
+          "observedAt": "2026-12-02T05:51:42.863Z",
           "dueAt": null
         },
         {
@@ -106787,8 +106787,8 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes a current preorder schedule. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
-          "observedAt": "2026-11-24T19:32:25.794Z",
-          "dueAt": "2026-12-01T19:32:25.794Z"
+          "observedAt": "2026-12-02T05:51:42.863Z",
+          "dueAt": "2026-12-08T00:00:00.000Z"
         },
         {
           "id": "narrator",
@@ -106797,7 +106797,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
-          "observedAt": "2026-11-24T19:32:25.794Z",
+          "observedAt": "2026-12-02T05:51:42.863Z",
           "dueAt": null
         },
         {
@@ -106807,7 +106807,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
-          "observedAt": "2026-11-24T19:32:25.794Z",
+          "observedAt": "2026-12-02T05:51:42.863Z",
           "dueAt": null
         },
         {
@@ -106887,8 +106887,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
-          "observedAt": "2026-11-24T19:32:25.794Z",
-          "dueAt": "2026-12-01T19:32:25.794Z"
+          "observedAt": "2026-12-02T05:51:42.863Z",
+          "dueAt": "2026-12-08T00:00:00.000Z"
         }
       ],
       "issues": [
@@ -106968,9 +106968,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HJZVDZVW",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:25.794Z",
+          "checkedAt": "2026-12-02T05:51:42.863Z",
           "fetchedAt": "2026-11-24T19:32:25.794Z",
-          "nextCheckAt": "2026-12-01T19:32:25.794Z"
+          "nextCheckAt": "2026-12-08T00:00:00.000Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/134668/dungeon-life-5",
@@ -126144,7 +126144,7 @@
           "available": true,
           "explanation": "At least 100 characters of attributable description are retained privately. Length alone does not establish factual or literary quality.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-11-24T19:32:13.258Z",
+          "observedAt": "2026-12-02T05:51:27.265Z",
           "dueAt": null
         },
         {
@@ -126389,9 +126389,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -126684,9 +126684,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -126979,9 +126979,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -127274,9 +127274,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -127310,7 +127310,7 @@
           "available": false,
           "explanation": "No source description is retained for this work.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-11-24T19:32:13.258Z",
+          "observedAt": "2026-12-02T05:51:27.265Z",
           "dueAt": null
         },
         {
@@ -127480,8 +127480,8 @@
           "available": true,
           "explanation": "1/1 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-11-24T19:32:13.258Z",
-          "dueAt": "2026-12-01T19:32:13.258Z"
+          "observedAt": "2026-12-02T05:51:27.265Z",
+          "dueAt": "2026-12-09T05:51:27.265Z"
         }
       ],
       "issues": [
@@ -127606,9 +127606,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:13.258Z",
-          "fetchedAt": "2026-11-24T19:32:13.258Z",
-          "nextCheckAt": "2026-12-01T19:32:13.258Z"
+          "checkedAt": "2026-12-02T05:51:27.265Z",
+          "fetchedAt": "2026-12-02T05:51:27.265Z",
+          "nextCheckAt": "2026-12-09T05:51:27.265Z"
         }
       ]
     },
@@ -185474,7 +185474,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-11-24T19:32:27.116Z",
+          "observedAt": "2026-12-02T05:51:44.174Z",
           "dueAt": null
         },
         {
@@ -185484,7 +185484,7 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes an observed released recording. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-11-24T19:32:27.116Z",
+          "observedAt": "2026-12-02T05:51:44.174Z",
           "dueAt": null
         },
         {
@@ -185494,7 +185494,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-11-24T19:32:27.116Z",
+          "observedAt": "2026-12-02T05:51:44.174Z",
           "dueAt": null
         },
         {
@@ -185504,7 +185504,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-11-24T19:32:27.116Z",
+          "observedAt": "2026-12-02T05:51:44.174Z",
           "dueAt": null
         },
         {
@@ -185584,8 +185584,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-11-24T19:32:27.116Z",
-          "dueAt": "2026-12-01T19:32:27.116Z"
+          "observedAt": "2026-12-02T05:51:44.174Z",
+          "dueAt": "2026-12-09T05:51:44.174Z"
         }
       ],
       "issues": [
@@ -185665,9 +185665,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
           "status": "present",
-          "checkedAt": "2026-11-24T19:32:27.116Z",
-          "fetchedAt": "2026-11-24T19:32:27.116Z",
-          "nextCheckAt": "2026-12-01T19:32:27.116Z"
+          "checkedAt": "2026-12-02T05:51:44.174Z",
+          "fetchedAt": "2026-12-02T05:51:44.174Z",
+          "nextCheckAt": "2026-12-09T05:51:44.174Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/108158/litrpg-and-gamelit/memorys-flame",
