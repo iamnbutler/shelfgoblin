@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T10:19:37.789Z",
+  "generatedAt": "2026-12-04T17:04:37.334Z",
   "definitions": {
     "completeness": "Data presence, not bibliography completeness: equal weight for source-description, original-summary, extracted-metadata, jev-assessment, audio-edition, audio-date, narrator, runtime, cover-asset, reader-sample. Stale or unverified retained values can earn presence credit; corrupt unusable values cannot.",
     "evidenceQuality": "Current evidence/review checks, never a rating of a book: equal weight for source-description, reviewed-metadata, audio-verified, audio-date, cover-observation, reader-adequacy, reader-traits, reader-observation, source-freshness. Only present/current checks earn credit. No model confidence is converted into a quality score.",
@@ -1303,9 +1303,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:25.747Z",
-          "fetchedAt": "2026-11-19T17:25:38.290Z",
-          "nextCheckAt": "2026-12-03T18:28:25.747Z"
+          "checkedAt": "2026-12-04T17:04:11.309Z",
+          "fetchedAt": "2026-12-04T17:04:11.309Z",
+          "nextCheckAt": "2027-03-04T17:04:11.309Z"
         }
       ]
     },
@@ -3380,8 +3380,8 @@
           "available": true,
           "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/all-the-dust-that-falls/",
-          "observedAt": "2026-11-26T18:28:03.152Z",
-          "dueAt": "2026-12-03T18:28:03.152Z"
+          "observedAt": "2026-12-04T17:03:50.556Z",
+          "dueAt": "2026-12-11T17:03:50.556Z"
         },
         {
           "id": "series-summary",
@@ -3486,9 +3486,9 @@
         {
           "url": "https://aethonbooks.com/book-series/all-the-dust-that-falls/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:03.152Z",
-          "fetchedAt": "2026-11-26T18:28:03.152Z",
-          "nextCheckAt": "2026-12-03T18:28:03.152Z"
+          "checkedAt": "2026-12-04T17:03:50.556Z",
+          "fetchedAt": "2026-12-04T17:03:50.556Z",
+          "nextCheckAt": "2026-12-11T17:03:50.556Z"
         },
         {
           "url": "https://aethonbooks.com/book/all-the-dust-that-falls-2/",
@@ -5055,9 +5055,9 @@
         {
           "url": "https://podiumentertainment.com/series/1066/apocalypse-parenting",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:55.316Z",
-          "fetchedAt": "2026-11-26T18:27:55.316Z",
-          "nextCheckAt": "2026-12-03T18:27:55.316Z"
+          "checkedAt": "2026-12-04T17:03:42.698Z",
+          "fetchedAt": "2026-12-04T17:03:42.698Z",
+          "nextCheckAt": "2026-12-11T17:03:42.698Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/108525/breaking-rules",
@@ -6524,8 +6524,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-veterinarian/",
-          "observedAt": "2026-11-26T18:28:16.746Z",
-          "dueAt": "2026-12-03T18:28:16.746Z"
+          "observedAt": "2026-12-04T17:04:01.677Z",
+          "dueAt": "2026-12-11T17:04:01.677Z"
         },
         {
           "id": "series-summary",
@@ -6630,9 +6630,9 @@
         {
           "url": "https://aethonbooks.com/book-series/arcane-veterinarian/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:16.746Z",
-          "fetchedAt": "2026-11-26T18:28:16.746Z",
-          "nextCheckAt": "2026-12-03T18:28:16.746Z"
+          "checkedAt": "2026-12-04T17:04:01.677Z",
+          "fetchedAt": "2026-12-04T17:04:01.677Z",
+          "nextCheckAt": "2026-12-11T17:04:01.677Z"
         },
         {
           "url": "https://aethonbooks.com/book/arcane-veterinarian-2/",
@@ -7676,8 +7676,8 @@
           "available": true,
           "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/ascend-online/",
-          "observedAt": "2026-11-26T18:28:05.034Z",
-          "dueAt": "2026-12-03T18:28:05.034Z"
+          "observedAt": "2026-12-04T17:03:52.405Z",
+          "dueAt": "2026-12-11T17:03:52.405Z"
         },
         {
           "id": "series-summary",
@@ -7772,9 +7772,9 @@
         {
           "url": "https://aethonbooks.com/book-series/ascend-online/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:05.034Z",
-          "fetchedAt": "2026-11-26T18:28:05.034Z",
-          "nextCheckAt": "2026-12-03T18:28:05.034Z"
+          "checkedAt": "2026-12-04T17:03:52.405Z",
+          "fetchedAt": "2026-12-04T17:03:52.405Z",
+          "nextCheckAt": "2026-12-11T17:03:52.405Z"
         },
         {
           "url": "https://aethonbooks.com/book/ascend-online/",
@@ -9359,8 +9359,8 @@
           "available": true,
           "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/beers-and-beards/",
-          "observedAt": "2026-11-26T18:28:06.899Z",
-          "dueAt": "2026-12-03T18:28:06.899Z"
+          "observedAt": "2026-12-04T17:03:54.257Z",
+          "dueAt": "2026-12-11T17:03:54.257Z"
         },
         {
           "id": "series-summary",
@@ -9465,9 +9465,9 @@
         {
           "url": "https://aethonbooks.com/book-series/beers-and-beards/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:06.899Z",
-          "fetchedAt": "2026-11-26T18:28:06.899Z",
-          "nextCheckAt": "2026-12-03T18:28:06.899Z"
+          "checkedAt": "2026-12-04T17:03:54.257Z",
+          "fetchedAt": "2026-12-04T17:03:54.257Z",
+          "nextCheckAt": "2026-12-11T17:03:54.257Z"
         },
         {
           "url": "https://aethonbooks.com/book/a-brewtiful-life/",
@@ -9961,9 +9961,9 @@
         {
           "url": "https://www.podiumentertainment.com/series/744/beneath-the-dragoneye-moons",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:54.197Z",
-          "fetchedAt": "2026-11-26T18:27:54.197Z",
-          "nextCheckAt": "2026-12-03T18:27:54.197Z"
+          "checkedAt": "2026-12-04T17:03:41.146Z",
+          "fetchedAt": "2026-12-04T17:03:41.146Z",
+          "nextCheckAt": "2026-12-11T17:03:41.146Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/108101/rise-from-the-ashes",
@@ -10729,8 +10729,8 @@
           "available": true,
           "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/blessed-time/",
-          "observedAt": "2026-11-26T18:28:08.874Z",
-          "dueAt": "2026-12-03T18:28:08.874Z"
+          "observedAt": "2026-12-04T17:03:55.478Z",
+          "dueAt": "2026-12-11T17:03:55.478Z"
         },
         {
           "id": "series-summary",
@@ -10840,9 +10840,9 @@
         {
           "url": "https://aethonbooks.com/book-series/blessed-time/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:08.874Z",
-          "fetchedAt": "2026-11-26T18:28:08.874Z",
-          "nextCheckAt": "2026-12-03T18:28:08.874Z"
+          "checkedAt": "2026-12-04T17:03:55.478Z",
+          "fetchedAt": "2026-12-04T17:03:55.478Z",
+          "nextCheckAt": "2026-12-11T17:03:55.478Z"
         },
         {
           "url": "https://aethonbooks.com/book/blessed-time/",
@@ -11105,8 +11105,8 @@
           "available": true,
           "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/blood-fur/",
-          "observedAt": "2026-11-26T18:28:10.757Z",
-          "dueAt": "2026-12-03T18:28:10.757Z"
+          "observedAt": "2026-12-04T17:03:57.344Z",
+          "dueAt": "2026-12-11T17:03:57.344Z"
         },
         {
           "id": "series-summary",
@@ -11211,9 +11211,9 @@
         {
           "url": "https://aethonbooks.com/book-series/blood-fur/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:10.757Z",
-          "fetchedAt": "2026-11-26T18:28:10.757Z",
-          "nextCheckAt": "2026-12-03T18:28:10.757Z"
+          "checkedAt": "2026-12-04T17:03:57.344Z",
+          "fetchedAt": "2026-12-04T17:03:57.344Z",
+          "nextCheckAt": "2026-12-11T17:03:57.344Z"
         },
         {
           "url": "https://aethonbooks.com/book/the-final-sun/",
@@ -11890,8 +11890,8 @@
           "available": true,
           "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/breaker-of-horizons/",
-          "observedAt": "2026-11-26T18:28:12.594Z",
-          "dueAt": "2026-12-03T18:28:12.594Z"
+          "observedAt": "2026-12-04T17:03:58.562Z",
+          "dueAt": "2026-12-11T17:03:58.562Z"
         },
         {
           "id": "series-summary",
@@ -11996,9 +11996,9 @@
         {
           "url": "https://aethonbooks.com/book-series/breaker-of-horizons/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:12.594Z",
-          "fetchedAt": "2026-11-26T18:28:12.594Z",
-          "nextCheckAt": "2026-12-03T18:28:12.594Z"
+          "checkedAt": "2026-12-04T17:03:58.562Z",
+          "fetchedAt": "2026-12-04T17:03:58.562Z",
+          "nextCheckAt": "2026-12-11T17:03:58.562Z"
         },
         {
           "url": "https://aethonbooks.com/book/breaker-of-horizons-2/",
@@ -12231,8 +12231,8 @@
           "available": true,
           "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/butcher-of-gadobhra/",
-          "observedAt": "2026-11-26T18:28:14.906Z",
-          "dueAt": "2026-12-03T18:28:14.906Z"
+          "observedAt": "2026-12-04T17:03:59.782Z",
+          "dueAt": "2026-12-11T17:03:59.782Z"
         },
         {
           "id": "series-summary",
@@ -12362,9 +12362,9 @@
         {
           "url": "https://aethonbooks.com/book-series/butcher-of-gadobhra/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:14.906Z",
-          "fetchedAt": "2026-11-26T18:28:14.906Z",
-          "nextCheckAt": "2026-12-03T18:28:14.906Z"
+          "checkedAt": "2026-12-04T17:03:59.782Z",
+          "fetchedAt": "2026-12-04T17:03:59.782Z",
+          "nextCheckAt": "2026-12-11T17:03:59.782Z"
         },
         {
           "url": "https://aethonbooks.com/book/rise-of-the-fearless-leader/",
@@ -13868,8 +13868,8 @@
           "available": true,
           "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/cozy-isekai-craftsman/",
-          "observedAt": "2026-11-26T18:28:18.602Z",
-          "dueAt": "2026-12-03T18:28:18.602Z"
+          "observedAt": "2026-12-04T17:04:03.512Z",
+          "dueAt": "2026-12-11T17:04:03.512Z"
         },
         {
           "id": "series-summary",
@@ -13979,9 +13979,9 @@
         {
           "url": "https://aethonbooks.com/book-series/cozy-isekai-craftsman/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:18.602Z",
-          "fetchedAt": "2026-11-26T18:28:18.602Z",
-          "nextCheckAt": "2026-12-03T18:28:18.602Z"
+          "checkedAt": "2026-12-04T17:04:03.512Z",
+          "fetchedAt": "2026-12-04T17:04:03.512Z",
+          "nextCheckAt": "2026-12-11T17:04:03.512Z"
         },
         {
           "url": "https://aethonbooks.com/book/lockwood/",
@@ -14871,9 +14871,9 @@
         {
           "url": "https://podiumentertainment.com/series/1308/dawn-of-the-void",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:58.801Z",
-          "fetchedAt": "2026-11-26T18:27:58.801Z",
-          "nextCheckAt": "2026-12-03T18:27:58.801Z"
+          "checkedAt": "2026-12-04T17:03:46.309Z",
+          "fetchedAt": "2026-12-04T17:03:46.309Z",
+          "nextCheckAt": "2026-12-11T17:03:46.309Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/355/dawn-of-the-void",
@@ -18481,9 +18481,9 @@
         {
           "url": "https://www.podiumentertainment.com/series/1893/litrpg-and-gamelit/heretical-fishing",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:52.466Z",
-          "fetchedAt": "2026-11-26T18:27:52.466Z",
-          "nextCheckAt": "2026-12-03T18:27:52.466Z"
+          "checkedAt": "2026-12-04T17:03:39.512Z",
+          "fetchedAt": "2026-12-04T17:03:39.512Z",
+          "nextCheckAt": "2026-12-11T17:03:39.512Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/109341/litrpg-and-gamelit/heretical-fishing-5",
@@ -18837,9 +18837,9 @@
         {
           "url": "https://soundbooththeater.com/series/hero-of-thera-series/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:20.240Z",
-          "fetchedAt": "2026-11-26T18:28:20.240Z",
-          "nextCheckAt": "2026-12-03T18:28:20.240Z"
+          "checkedAt": "2026-12-04T17:04:05.043Z",
+          "fetchedAt": "2026-12-04T17:04:05.043Z",
+          "nextCheckAt": "2026-12-11T17:04:05.043Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/a-thousand-drunken-monkeys-book-2-in-the-hero-of-thera-series/",
@@ -19427,8 +19427,8 @@
           "available": true,
           "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://soundbooththeater.com/series/legends-of-arenia/",
-          "observedAt": "2026-11-26T18:28:18.853Z",
-          "dueAt": "2026-12-03T18:28:18.853Z"
+          "observedAt": "2026-12-04T17:04:03.725Z",
+          "dueAt": "2026-12-11T17:04:03.725Z"
         },
         {
           "id": "series-summary",
@@ -19553,9 +19553,9 @@
         {
           "url": "https://soundbooththeater.com/series/legends-of-arenia/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:18.853Z",
-          "fetchedAt": "2026-11-26T18:28:18.853Z",
-          "nextCheckAt": "2026-12-03T18:28:18.853Z"
+          "checkedAt": "2026-12-04T17:04:03.725Z",
+          "fetchedAt": "2026-12-04T17:04:03.725Z",
+          "nextCheckAt": "2026-12-11T17:04:03.725Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/arrival-legends-of-arenia-book-1/",
@@ -19592,10 +19592,10 @@
       "knownWorks": 10,
       "confirmedAudioWorks": 10,
       "completeness": {
-        "percent": 92,
-        "earned": 95,
+        "percent": 94,
+        "earned": 97,
         "possible": 103,
-        "explanation": "95/103 equally weighted checks across all 10 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
+        "explanation": "97/103 equally weighted checks across all 10 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
         "percent": 46,
@@ -19739,7 +19739,7 @@
           "label": "Usable reader comments",
           "status": "missing",
           "available": true,
-          "explanation": "3/10 works are present/current; 7 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "5/10 works are present/current; 5 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -19749,7 +19749,7 @@
           "label": "Reader sample adequacy",
           "status": "missing",
           "available": true,
-          "explanation": "1/10 works are present/current; 7 missing, 2 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "1/10 works are present/current; 5 missing, 4 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -19839,17 +19839,17 @@
         {
           "code": "reader-sample:missing",
           "status": "missing",
-          "message": "Usable reader comments: 7/10 works are missing."
+          "message": "Usable reader comments: 5/10 works are missing."
         },
         {
           "code": "reader-adequacy:missing",
           "status": "missing",
-          "message": "Reader sample adequacy: 7/10 works are missing."
+          "message": "Reader sample adequacy: 5/10 works are missing."
         },
         {
           "code": "reader-adequacy:unknown",
           "status": "unknown",
-          "message": "Reader sample adequacy: 2/10 works are unknown."
+          "message": "Reader sample adequacy: 4/10 works are unknown."
         },
         {
           "code": "reader-traits:missing",
@@ -21618,9 +21618,9 @@
         {
           "url": "https://soundbooththeater.com/series/pangea-online/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:23.421Z",
-          "fetchedAt": "2026-11-26T18:28:23.421Z",
-          "nextCheckAt": "2026-12-03T18:28:23.421Z"
+          "checkedAt": "2026-12-04T17:04:08.596Z",
+          "fetchedAt": "2026-12-04T17:04:08.596Z",
+          "nextCheckAt": "2026-12-11T17:04:08.596Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/pangea-online-2-magic-and-mayhem/",
@@ -21994,9 +21994,9 @@
         {
           "url": "https://podiumentertainment.com/series/594/path-of-the-berserker",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:01.409Z",
-          "fetchedAt": "2026-11-26T18:28:01.409Z",
-          "nextCheckAt": "2026-12-03T18:28:01.409Z"
+          "checkedAt": "2026-12-04T17:03:48.272Z",
+          "fetchedAt": "2026-12-04T17:03:48.272Z",
+          "nextCheckAt": "2026-12-11T17:03:48.272Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/135679/path-of-the-berserker-5",
@@ -22635,8 +22635,8 @@
           "available": true,
           "explanation": "17/17 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/reborn-as-a-demonic-tree/",
-          "observedAt": "2026-11-26T18:27:58.454Z",
-          "dueAt": "2026-12-03T18:27:58.454Z"
+          "observedAt": "2026-12-04T17:03:45.229Z",
+          "dueAt": "2026-12-11T17:03:45.229Z"
         },
         {
           "id": "series-summary",
@@ -22771,9 +22771,9 @@
         {
           "url": "https://aethonbooks.com/book-series/reborn-as-a-demonic-tree/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:58.454Z",
-          "fetchedAt": "2026-11-26T18:27:58.454Z",
-          "nextCheckAt": "2026-12-03T18:27:58.454Z"
+          "checkedAt": "2026-12-04T17:03:45.229Z",
+          "fetchedAt": "2026-12-04T17:03:45.229Z",
+          "nextCheckAt": "2026-12-11T17:03:45.229Z"
         },
         {
           "url": "https://aethonbooks.com/book/reborn-as-a-demonic-tree-2/",
@@ -27437,9 +27437,9 @@
         {
           "url": "https://soundbooththeater.com/series/the-greystone-chronicles/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:22.028Z",
-          "fetchedAt": "2026-11-26T18:28:22.028Z",
-          "nextCheckAt": "2026-12-03T18:28:22.028Z"
+          "checkedAt": "2026-12-04T17:04:07.326Z",
+          "fetchedAt": "2026-12-04T17:04:07.326Z",
+          "nextCheckAt": "2026-12-11T17:04:07.326Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/darkness-fallen-the-greystone-chronicles-book-3/",
@@ -28280,9 +28280,9 @@
         {
           "url": "https://podiumentertainment.com/series/1139/the-infinite-world",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:02.829Z",
-          "fetchedAt": "2026-11-26T18:28:02.829Z",
-          "nextCheckAt": "2026-12-03T18:28:02.829Z"
+          "checkedAt": "2026-12-04T17:03:50.077Z",
+          "fetchedAt": "2026-12-04T17:03:50.077Z",
+          "nextCheckAt": "2026-12-11T17:03:50.077Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/5275/moonlight-banishes-shadows",
@@ -29677,9 +29677,9 @@
         {
           "url": "https://podiumentertainment.com/series/696/the-menocht-loop",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:57.074Z",
-          "fetchedAt": "2026-11-26T18:27:57.074Z",
-          "nextCheckAt": "2026-12-03T18:27:57.074Z"
+          "checkedAt": "2026-12-04T17:03:44.559Z",
+          "fetchedAt": "2026-12-04T17:03:44.559Z",
+          "nextCheckAt": "2026-12-11T17:03:44.559Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/2048/the-false-ascendant",
@@ -34075,9 +34075,9 @@
         {
           "url": "https://podiumentertainment.com/series/1435/threadbare",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:53.925Z",
-          "fetchedAt": "2026-11-26T18:27:53.925Z",
-          "nextCheckAt": "2026-12-03T18:27:53.925Z"
+          "checkedAt": "2026-12-04T17:03:40.568Z",
+          "fetchedAt": "2026-12-04T17:03:40.568Z",
+          "nextCheckAt": "2026-12-11T17:03:40.568Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/1172/an-end-to-all-tails",
@@ -35692,9 +35692,9 @@
         {
           "url": "https://podiumentertainment.com/series/1786/undefined",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:52.076Z",
-          "fetchedAt": "2026-11-26T18:27:52.076Z",
-          "nextCheckAt": "2026-12-03T18:27:52.076Z"
+          "checkedAt": "2026-12-04T17:03:38.792Z",
+          "fetchedAt": "2026-12-04T17:03:38.792Z",
+          "nextCheckAt": "2026-12-11T17:03:38.792Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/153/fire-and-song",
@@ -36058,9 +36058,9 @@
         {
           "url": "https://soundbooththeater.com/series/world-of-chains/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:25.210Z",
-          "fetchedAt": "2026-11-26T18:28:25.210Z",
-          "nextCheckAt": "2026-12-03T18:28:25.210Z"
+          "checkedAt": "2026-12-04T17:04:10.624Z",
+          "fetchedAt": "2026-12-04T17:04:10.624Z",
+          "nextCheckAt": "2026-12-11T17:04:10.624Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/the-emissary-bard-world-of-chains-book-3/",
@@ -36439,9 +36439,9 @@
         {
           "url": "https://soundbooththeater.com/series/world-tree-trilogy/",
           "status": "present",
-          "checkedAt": "2026-11-26T18:27:57.521Z",
-          "fetchedAt": "2026-11-26T18:27:57.521Z",
-          "nextCheckAt": "2026-12-03T18:27:57.521Z"
+          "checkedAt": "2026-12-04T17:03:45.116Z",
+          "fetchedAt": "2026-12-04T17:03:45.116Z",
+          "nextCheckAt": "2026-12-11T17:03:45.116Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/demon-lords-world-tree-trilogy-book-2/",
@@ -42499,7 +42499,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
-          "observedAt": "2026-11-26T18:28:25.747Z",
+          "observedAt": "2026-12-04T17:04:11.309Z",
           "dueAt": null
         },
         {
@@ -42509,7 +42509,7 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes an observed released recording. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
-          "observedAt": "2026-11-26T18:28:25.747Z",
+          "observedAt": "2026-12-04T17:04:11.309Z",
           "dueAt": null
         },
         {
@@ -42519,7 +42519,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
-          "observedAt": "2026-11-26T18:28:25.747Z",
+          "observedAt": "2026-12-04T17:04:11.309Z",
           "dueAt": null
         },
         {
@@ -42529,7 +42529,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
-          "observedAt": "2026-11-26T18:28:25.747Z",
+          "observedAt": "2026-12-04T17:04:11.309Z",
           "dueAt": null
         },
         {
@@ -42692,9 +42692,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HHB4HYZC",
           "status": "present",
-          "checkedAt": "2026-11-26T18:28:25.747Z",
-          "fetchedAt": "2026-11-19T17:25:38.290Z",
-          "nextCheckAt": "2026-12-03T18:28:25.747Z"
+          "checkedAt": "2026-12-04T17:04:11.309Z",
+          "fetchedAt": "2026-12-04T17:04:11.309Z",
+          "nextCheckAt": "2027-03-04T17:04:11.309Z"
         }
       ]
     },
@@ -116188,10 +116188,10 @@
       ],
       "publicationStatus": "released",
       "completeness": {
-        "percent": 90,
-        "earned": 9,
+        "percent": 100,
+        "earned": 10,
         "possible": 10,
-        "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
+        "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
         "percent": 44,
@@ -116333,21 +116333,21 @@
         {
           "id": "reader-sample",
           "label": "Usable reader comments",
-          "status": "missing",
-          "available": false,
-          "explanation": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "status": "present",
+          "available": true,
+          "explanation": "1 usable comments are selected from 1 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-4",
+          "observedAt": "2026-12-04T17:04:21.465Z",
           "dueAt": null
         },
         {
           "id": "reader-adequacy",
           "label": "Reader sample adequacy",
-          "status": "missing",
+          "status": "unknown",
           "available": false,
-          "explanation": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "explanation": "1/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-4",
+          "observedAt": "2026-12-04T17:04:21.465Z",
           "dueAt": null
         },
         {
@@ -116356,7 +116356,7 @@
           "status": "missing",
           "available": false,
           "explanation": "No current set of reader-trait receipts is retained.",
-          "sourceUrl": null,
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-4",
           "observedAt": null,
           "dueAt": null
         },
@@ -116366,8 +116366,8 @@
           "status": "missing",
           "available": false,
           "explanation": "No retained reader observation is available.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-4",
+          "observedAt": "2026-12-04T17:04:21.465Z",
           "dueAt": null
         },
         {
@@ -116393,14 +116393,9 @@
           "message": "The cover URL has not been checked within 30 days; cached bytes and the earlier observation remain retained."
         },
         {
-          "code": "reader-sample",
-          "status": "missing",
-          "message": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook."
-        },
-        {
           "code": "reader-adequacy",
-          "status": "missing",
-          "message": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
+          "status": "unknown",
+          "message": "1/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
         },
         {
           "code": "reader-traits",
@@ -116423,7 +116418,7 @@
         "audioDateVerified": true,
         "coverAsset": true,
         "coverReviewed": false,
-        "readerSample": false,
+        "readerSample": true,
         "readerAdequate": false
       },
       "audio": {
@@ -116433,13 +116428,15 @@
         "releaseDate": "2023-10-25"
       },
       "reader": {
-        "retainedCount": 0,
-        "selectedCount": 0,
+        "retainedCount": 1,
+        "selectedCount": 1,
         "eligible": false,
         "minimum": 5,
         "currentTraits": false,
         "observation": "missing",
-        "sourceUrls": []
+        "sourceUrls": [
+          "https://hardcover.app/books/mark-of-the-fool-4"
+        ]
       },
       "cover": {
         "url": "https://m.media-amazon.com/images/I/51iXgWlBp2L._SL500_.jpg",
@@ -116772,10 +116769,10 @@
       ],
       "publicationStatus": "released",
       "completeness": {
-        "percent": 90,
-        "earned": 9,
+        "percent": 100,
+        "earned": 10,
         "possible": 10,
-        "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
+        "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
         "percent": 44,
@@ -116917,21 +116914,21 @@
         {
           "id": "reader-sample",
           "label": "Usable reader comments",
-          "status": "missing",
-          "available": false,
-          "explanation": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "status": "present",
+          "available": true,
+          "explanation": "2 usable comments are selected from 2 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-6",
+          "observedAt": "2026-12-04T17:04:32.778Z",
           "dueAt": null
         },
         {
           "id": "reader-adequacy",
           "label": "Reader sample adequacy",
-          "status": "missing",
+          "status": "unknown",
           "available": false,
-          "explanation": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "explanation": "2/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-6",
+          "observedAt": "2026-12-04T17:04:32.778Z",
           "dueAt": null
         },
         {
@@ -116940,7 +116937,7 @@
           "status": "missing",
           "available": false,
           "explanation": "No current set of reader-trait receipts is retained.",
-          "sourceUrl": null,
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-6",
           "observedAt": null,
           "dueAt": null
         },
@@ -116950,8 +116947,8 @@
           "status": "missing",
           "available": false,
           "explanation": "No retained reader observation is available.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "sourceUrl": "https://hardcover.app/books/mark-of-the-fool-6",
+          "observedAt": "2026-12-04T17:04:32.778Z",
           "dueAt": null
         },
         {
@@ -116977,14 +116974,9 @@
           "message": "The cover URL has not been checked within 30 days; cached bytes and the earlier observation remain retained."
         },
         {
-          "code": "reader-sample",
-          "status": "missing",
-          "message": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook."
-        },
-        {
           "code": "reader-adequacy",
-          "status": "missing",
-          "message": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
+          "status": "unknown",
+          "message": "2/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
         },
         {
           "code": "reader-traits",
@@ -117007,7 +116999,7 @@
         "audioDateVerified": true,
         "coverAsset": true,
         "coverReviewed": false,
-        "readerSample": false,
+        "readerSample": true,
         "readerAdequate": false
       },
       "audio": {
@@ -117017,13 +117009,15 @@
         "releaseDate": "2024-07-31"
       },
       "reader": {
-        "retainedCount": 0,
-        "selectedCount": 0,
+        "retainedCount": 2,
+        "selectedCount": 2,
         "eligible": false,
         "minimum": 5,
         "currentTraits": false,
         "observation": "missing",
-        "sourceUrls": []
+        "sourceUrls": [
+          "https://hardcover.app/books/mark-of-the-fool-6"
+        ]
       },
       "cover": {
         "url": "https://m.media-amazon.com/images/I/51u6ySoUgtL._SL500_.jpg",
