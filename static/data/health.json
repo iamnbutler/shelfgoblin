@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T17:04:37.334Z",
+  "generatedAt": "2026-12-05T17:17:17.500Z",
   "definitions": {
     "completeness": "Data presence, not bibliography completeness: equal weight for source-description, original-summary, extracted-metadata, jev-assessment, audio-edition, audio-date, narrator, runtime, cover-asset, reader-sample. Stale or unverified retained values can earn presence credit; corrupt unusable values cannot.",
     "evidenceQuality": "Current evidence/review checks, never a rating of a book: equal weight for source-description, reviewed-metadata, audio-verified, audio-date, cover-observation, reader-adequacy, reader-traits, reader-observation, source-freshness. Only present/current checks earn credit. No model confidence is converted into a quality score.",
@@ -227,9 +227,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "10/10 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/1-lifesteal/",
           "observedAt": "2026-11-28T16:55:59.656Z",
           "dueAt": "2026-12-05T16:55:59.656Z"
@@ -342,6 +342,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -366,7 +371,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/1-lifesteal/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:55:59.656Z",
           "fetchedAt": "2026-11-28T16:55:59.656Z",
           "nextCheckAt": "2026-12-05T16:55:59.656Z"
@@ -2220,8 +2225,8 @@
           "available": true,
           "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/accidental-champion/",
-          "observedAt": "2026-11-27T18:15:30.014Z",
-          "dueAt": "2026-12-04T18:15:30.014Z"
+          "observedAt": "2026-12-05T17:16:56.853Z",
+          "dueAt": "2026-12-12T17:16:56.853Z"
         },
         {
           "id": "series-summary",
@@ -2361,9 +2366,9 @@
         {
           "url": "https://aethonbooks.com/book-series/accidental-champion/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:30.014Z",
-          "fetchedAt": "2026-11-27T18:15:30.014Z",
-          "nextCheckAt": "2026-12-04T18:15:30.014Z"
+          "checkedAt": "2026-12-05T17:16:56.853Z",
+          "fetchedAt": "2026-12-05T17:16:56.853Z",
+          "nextCheckAt": "2026-12-12T17:16:56.853Z"
         },
         {
           "url": "https://aethonbooks.com/book/accidental-champion-2/",
@@ -2665,8 +2670,8 @@
           "available": true,
           "explanation": "4/4 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/accidental-healer/",
-          "observedAt": "2026-11-27T18:15:13.892Z",
-          "dueAt": "2026-12-04T18:15:13.892Z"
+          "observedAt": "2026-12-05T17:16:43.349Z",
+          "dueAt": "2026-12-12T17:16:43.349Z"
         },
         {
           "id": "series-summary",
@@ -2801,9 +2806,9 @@
         {
           "url": "https://aethonbooks.com/book-series/accidental-healer/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:13.892Z",
-          "fetchedAt": "2026-11-27T18:15:13.892Z",
-          "nextCheckAt": "2026-12-04T18:15:13.892Z"
+          "checkedAt": "2026-12-05T17:16:43.349Z",
+          "fetchedAt": "2026-12-05T17:16:43.349Z",
+          "nextCheckAt": "2026-12-12T17:16:43.349Z"
         },
         {
           "url": "https://aethonbooks.com/book/accidental-healer-2/",
@@ -3029,8 +3034,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/alan-buys-the-universe/",
-          "observedAt": "2026-11-28T16:55:57.186Z",
-          "dueAt": "2026-12-05T16:55:57.186Z"
+          "observedAt": "2026-12-05T17:16:58.763Z",
+          "dueAt": "2026-12-12T17:16:58.763Z"
         },
         {
           "id": "series-summary",
@@ -3130,9 +3135,9 @@
         {
           "url": "https://aethonbooks.com/book-series/alan-buys-the-universe/",
           "status": "present",
-          "checkedAt": "2026-11-28T16:55:57.186Z",
-          "fetchedAt": "2026-11-28T16:55:57.186Z",
-          "nextCheckAt": "2026-12-05T16:55:57.186Z"
+          "checkedAt": "2026-12-05T17:16:58.763Z",
+          "fetchedAt": "2026-12-05T17:16:58.763Z",
+          "nextCheckAt": "2026-12-12T17:16:58.763Z"
         },
         {
           "url": "https://aethonbooks.com/book/alan-buys-the-universe-2/",
@@ -6136,8 +6141,8 @@
           "available": true,
           "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-chef/",
-          "observedAt": "2026-11-27T18:15:10.458Z",
-          "dueAt": "2026-12-04T18:15:10.458Z"
+          "observedAt": "2026-12-05T17:16:37.879Z",
+          "dueAt": "2026-12-12T17:16:37.879Z"
         },
         {
           "id": "series-summary",
@@ -6282,9 +6287,9 @@
         {
           "url": "https://aethonbooks.com/book-series/arcane-chef/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:10.458Z",
-          "fetchedAt": "2026-11-27T18:15:10.458Z",
-          "nextCheckAt": "2026-12-04T18:15:10.458Z"
+          "checkedAt": "2026-12-05T17:16:37.879Z",
+          "fetchedAt": "2026-12-05T17:16:37.879Z",
+          "nextCheckAt": "2026-12-12T17:16:37.879Z"
         },
         {
           "url": "https://aethonbooks.com/book/arcane-chef-2/",
@@ -6879,8 +6884,8 @@
           "available": true,
           "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcanist-in-another-world/",
-          "observedAt": "2026-11-28T16:55:58.421Z",
-          "dueAt": "2026-12-05T16:55:58.421Z"
+          "observedAt": "2026-12-05T17:17:00.055Z",
+          "dueAt": "2026-12-12T17:17:00.055Z"
         },
         {
           "id": "series-summary",
@@ -7010,9 +7015,9 @@
         {
           "url": "https://aethonbooks.com/book-series/arcanist-in-another-world/",
           "status": "present",
-          "checkedAt": "2026-11-28T16:55:58.421Z",
-          "fetchedAt": "2026-11-28T16:55:58.421Z",
-          "nextCheckAt": "2026-12-05T16:55:58.421Z"
+          "checkedAt": "2026-12-05T17:17:00.055Z",
+          "fetchedAt": "2026-12-05T17:17:00.055Z",
+          "nextCheckAt": "2026-12-12T17:17:00.055Z"
         },
         {
           "url": "https://aethonbooks.com/book/arcanist-in-another-world-2/",
@@ -7422,9 +7427,9 @@
         {
           "url": "https://soundbooththeater.com/series/archemi-online-chronicles/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:15.558Z",
-          "fetchedAt": "2026-11-27T18:15:15.558Z",
-          "nextCheckAt": "2026-12-04T18:15:15.558Z"
+          "checkedAt": "2026-12-05T17:16:45.020Z",
+          "fetchedAt": "2026-12-05T17:16:45.020Z",
+          "nextCheckAt": "2026-12-12T17:16:45.020Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/archemi-online-chronicles-book-1-5-fugitive-status/",
@@ -12604,8 +12609,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/chronicles-of-sir-crabby/",
-          "observedAt": "2026-11-27T18:15:26.177Z",
-          "dueAt": "2026-12-04T18:15:26.177Z"
+          "observedAt": "2026-12-05T17:16:53.648Z",
+          "dueAt": "2026-12-12T17:16:53.648Z"
         },
         {
           "id": "series-summary",
@@ -12730,9 +12735,9 @@
         {
           "url": "https://aethonbooks.com/book-series/chronicles-of-sir-crabby/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:26.177Z",
-          "fetchedAt": "2026-11-27T18:15:26.177Z",
-          "nextCheckAt": "2026-12-04T18:15:26.177Z"
+          "checkedAt": "2026-12-05T17:16:53.648Z",
+          "fetchedAt": "2026-12-05T17:16:53.648Z",
+          "nextCheckAt": "2026-12-12T17:16:53.648Z"
         },
         {
           "url": "https://aethonbooks.com/book/deepwater-dungeon/",
@@ -13519,8 +13524,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/class-shift/",
-          "observedAt": "2026-11-27T18:15:28.067Z",
-          "dueAt": "2026-12-04T18:15:28.067Z"
+          "observedAt": "2026-12-05T17:16:54.939Z",
+          "dueAt": "2026-12-12T17:16:54.939Z"
         },
         {
           "id": "series-summary",
@@ -13620,9 +13625,9 @@
         {
           "url": "https://aethonbooks.com/book-series/class-shift/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:28.067Z",
-          "fetchedAt": "2026-11-27T18:15:28.067Z",
-          "nextCheckAt": "2026-12-04T18:15:28.067Z"
+          "checkedAt": "2026-12-05T17:16:54.939Z",
+          "fetchedAt": "2026-12-05T17:16:54.939Z",
+          "nextCheckAt": "2026-12-12T17:16:54.939Z"
         },
         {
           "url": "https://aethonbooks.com/book/unbalanced/",
@@ -15862,9 +15867,9 @@
         {
           "url": "https://soundbooththeater.com/series/dinosaur-dungeon/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:17.512Z",
-          "fetchedAt": "2026-11-27T18:15:17.512Z",
-          "nextCheckAt": "2026-12-04T18:15:17.512Z"
+          "checkedAt": "2026-12-05T17:16:46.396Z",
+          "fetchedAt": "2026-12-05T17:16:46.396Z",
+          "nextCheckAt": "2026-12-12T17:16:46.396Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/dinosaur-dungeon-book-3-greed/",
@@ -17123,9 +17128,9 @@
         {
           "url": "https://podiumentertainment.com/series/56/dungeon-life",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:22.506Z",
-          "fetchedAt": "2026-11-27T18:15:22.506Z",
-          "nextCheckAt": "2026-12-04T18:15:22.506Z"
+          "checkedAt": "2026-12-05T17:16:51.411Z",
+          "fetchedAt": "2026-12-05T17:16:51.411Z",
+          "nextCheckAt": "2026-12-12T17:16:51.411Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/108927/dungeon-life-4",
@@ -17502,9 +17507,9 @@
         {
           "url": "https://soundbooththeater.com/series/elemental-dungeon-series/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:19.192Z",
-          "fetchedAt": "2026-11-27T18:15:19.192Z",
-          "nextCheckAt": "2026-12-04T18:15:19.192Z"
+          "checkedAt": "2026-12-05T17:16:47.759Z",
+          "fetchedAt": "2026-12-05T17:16:47.759Z",
+          "nextCheckAt": "2026-12-12T17:16:47.759Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/bone-dungeon-elemental-dungeon-series-book-1/",
@@ -23093,8 +23098,8 @@
           "available": true,
           "explanation": "13/13 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/rise-of-the-living-forge/",
-          "observedAt": "2026-11-27T18:15:22.181Z",
-          "dueAt": "2026-12-04T18:15:22.181Z"
+          "observedAt": "2026-12-05T17:16:50.763Z",
+          "dueAt": "2026-12-12T17:16:50.763Z"
         },
         {
           "id": "series-summary",
@@ -23194,9 +23199,9 @@
         {
           "url": "https://aethonbooks.com/book-series/rise-of-the-living-forge/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:22.181Z",
-          "fetchedAt": "2026-11-27T18:15:22.181Z",
-          "nextCheckAt": "2026-12-04T18:15:22.181Z"
+          "checkedAt": "2026-12-05T17:16:50.763Z",
+          "fetchedAt": "2026-12-05T17:16:50.763Z",
+          "nextCheckAt": "2026-12-12T17:16:50.763Z"
         },
         {
           "url": "https://aethonbooks.com/book/rise-of-the-living-forge-2/",
@@ -24052,9 +24057,9 @@
         {
           "url": "https://soundbooththeater.com/series/shadow-sun-series/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:21.901Z",
-          "fetchedAt": "2026-11-27T18:15:21.901Z",
-          "nextCheckAt": "2026-12-04T18:15:21.901Z"
+          "checkedAt": "2026-12-05T17:16:50.459Z",
+          "fetchedAt": "2026-12-05T17:16:50.459Z",
+          "nextCheckAt": "2026-12-12T17:16:50.459Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/shadow-sun-expansion-shadow-sun-series-book-2/",
@@ -24439,9 +24444,9 @@
         {
           "url": "https://soundbooththeater.com/series/stonehaven-league/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:20.535Z",
-          "fetchedAt": "2026-11-27T18:15:20.535Z",
-          "nextCheckAt": "2026-12-04T18:15:20.535Z"
+          "checkedAt": "2026-12-05T17:16:49.100Z",
+          "fetchedAt": "2026-12-05T17:16:49.100Z",
+          "nextCheckAt": "2026-12-12T17:16:49.100Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/cavern-of-spirits-a-litrpg-and-gamelit-adventure-stonehaven-league-book-3/",
@@ -27087,9 +27092,9 @@
         {
           "url": "https://tomlitrpg.com/the-grand-game/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:12.102Z",
-          "fetchedAt": "2026-11-27T18:15:12.102Z",
-          "nextCheckAt": "2026-12-04T18:15:12.102Z"
+          "checkedAt": "2026-12-05T17:16:41.469Z",
+          "fetchedAt": "2026-12-05T17:16:41.469Z",
+          "nextCheckAt": "2026-12-12T17:16:41.469Z"
         }
       ]
     },
@@ -28337,10 +28342,10 @@
         "explanation": "75/83 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
-        "percent": 50,
-        "earned": 37,
+        "percent": 39,
+        "earned": 29,
         "possible": 74,
-        "explanation": "37/74 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
+        "explanation": "29/74 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
       },
       "checks": [
         {
@@ -28518,7 +28523,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "16/17 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "8/17 associated source checks are current; 8 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.litrpg.com/updates-1",
           "observedAt": null,
           "dueAt": null
@@ -28596,9 +28601,14 @@
           "message": "Publishable reader context: 7/8 works are missing."
         },
         {
+          "code": "source-freshness:stale",
+          "status": "stale",
+          "message": "Source checks: 8/8 works are stale."
+        },
+        {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "16/17 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "8/17 associated source checks are current; 8 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -28681,56 +28691,56 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-alliances",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:07.168Z",
           "fetchedAt": "2026-11-28T16:56:07.168Z",
           "nextCheckAt": "2026-12-05T16:56:07.168Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-catacombs",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:05.775Z",
           "fetchedAt": "2026-11-28T16:56:05.775Z",
           "nextCheckAt": "2026-12-05T16:56:05.775Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-catacombs-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:04.229Z",
           "fetchedAt": "2026-11-28T16:56:04.229Z",
           "nextCheckAt": "2026-12-05T16:56:04.229Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-forging",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:09.766Z",
           "fetchedAt": "2026-11-28T16:56:09.766Z",
           "nextCheckAt": "2026-12-05T16:56:09.766Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-founding",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:01.266Z",
           "fetchedAt": "2026-11-28T16:56:01.266Z",
           "nextCheckAt": "2026-12-05T16:56:01.266Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-founding-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:10.998Z",
           "fetchedAt": "2026-11-28T16:56:10.998Z",
           "nextCheckAt": "2026-12-05T16:56:10.998Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-raiders",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:08.530Z",
           "fetchedAt": "2026-11-28T16:56:08.530Z",
           "nextCheckAt": "2026-12-05T16:56:08.530Z"
         },
         {
           "url": "https://www.litrpg.com/the-land-raiders-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:02.649Z",
           "fetchedAt": "2026-11-28T16:56:02.649Z",
           "nextCheckAt": "2026-12-05T16:56:02.649Z"
@@ -34885,16 +34895,16 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:30.549Z",
+          "checkedAt": "2026-12-05T17:17:00.330Z",
           "fetchedAt": "2026-11-20T17:00:20.839Z",
-          "nextCheckAt": "2026-12-04T18:15:30.549Z"
+          "nextCheckAt": "2026-12-12T17:17:00.330Z"
         },
         {
           "url": "https://podiumentertainment.com/series/87/victor-of-tucson",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:25.296Z",
-          "fetchedAt": "2026-11-27T18:15:25.296Z",
-          "nextCheckAt": "2026-12-04T18:15:25.296Z"
+          "checkedAt": "2026-12-05T17:16:52.753Z",
+          "fetchedAt": "2026-12-05T17:16:52.753Z",
+          "nextCheckAt": "2026-12-12T17:16:52.753Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/108100/void-forged",
@@ -35326,9 +35336,9 @@
         {
           "url": "https://soundbooththeater.com/series/war-aeternus/",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:14.184Z",
-          "fetchedAt": "2026-11-27T18:15:14.184Z",
-          "nextCheckAt": "2026-12-04T18:15:14.184Z"
+          "checkedAt": "2026-12-05T17:16:43.650Z",
+          "fetchedAt": "2026-12-05T17:16:43.650Z",
+          "nextCheckAt": "2026-12-12T17:16:43.650Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/war-aeternus-2-sacrifices/",
@@ -155740,10 +155750,10 @@
         "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 89,
-        "earned": 8,
+        "percent": 78,
+        "earned": 7,
         "possible": 9,
-        "explanation": "8/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "7/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -155919,12 +155929,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B071DNLS1F",
-          "observedAt": "2026-09-19T05:44:17.234Z",
-          "dueAt": "2026-12-18T05:44:17.234Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-founding",
+          "observedAt": "2026-11-28T16:56:01.266Z",
+          "dueAt": "2026-12-05T16:56:01.266Z"
         }
       ],
       "issues": [
@@ -155932,6 +155942,11 @@
           "code": "cover-observation",
           "status": "stale",
           "message": "The cover URL has not been checked within 30 days; cached bytes and the earlier observation remain retained."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -155982,7 +155997,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-founding",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:01.266Z",
           "fetchedAt": "2026-11-28T16:56:01.266Z",
           "nextCheckAt": "2026-12-05T16:56:01.266Z"
@@ -156006,10 +156021,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -156185,12 +156200,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B072VTTP23",
-          "observedAt": "2026-09-19T05:44:18.510Z",
-          "dueAt": "2026-12-18T05:44:18.510Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-forging",
+          "observedAt": "2026-11-28T16:56:09.766Z",
+          "dueAt": "2026-12-05T16:56:09.766Z"
         }
       ],
       "issues": [
@@ -156223,6 +156238,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -156271,7 +156291,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-forging",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:09.766Z",
           "fetchedAt": "2026-11-28T16:56:09.766Z",
           "nextCheckAt": "2026-12-05T16:56:09.766Z"
@@ -156295,10 +156315,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -156474,12 +156494,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07424XXN2",
-          "observedAt": "2026-09-19T05:44:19.793Z",
-          "dueAt": "2026-12-18T05:44:19.793Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-alliances",
+          "observedAt": "2026-11-28T16:56:07.168Z",
+          "dueAt": "2026-12-05T16:56:07.168Z"
         }
       ],
       "issues": [
@@ -156512,6 +156532,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -156560,7 +156585,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-alliances",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:07.168Z",
           "fetchedAt": "2026-11-28T16:56:07.168Z",
           "nextCheckAt": "2026-12-05T16:56:07.168Z"
@@ -156584,10 +156609,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -156763,12 +156788,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B074V9MCRJ",
-          "observedAt": "2026-09-19T05:44:21.065Z",
-          "dueAt": "2026-12-18T05:44:21.065Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-catacombs",
+          "observedAt": "2026-11-28T16:56:05.775Z",
+          "dueAt": "2026-12-05T16:56:05.775Z"
         }
       ],
       "issues": [
@@ -156801,6 +156826,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -156849,7 +156879,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-catacombs",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:05.775Z",
           "fetchedAt": "2026-11-28T16:56:05.775Z",
           "nextCheckAt": "2026-12-05T16:56:05.775Z"
@@ -156873,10 +156903,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -157052,12 +157082,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B076PPCJRM",
-          "observedAt": "2026-09-19T05:44:22.348Z",
-          "dueAt": "2026-12-18T05:44:22.348Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-catacombs-1",
+          "observedAt": "2026-11-28T16:56:04.229Z",
+          "dueAt": "2026-12-05T16:56:04.229Z"
         }
       ],
       "issues": [
@@ -157090,6 +157120,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -157138,7 +157173,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-catacombs-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:04.229Z",
           "fetchedAt": "2026-11-28T16:56:04.229Z",
           "nextCheckAt": "2026-12-05T16:56:04.229Z"
@@ -157162,10 +157197,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -157341,12 +157376,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B078NZ6PFP",
-          "observedAt": "2026-09-19T05:44:23.631Z",
-          "dueAt": "2026-12-18T05:44:23.631Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-raiders",
+          "observedAt": "2026-11-28T16:56:08.530Z",
+          "dueAt": "2026-12-05T16:56:08.530Z"
         }
       ],
       "issues": [
@@ -157379,6 +157414,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -157427,7 +157467,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-raiders",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:08.530Z",
           "fetchedAt": "2026-11-28T16:56:08.530Z",
           "nextCheckAt": "2026-12-05T16:56:08.530Z"
@@ -157451,10 +157491,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -157630,12 +157670,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07F3MCHF4",
-          "observedAt": "2026-09-19T05:44:24.913Z",
-          "dueAt": "2026-12-18T05:44:24.913Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-raiders-1",
+          "observedAt": "2026-11-28T16:56:02.649Z",
+          "dueAt": "2026-12-05T16:56:02.649Z"
         }
       ],
       "issues": [
@@ -157668,6 +157708,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -157716,7 +157761,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-raiders-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:02.649Z",
           "fetchedAt": "2026-11-28T16:56:02.649Z",
           "nextCheckAt": "2026-12-05T16:56:02.649Z"
@@ -157740,10 +157785,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -157919,12 +157964,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B088WZZX2W",
-          "observedAt": "2026-09-19T05:44:26.187Z",
-          "dueAt": "2026-12-18T05:44:26.187Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-founding-1",
+          "observedAt": "2026-11-28T16:56:10.998Z",
+          "dueAt": "2026-12-05T16:56:10.998Z"
         }
       ],
       "issues": [
@@ -157957,6 +158002,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -158005,7 +158055,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-founding-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-11-28T16:56:10.998Z",
           "fetchedAt": "2026-11-28T16:56:10.998Z",
           "nextCheckAt": "2026-12-05T16:56:10.998Z"
@@ -194519,7 +194569,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-11-27T18:15:30.549Z",
+          "observedAt": "2026-12-05T17:17:00.330Z",
           "dueAt": null
         },
         {
@@ -194529,8 +194579,8 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes a current preorder schedule. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-11-27T18:15:30.549Z",
-          "dueAt": "2026-12-04T18:15:30.549Z"
+          "observedAt": "2026-12-05T17:17:00.330Z",
+          "dueAt": "2026-12-12T17:17:00.330Z"
         },
         {
           "id": "narrator",
@@ -194539,7 +194589,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-11-27T18:15:30.549Z",
+          "observedAt": "2026-12-05T17:17:00.330Z",
           "dueAt": null
         },
         {
@@ -194549,7 +194599,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-11-27T18:15:30.549Z",
+          "observedAt": "2026-12-05T17:17:00.330Z",
           "dueAt": null
         },
         {
@@ -194629,8 +194679,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-11-27T18:15:30.549Z",
-          "dueAt": "2026-12-04T18:15:30.549Z"
+          "observedAt": "2026-12-05T17:17:00.330Z",
+          "dueAt": "2026-12-12T17:17:00.330Z"
         }
       ],
       "issues": [
@@ -194725,9 +194775,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
           "status": "present",
-          "checkedAt": "2026-11-27T18:15:30.549Z",
+          "checkedAt": "2026-12-05T17:17:00.330Z",
           "fetchedAt": "2026-11-20T17:00:20.839Z",
-          "nextCheckAt": "2026-12-04T18:15:30.549Z"
+          "nextCheckAt": "2026-12-12T17:17:00.330Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/175968/conqueror",
