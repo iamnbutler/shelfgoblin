@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T20:31:56.528Z",
+  "generatedAt": "2026-12-15T05:17:28.491Z",
   "definitions": {
     "completeness": "Data presence, not bibliography completeness: equal weight for source-description, original-summary, extracted-metadata, jev-assessment, audio-edition, audio-date, narrator, runtime, cover-asset, reader-sample. Stale or unverified retained values can earn presence credit; corrupt unusable values cannot.",
     "evidenceQuality": "Current evidence/review checks, never a rating of a book: equal weight for source-description, reviewed-metadata, audio-verified, audio-date, cover-observation, reader-adequacy, reader-traits, reader-observation, source-freshness. Only present/current checks earn credit. No model confidence is converted into a quality score.",
@@ -227,9 +227,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "10/10 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/1-lifesteal/",
           "observedAt": "2026-12-06T17:13:46.590Z",
           "dueAt": "2026-12-13T17:13:46.590Z"
@@ -342,6 +342,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -366,7 +371,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/1-lifesteal/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:46.590Z",
           "fetchedAt": "2026-12-06T17:13:46.590Z",
           "nextCheckAt": "2026-12-13T17:13:46.590Z"
@@ -638,9 +643,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "16/16 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "15/16 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/12-miles-below/",
           "observedAt": "2026-12-06T17:13:27.401Z",
           "dueAt": "2026-12-13T17:13:27.401Z"
@@ -773,6 +778,11 @@
           "message": "Publishable reader context: 8/8 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "15/16 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -792,7 +802,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/12-miles-below/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:27.401Z",
           "fetchedAt": "2026-12-06T17:13:27.401Z",
           "nextCheckAt": "2026-12-13T17:13:27.401Z"
@@ -1109,8 +1119,8 @@
           "available": true,
           "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-dragon-idols-reincarnation-tale/",
-          "observedAt": "2026-12-02T05:51:33.803Z",
-          "dueAt": "2026-12-09T05:51:33.803Z"
+          "observedAt": "2026-12-15T05:16:44.365Z",
+          "dueAt": "2026-12-22T05:16:44.365Z"
         },
         {
           "id": "series-summary",
@@ -1205,9 +1215,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-dragon-idols-reincarnation-tale/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:33.803Z",
-          "fetchedAt": "2026-12-02T05:51:33.803Z",
-          "nextCheckAt": "2026-12-09T05:51:33.803Z"
+          "checkedAt": "2026-12-15T05:16:44.365Z",
+          "fetchedAt": "2026-12-15T05:16:44.365Z",
+          "nextCheckAt": "2026-12-22T05:16:44.365Z"
         },
         {
           "url": "https://aethonbooks.com/book/__trashed/",
@@ -1510,8 +1520,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-dream-of-wings-flame/",
-          "observedAt": "2026-12-02T05:51:35.743Z",
-          "dueAt": "2026-12-09T05:51:35.743Z"
+          "observedAt": "2026-12-15T05:16:46.227Z",
+          "dueAt": "2026-12-22T05:16:46.227Z"
         },
         {
           "id": "series-summary",
@@ -1611,9 +1621,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-dream-of-wings-flame/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:35.743Z",
-          "fetchedAt": "2026-12-02T05:51:35.743Z",
-          "nextCheckAt": "2026-12-09T05:51:35.743Z"
+          "checkedAt": "2026-12-15T05:16:46.227Z",
+          "fetchedAt": "2026-12-15T05:16:46.227Z",
+          "nextCheckAt": "2026-12-22T05:16:46.227Z"
         },
         {
           "url": "https://aethonbooks.com/book/a-dream-of-wings-flame/",
@@ -1859,8 +1869,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/a-summoner-awakens/",
-          "observedAt": "2026-12-02T05:51:37.029Z",
-          "dueAt": "2026-12-09T05:51:37.029Z"
+          "observedAt": "2026-12-15T05:16:48.049Z",
+          "dueAt": "2026-12-22T05:16:48.049Z"
         },
         {
           "id": "series-summary",
@@ -1965,9 +1975,9 @@
         {
           "url": "https://aethonbooks.com/book-series/a-summoner-awakens/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:37.029Z",
-          "fetchedAt": "2026-12-02T05:51:37.029Z",
-          "nextCheckAt": "2026-12-09T05:51:37.029Z"
+          "checkedAt": "2026-12-15T05:16:48.049Z",
+          "fetchedAt": "2026-12-15T05:16:48.049Z",
+          "nextCheckAt": "2026-12-22T05:16:48.049Z"
         },
         {
           "url": "https://aethonbooks.com/book/ascension/",
@@ -2000,9 +2010,9 @@
         {
           "url": "https://soundbooththeater.com/series/a-summoner-awakens/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:37.249Z",
-          "fetchedAt": "2026-12-02T05:51:37.249Z",
-          "nextCheckAt": "2026-12-09T05:51:37.249Z"
+          "checkedAt": "2026-12-15T05:16:46.427Z",
+          "fetchedAt": "2026-12-15T05:16:46.427Z",
+          "nextCheckAt": "2026-12-22T05:16:46.427Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/a-summoner-awakens-book-2-ascension/",
@@ -2216,9 +2226,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "14/15 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/accidental-champion/",
           "observedAt": "2026-12-05T17:16:56.853Z",
           "dueAt": "2026-12-12T17:16:56.853Z"
@@ -2336,6 +2346,11 @@
           "message": "Publishable reader context: 9/9 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "14/15 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -2360,7 +2375,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/accidental-champion/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:56.853Z",
           "fetchedAt": "2026-12-05T17:16:56.853Z",
           "nextCheckAt": "2026-12-12T17:16:56.853Z"
@@ -2661,9 +2676,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "4/4 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "3/4 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/accidental-healer/",
           "observedAt": "2026-12-05T17:16:43.349Z",
           "dueAt": "2026-12-12T17:16:43.349Z"
@@ -2776,6 +2791,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "3/4 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -2800,7 +2820,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/accidental-healer/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:43.349Z",
           "fetchedAt": "2026-12-05T17:16:43.349Z",
           "nextCheckAt": "2026-12-12T17:16:43.349Z"
@@ -3025,9 +3045,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/alan-buys-the-universe/",
           "observedAt": "2026-12-05T17:16:58.763Z",
           "dueAt": "2026-12-12T17:16:58.763Z"
@@ -3105,6 +3125,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -3129,7 +3154,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/alan-buys-the-universe/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:58.763Z",
           "fetchedAt": "2026-12-05T17:16:58.763Z",
           "nextCheckAt": "2026-12-12T17:16:58.763Z"
@@ -3376,9 +3401,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/all-the-dust-that-falls/",
           "observedAt": "2026-12-04T17:03:50.556Z",
           "dueAt": "2026-12-11T17:03:50.556Z"
@@ -3461,6 +3486,11 @@
           "message": "Publishable reader context: 4/4 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -3485,7 +3515,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/all-the-dust-that-falls/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:50.556Z",
           "fetchedAt": "2026-12-04T17:03:50.556Z",
           "nextCheckAt": "2026-12-11T17:03:50.556Z"
@@ -3900,9 +3930,9 @@
         {
           "url": "https://podiumentertainment.com/series/1729/all-the-skills",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:13.618Z",
-          "fetchedAt": "2026-12-02T05:51:13.618Z",
-          "nextCheckAt": "2026-12-09T05:51:13.618Z"
+          "checkedAt": "2026-12-15T05:16:21.347Z",
+          "fetchedAt": "2026-12-15T05:16:21.347Z",
+          "nextCheckAt": "2026-12-22T05:16:21.347Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/134665/all-the-skills-6",
@@ -4152,8 +4182,8 @@
           "available": true,
           "explanation": "12/12 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/an-outcast-in-another-world/",
-          "observedAt": "2026-12-02T05:51:38.315Z",
-          "dueAt": "2026-12-09T05:51:38.315Z"
+          "observedAt": "2026-12-15T05:16:49.903Z",
+          "dueAt": "2026-12-22T05:16:49.903Z"
         },
         {
           "id": "series-summary",
@@ -4293,9 +4323,9 @@
         {
           "url": "https://aethonbooks.com/book-series/an-outcast-in-another-world/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:38.315Z",
-          "fetchedAt": "2026-12-02T05:51:38.315Z",
-          "nextCheckAt": "2026-12-09T05:51:38.315Z"
+          "checkedAt": "2026-12-15T05:16:49.903Z",
+          "fetchedAt": "2026-12-15T05:16:49.903Z",
+          "nextCheckAt": "2026-12-22T05:16:49.903Z"
         },
         {
           "url": "https://aethonbooks.com/book/ascendant-insanity/",
@@ -4576,8 +4606,8 @@
           "available": true,
           "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/apocalypse-cultivation/",
-          "observedAt": "2026-12-02T05:51:40.215Z",
-          "dueAt": "2026-12-09T05:51:40.215Z"
+          "observedAt": "2026-12-15T05:16:51.724Z",
+          "dueAt": "2026-12-22T05:16:51.724Z"
         },
         {
           "id": "series-summary",
@@ -4667,9 +4697,9 @@
         {
           "url": "https://aethonbooks.com/book-series/apocalypse-cultivation/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:40.215Z",
-          "fetchedAt": "2026-12-02T05:51:40.215Z",
-          "nextCheckAt": "2026-12-09T05:51:40.215Z"
+          "checkedAt": "2026-12-15T05:16:51.724Z",
+          "fetchedAt": "2026-12-15T05:16:51.724Z",
+          "nextCheckAt": "2026-12-22T05:16:51.724Z"
         },
         {
           "url": "https://aethonbooks.com/book/savage-webs/",
@@ -4900,12 +4930,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0BRBS1D87",
-          "observedAt": "2026-09-19T04:44:55.790Z",
-          "dueAt": "2026-12-18T04:44:55.790Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/1066/apocalypse-parenting",
+          "observedAt": "2026-12-04T17:03:42.698Z",
+          "dueAt": "2026-12-11T17:03:42.698Z"
         },
         {
           "id": "series-summary",
@@ -4995,6 +5025,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -5048,13 +5083,13 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:53.876Z",
+          "checkedAt": "2026-12-15T05:16:53.767Z",
           "fetchedAt": "2026-09-19T04:45:00.882Z",
-          "nextCheckAt": "2026-12-13T17:13:53.876Z"
+          "nextCheckAt": "2026-12-22T05:16:53.767Z"
         },
         {
           "url": "https://podiumentertainment.com/series/1066/apocalypse-parenting",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:42.698Z",
           "fetchedAt": "2026-12-04T17:03:42.698Z",
           "nextCheckAt": "2026-12-11T17:03:42.698Z"
@@ -5298,8 +5333,8 @@
           "available": true,
           "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/apocalypse-tamer/",
-          "observedAt": "2026-12-02T05:51:42.094Z",
-          "dueAt": "2026-12-09T05:51:42.094Z"
+          "observedAt": "2026-12-15T05:16:52.948Z",
+          "dueAt": "2026-12-22T05:16:52.948Z"
         },
         {
           "id": "series-summary",
@@ -5409,9 +5444,9 @@
         {
           "url": "https://aethonbooks.com/book-series/apocalypse-tamer/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:42.094Z",
-          "fetchedAt": "2026-12-02T05:51:42.094Z",
-          "nextCheckAt": "2026-12-09T05:51:42.094Z"
+          "checkedAt": "2026-12-15T05:16:52.948Z",
+          "fetchedAt": "2026-12-15T05:16:52.948Z",
+          "nextCheckAt": "2026-12-22T05:16:52.948Z"
         },
         {
           "url": "https://aethonbooks.com/book/apocalypse-tamer-2/",
@@ -5671,9 +5706,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "13/15 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-ascension/",
           "observedAt": "2026-12-06T17:13:45.300Z",
           "dueAt": "2026-12-13T17:13:45.300Z"
@@ -5791,6 +5826,11 @@
           "message": "Publishable reader context: 1/6 works are unknown."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "13/15 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-summary",
           "status": "stale",
           "message": "A summary is retained but no current extraction or source-bound review establishes it for this evidence."
@@ -5830,7 +5870,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/arcane-ascension/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:45.300Z",
           "fetchedAt": "2026-12-06T17:13:45.300Z",
           "nextCheckAt": "2026-12-13T17:13:45.300Z"
@@ -5886,7 +5926,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/388/fantasy/arcane-ascension",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-02T05:51:42.405Z",
           "fetchedAt": "2026-12-02T05:51:42.405Z",
           "nextCheckAt": "2026-12-09T05:51:42.405Z"
@@ -6132,9 +6172,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-chef/",
           "observedAt": "2026-12-05T17:16:37.879Z",
           "dueAt": "2026-12-12T17:16:37.879Z"
@@ -6257,6 +6297,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -6281,7 +6326,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/arcane-chef/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:37.879Z",
           "fetchedAt": "2026-12-05T17:16:37.879Z",
           "nextCheckAt": "2026-12-12T17:16:37.879Z"
@@ -6520,9 +6565,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcane-veterinarian/",
           "observedAt": "2026-12-04T17:04:01.677Z",
           "dueAt": "2026-12-11T17:04:01.677Z"
@@ -6605,6 +6650,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -6629,7 +6679,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/arcane-veterinarian/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:01.677Z",
           "fetchedAt": "2026-12-04T17:04:01.677Z",
           "nextCheckAt": "2026-12-11T17:04:01.677Z"
@@ -6875,9 +6925,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/arcanist-in-another-world/",
           "observedAt": "2026-12-05T17:17:00.055Z",
           "dueAt": "2026-12-12T17:17:00.055Z"
@@ -6985,6 +7035,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -7009,7 +7064,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/arcanist-in-another-world/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:17:00.055Z",
           "fetchedAt": "2026-12-05T17:17:00.055Z",
           "nextCheckAt": "2026-12-12T17:17:00.055Z"
@@ -7245,12 +7300,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "14/14 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07KWG9LBY",
-          "observedAt": "2026-09-20T18:30:54.878Z",
-          "dueAt": "2026-12-19T18:30:54.878Z"
+          "explanation": "13/14 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/archemi-online-chronicles/",
+          "observedAt": "2026-12-05T17:16:45.020Z",
+          "dueAt": "2026-12-12T17:16:45.020Z"
         },
         {
           "id": "series-summary",
@@ -7355,6 +7410,11 @@
           "message": "Publishable reader context: 7/7 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "13/14 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -7421,7 +7481,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/archemi-online-chronicles/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:45.020Z",
           "fetchedAt": "2026-12-05T17:16:45.020Z",
           "nextCheckAt": "2026-12-12T17:16:45.020Z"
@@ -7672,9 +7732,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/ascend-online/",
           "observedAt": "2026-12-04T17:03:52.405Z",
           "dueAt": "2026-12-11T17:03:52.405Z"
@@ -7747,6 +7807,11 @@
           "message": "Publishable reader context: 1/1 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -7771,7 +7836,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/ascend-online/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:52.405Z",
           "fetchedAt": "2026-12-04T17:03:52.405Z",
           "nextCheckAt": "2026-12-11T17:03:52.405Z"
@@ -8118,9 +8183,9 @@
         {
           "url": "https://aethonbooks.com/book-series/awaken-online/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:16.950Z",
-          "fetchedAt": "2026-12-02T05:51:16.950Z",
-          "nextCheckAt": "2026-12-09T05:51:16.950Z"
+          "checkedAt": "2026-12-15T05:16:29.593Z",
+          "fetchedAt": "2026-12-15T05:16:29.593Z",
+          "nextCheckAt": "2026-12-22T05:16:29.593Z"
         },
         {
           "url": "https://aethonbooks.com/book/awaken-online-catharsis/",
@@ -8432,7 +8497,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "9/14 associated source checks are current; 1 are due and 4 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "8/14 associated source checks are current; 2 are due and 4 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://books.apple.com/us/audiobook/azarinth-healer-book-four-a-litrpg-adventure-unabridged/id1779168661",
           "observedAt": null,
           "dueAt": null
@@ -8587,7 +8652,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "9/14 associated source checks are current; 1 are due and 4 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "8/14 associated source checks are current; 2 are due and 4 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -8609,7 +8674,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/azarinth-healer/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:21.698Z",
           "fetchedAt": "2026-12-06T17:13:21.698Z",
           "nextCheckAt": "2026-12-13T17:13:21.698Z"
@@ -8914,8 +8979,8 @@
           "available": true,
           "explanation": "19/19 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/battle-mage-farmer/",
-          "observedAt": "2026-12-02T05:51:13.795Z",
-          "dueAt": "2026-12-09T05:51:13.795Z"
+          "observedAt": "2026-12-15T05:16:22.242Z",
+          "dueAt": "2026-12-22T05:16:22.242Z"
         },
         {
           "id": "series-summary",
@@ -9025,9 +9090,9 @@
         {
           "url": "https://aethonbooks.com/book-series/battle-mage-farmer/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:13.795Z",
-          "fetchedAt": "2026-12-02T05:51:13.795Z",
-          "nextCheckAt": "2026-12-09T05:51:13.795Z"
+          "checkedAt": "2026-12-15T05:16:22.242Z",
+          "fetchedAt": "2026-12-15T05:16:22.242Z",
+          "nextCheckAt": "2026-12-22T05:16:22.242Z"
         },
         {
           "url": "https://aethonbooks.com/book/conservation/",
@@ -9355,9 +9420,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/beers-and-beards/",
           "observedAt": "2026-12-04T17:03:54.257Z",
           "dueAt": "2026-12-11T17:03:54.257Z"
@@ -9445,6 +9510,11 @@
           "message": "Publishable reader context: 4/4 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -9464,7 +9534,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/beers-and-beards/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:54.257Z",
           "fetchedAt": "2026-12-04T17:03:54.257Z",
           "nextCheckAt": "2026-12-11T17:03:54.257Z"
@@ -9736,12 +9806,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "31/31 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/1039402259",
-          "observedAt": "2026-09-19T04:44:36.721Z",
-          "dueAt": "2026-12-18T04:44:36.721Z"
+          "explanation": "30/31 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.podiumentertainment.com/series/744/beneath-the-dragoneye-moons",
+          "observedAt": "2026-12-04T17:03:41.146Z",
+          "dueAt": "2026-12-11T17:03:41.146Z"
         },
         {
           "id": "series-summary",
@@ -9829,6 +9899,11 @@
           "code": "reader-observation:missing",
           "status": "missing",
           "message": "Publishable reader context: 15/15 works are missing."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "30/31 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -9960,7 +10035,7 @@
         },
         {
           "url": "https://www.podiumentertainment.com/series/744/beneath-the-dragoneye-moons",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:41.146Z",
           "fetchedAt": "2026-12-04T17:03:41.146Z",
           "nextCheckAt": "2026-12-11T17:03:41.146Z"
@@ -10274,7 +10349,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "12/13 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "11/13 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.royalroad.com/fiction/39408/beware-of-chicken/chapter/3763552/v7-epilogue-and-the-paths-leading-back-home",
           "observedAt": null,
           "dueAt": null
@@ -10409,7 +10484,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "12/13 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "11/13 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -10471,7 +10546,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1766/fantasy/beware-of-chicken",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:39.038Z",
           "fetchedAt": "2026-12-06T17:13:39.038Z",
           "nextCheckAt": "2026-12-13T17:13:39.038Z"
@@ -10725,9 +10800,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/blessed-time/",
           "observedAt": "2026-12-04T17:03:55.478Z",
           "dueAt": "2026-12-11T17:03:55.478Z"
@@ -10815,6 +10890,11 @@
           "message": "Publishable reader context: 4/4 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -10839,7 +10919,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/blessed-time/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:55.478Z",
           "fetchedAt": "2026-12-04T17:03:55.478Z",
           "nextCheckAt": "2026-12-11T17:03:55.478Z"
@@ -11101,9 +11181,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/blood-fur/",
           "observedAt": "2026-12-04T17:03:57.344Z",
           "dueAt": "2026-12-11T17:03:57.344Z"
@@ -11186,6 +11266,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -11210,7 +11295,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/blood-fur/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:57.344Z",
           "fetchedAt": "2026-12-04T17:03:57.344Z",
           "nextCheckAt": "2026-12-11T17:03:57.344Z"
@@ -11486,9 +11571,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "10/10 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/book-of-the-dead/",
           "observedAt": "2026-12-06T17:13:29.294Z",
           "dueAt": "2026-12-13T17:13:29.294Z"
@@ -11601,6 +11686,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -11620,7 +11710,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/book-of-the-dead/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:29.294Z",
           "fetchedAt": "2026-12-06T17:13:29.294Z",
           "nextCheckAt": "2026-12-13T17:13:29.294Z"
@@ -11886,9 +11976,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/breaker-of-horizons/",
           "observedAt": "2026-12-04T17:03:58.562Z",
           "dueAt": "2026-12-11T17:03:58.562Z"
@@ -11971,6 +12061,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -11995,7 +12090,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/breaker-of-horizons/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:58.562Z",
           "fetchedAt": "2026-12-04T17:03:58.562Z",
           "nextCheckAt": "2026-12-11T17:03:58.562Z"
@@ -12227,9 +12322,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/butcher-of-gadobhra/",
           "observedAt": "2026-12-04T17:03:59.782Z",
           "dueAt": "2026-12-11T17:03:59.782Z"
@@ -12337,6 +12432,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -12361,7 +12461,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/butcher-of-gadobhra/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:59.782Z",
           "fetchedAt": "2026-12-04T17:03:59.782Z",
           "nextCheckAt": "2026-12-11T17:03:59.782Z"
@@ -12600,9 +12700,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/chronicles-of-sir-crabby/",
           "observedAt": "2026-12-05T17:16:53.648Z",
           "dueAt": "2026-12-12T17:16:53.648Z"
@@ -12705,6 +12805,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -12729,7 +12834,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/chronicles-of-sir-crabby/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:53.648Z",
           "fetchedAt": "2026-12-05T17:16:53.648Z",
           "nextCheckAt": "2026-12-12T17:16:53.648Z"
@@ -12772,9 +12877,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
           "status": "present",
-          "checkedAt": "2026-12-03T10:19:16.890Z",
-          "fetchedAt": "2026-12-03T10:19:16.890Z",
-          "nextCheckAt": "2026-12-10T10:19:16.890Z"
+          "checkedAt": "2026-12-15T05:16:56.288Z",
+          "fetchedAt": "2026-12-15T05:16:56.288Z",
+          "nextCheckAt": "2026-12-22T05:16:56.288Z"
         }
       ]
     },
@@ -12982,9 +13087,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "26/26 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "24/26 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/chrysalis/",
           "observedAt": "2026-12-06T17:13:34.479Z",
           "dueAt": "2026-12-13T17:13:34.479Z"
@@ -13117,6 +13222,11 @@
           "message": "Publishable reader context: 1/10 works are unknown."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "24/26 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -13136,7 +13246,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/chrysalis/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:34.479Z",
           "fetchedAt": "2026-12-06T17:13:34.479Z",
           "nextCheckAt": "2026-12-13T17:13:34.479Z"
@@ -13262,7 +13372,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/chrysalis/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:33.402Z",
           "fetchedAt": "2026-12-06T17:13:33.402Z",
           "nextCheckAt": "2026-12-13T17:13:33.402Z"
@@ -13515,9 +13625,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/class-shift/",
           "observedAt": "2026-12-05T17:16:54.939Z",
           "dueAt": "2026-12-12T17:16:54.939Z"
@@ -13595,6 +13705,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -13619,7 +13734,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/class-shift/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:54.939Z",
           "fetchedAt": "2026-12-05T17:16:54.939Z",
           "nextCheckAt": "2026-12-12T17:16:54.939Z"
@@ -13864,9 +13979,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/cozy-isekai-craftsman/",
           "observedAt": "2026-12-04T17:04:03.512Z",
           "dueAt": "2026-12-11T17:04:03.512Z"
@@ -13954,6 +14069,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -13978,7 +14098,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/cozy-isekai-craftsman/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:03.512Z",
           "fetchedAt": "2026-12-04T17:04:03.512Z",
           "nextCheckAt": "2026-12-11T17:04:03.512Z"
@@ -14735,12 +14855,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0BY3HH5XH",
-          "observedAt": "2026-09-19T04:45:23.815Z",
-          "dueAt": "2026-12-18T04:45:23.815Z"
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/1308/dawn-of-the-void",
+          "observedAt": "2026-12-04T17:03:46.309Z",
+          "dueAt": "2026-12-11T17:03:46.309Z"
         },
         {
           "id": "series-summary",
@@ -14825,6 +14945,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -14870,7 +14995,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1308/dawn-of-the-void",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:46.309Z",
           "fetchedAt": "2026-12-04T17:03:46.309Z",
           "nextCheckAt": "2026-12-11T17:03:46.309Z"
@@ -15109,9 +15234,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "34/34 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "33/34 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/defiance-of-the-fall/",
           "observedAt": "2026-12-06T17:13:16.716Z",
           "dueAt": "2026-12-13T17:13:16.716Z"
@@ -15259,6 +15384,11 @@
           "message": "Publishable reader context: 1/17 works are unknown."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "33/34 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -15278,7 +15408,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/defiance-of-the-fall/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:16.716Z",
           "fetchedAt": "2026-12-06T17:13:16.716Z",
           "nextCheckAt": "2026-12-13T17:13:16.716Z"
@@ -15713,12 +15843,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "6/6 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B09G771HLG",
-          "observedAt": "2026-09-20T18:31:10.906Z",
-          "dueAt": "2026-12-19T18:31:10.906Z"
+          "explanation": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/dinosaur-dungeon/",
+          "observedAt": "2026-12-05T17:16:46.396Z",
+          "dueAt": "2026-12-12T17:16:46.396Z"
         },
         {
           "id": "series-summary",
@@ -15823,6 +15953,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "5/6 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -15861,7 +15996,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/dinosaur-dungeon/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:46.396Z",
           "fetchedAt": "2026-12-05T17:16:46.396Z",
           "nextCheckAt": "2026-12-12T17:16:46.396Z"
@@ -16516,7 +16651,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "15/18 associated source checks are current; 0 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "14/18 associated source checks are current; 1 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.penguinrandomhouse.com/books/812016/this-inevitable-ruin-by-matt-dinniman/",
           "observedAt": null,
           "dueAt": null
@@ -16626,7 +16761,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "15/18 associated source checks are current; 0 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "14/18 associated source checks are current; 1 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -16704,7 +16839,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/dungeon-crawler-carl/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:15.294Z",
           "fetchedAt": "2026-12-06T17:13:15.294Z",
           "nextCheckAt": "2026-12-13T17:13:15.294Z"
@@ -16973,12 +17108,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0CR4JRT6N",
-          "observedAt": "2026-09-20T18:33:20.149Z",
-          "dueAt": "2026-12-19T18:33:20.149Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/56/dungeon-life",
+          "observedAt": "2026-12-05T17:16:51.411Z",
+          "dueAt": "2026-12-12T17:16:51.411Z"
         },
         {
           "id": "series-summary",
@@ -17063,6 +17198,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -17122,7 +17262,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/56/dungeon-life",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:51.411Z",
           "fetchedAt": "2026-12-05T17:16:51.411Z",
           "nextCheckAt": "2026-12-12T17:16:51.411Z"
@@ -17361,12 +17501,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B082TQFM88",
-          "observedAt": "2026-09-20T18:31:16.741Z",
-          "dueAt": "2026-12-19T18:31:16.741Z"
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/elemental-dungeon-series/",
+          "observedAt": "2026-12-05T17:16:47.759Z",
+          "dueAt": "2026-12-12T17:16:47.759Z"
         },
         {
           "id": "series-summary",
@@ -17456,6 +17596,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -17501,7 +17646,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/elemental-dungeon-series/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:47.759Z",
           "fetchedAt": "2026-12-05T17:16:47.759Z",
           "nextCheckAt": "2026-12-12T17:16:47.759Z"
@@ -17736,9 +17881,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "41/41 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "39/41 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/he-who-fights-with-monsters/",
           "observedAt": "2026-12-06T17:13:22.982Z",
           "dueAt": "2026-12-13T17:13:22.982Z"
@@ -17826,6 +17971,11 @@
           "message": "Publishable reader context: 2/13 works are stale."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "39/41 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -17850,7 +18000,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/he-who-fights-with-monsters/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:22.982Z",
           "fetchedAt": "2026-12-06T17:13:22.982Z",
           "nextCheckAt": "2026-12-13T17:13:22.982Z"
@@ -18039,7 +18189,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1925/he-who-fights-with-monsters",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:24.587Z",
           "fetchedAt": "2026-12-06T17:13:24.587Z",
           "nextCheckAt": "2026-12-13T17:13:24.587Z"
@@ -18336,12 +18486,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0CVCYB19Y",
-          "observedAt": "2026-09-19T04:44:25.275Z",
-          "dueAt": "2026-12-18T04:44:25.275Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.podiumentertainment.com/series/1893/litrpg-and-gamelit/heretical-fishing",
+          "observedAt": "2026-12-04T17:03:39.512Z",
+          "dueAt": "2026-12-11T17:03:39.512Z"
         },
         {
           "id": "series-summary",
@@ -18421,6 +18571,11 @@
           "message": "Publishable reader context: 1/5 works are stale."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -18480,7 +18635,7 @@
         },
         {
           "url": "https://www.podiumentertainment.com/series/1893/litrpg-and-gamelit/heretical-fishing",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:39.512Z",
           "fetchedAt": "2026-12-04T17:03:39.512Z",
           "nextCheckAt": "2026-12-11T17:03:39.512Z"
@@ -18718,12 +18873,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "5/5 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B074B9HR6L",
-          "observedAt": "2026-09-20T18:29:51.273Z",
-          "dueAt": "2026-12-19T18:29:51.273Z"
+          "explanation": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/hero-of-thera-series/",
+          "observedAt": "2026-12-04T17:04:05.043Z",
+          "dueAt": "2026-12-11T17:04:05.043Z"
         },
         {
           "id": "series-summary",
@@ -18798,6 +18953,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "4/5 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -18836,7 +18996,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/hero-of-thera-series/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:05.043Z",
           "fetchedAt": "2026-12-04T17:04:05.043Z",
           "nextCheckAt": "2026-12-11T17:04:05.043Z"
@@ -19193,9 +19353,9 @@
         {
           "url": "https://podiumentertainment.com/series/809/immortal-great-souls",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:24.232Z",
-          "fetchedAt": "2026-12-02T05:51:24.232Z",
-          "nextCheckAt": "2026-12-09T05:51:24.232Z"
+          "checkedAt": "2026-12-15T05:16:35.054Z",
+          "fetchedAt": "2026-12-15T05:16:35.054Z",
+          "nextCheckAt": "2026-12-22T05:16:35.054Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/129079/the-lost-cube",
@@ -19423,9 +19583,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "3/3 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://soundbooththeater.com/series/legends-of-arenia/",
           "observedAt": "2026-12-04T17:04:03.725Z",
           "dueAt": "2026-12-11T17:04:03.725Z"
@@ -19528,6 +19688,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "2/3 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -19552,7 +19717,7 @@
       "sources": [
         {
           "url": "https://soundbooththeater.com/series/legends-of-arenia/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:03.725Z",
           "fetchedAt": "2026-12-04T17:04:03.725Z",
           "nextCheckAt": "2026-12-11T17:04:03.725Z"
@@ -19779,7 +19944,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "20/21 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "19/21 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.reddit.com/r/ProgressionFantasy/comments/1bp4yio/mark_of_the_fool_5_audio_launches_today/",
           "observedAt": null,
           "dueAt": null
@@ -19879,7 +20044,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "20/21 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "19/21 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -19901,7 +20066,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/mark-of-the-fool/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:25.439Z",
           "fetchedAt": "2026-12-06T17:13:25.439Z",
           "nextCheckAt": "2026-12-13T17:13:25.439Z"
@@ -20389,9 +20554,9 @@
         {
           "url": "https://podiumentertainment.com/series/1919/mother-of-learning",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:22.904Z",
-          "fetchedAt": "2026-12-02T05:51:22.904Z",
-          "nextCheckAt": "2026-12-09T05:51:22.904Z"
+          "checkedAt": "2026-12-15T05:16:33.606Z",
+          "fetchedAt": "2026-12-15T05:16:33.606Z",
+          "nextCheckAt": "2026-12-22T05:16:33.606Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/2508/mother-of-learning-arc-4",
@@ -20627,8 +20792,8 @@
           "available": true,
           "explanation": "14/14 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/new-era-online/",
-          "observedAt": "2026-12-02T05:51:15.081Z",
-          "dueAt": "2026-12-09T05:51:15.081Z"
+          "observedAt": "2026-12-15T05:16:24.086Z",
+          "dueAt": "2026-12-22T05:16:24.086Z"
         },
         {
           "id": "series-summary",
@@ -20743,9 +20908,9 @@
         {
           "url": "https://aethonbooks.com/book-series/new-era-online/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:15.081Z",
-          "fetchedAt": "2026-12-02T05:51:15.081Z",
-          "nextCheckAt": "2026-12-09T05:51:15.081Z"
+          "checkedAt": "2026-12-15T05:16:24.086Z",
+          "fetchedAt": "2026-12-15T05:16:24.086Z",
+          "nextCheckAt": "2026-12-22T05:16:24.086Z"
         },
         {
           "url": "https://api.audible.com/1.0/catalog/products/B076DL3FF4",
@@ -20792,9 +20957,9 @@
         {
           "url": "https://soundbooththeater.com/series/new-era-online/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:14.389Z",
-          "fetchedAt": "2026-12-02T05:51:14.389Z",
-          "nextCheckAt": "2026-12-09T05:51:14.389Z"
+          "checkedAt": "2026-12-15T05:16:25.234Z",
+          "fetchedAt": "2026-12-15T05:16:25.234Z",
+          "nextCheckAt": "2026-12-22T05:16:25.234Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/life-reset-a-litrpg-novel/",
@@ -21228,9 +21393,9 @@
         {
           "url": "https://www.podiumentertainment.com/series/166/fantasy/noobtown",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:15.981Z",
-          "fetchedAt": "2026-12-02T05:51:15.981Z",
-          "nextCheckAt": "2026-12-09T05:51:15.981Z"
+          "checkedAt": "2026-12-15T05:16:28.720Z",
+          "fetchedAt": "2026-12-15T05:16:28.720Z",
+          "nextCheckAt": "2026-12-22T05:16:28.720Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/120223/fantasy/the-noob-returns",
@@ -21487,12 +21652,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07B7RNYGV",
-          "observedAt": "2026-09-20T18:30:16.406Z",
-          "dueAt": "2026-12-19T18:30:16.406Z"
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/pangea-online/",
+          "observedAt": "2026-12-04T17:04:08.596Z",
+          "dueAt": "2026-12-11T17:04:08.596Z"
         },
         {
           "id": "series-summary",
@@ -21572,6 +21737,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -21617,7 +21787,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/pangea-online/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:08.596Z",
           "fetchedAt": "2026-12-04T17:04:08.596Z",
           "nextCheckAt": "2026-12-11T17:04:08.596Z"
@@ -21844,12 +22014,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0C78LRV6Y",
-          "observedAt": "2026-09-19T04:45:28.933Z",
-          "dueAt": "2026-12-18T04:45:28.933Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/594/path-of-the-berserker",
+          "observedAt": "2026-12-04T17:03:48.272Z",
+          "dueAt": "2026-12-11T17:03:48.272Z"
         },
         {
           "id": "series-summary",
@@ -21934,6 +22104,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -21993,7 +22168,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/594/path-of-the-berserker",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:48.272Z",
           "fetchedAt": "2026-12-04T17:03:48.272Z",
           "nextCheckAt": "2026-12-11T17:03:48.272Z"
@@ -22422,9 +22597,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -22631,9 +22806,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "17/17 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "16/17 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/reborn-as-a-demonic-tree/",
           "observedAt": "2026-12-04T17:03:45.229Z",
           "dueAt": "2026-12-11T17:03:45.229Z"
@@ -22751,6 +22926,11 @@
           "message": "Publishable reader context: 9/9 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "16/17 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -22770,7 +22950,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/reborn-as-a-demonic-tree/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:45.229Z",
           "fetchedAt": "2026-12-04T17:03:45.229Z",
           "nextCheckAt": "2026-12-11T17:03:45.229Z"
@@ -23089,9 +23269,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "13/13 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/rise-of-the-living-forge/",
           "observedAt": "2026-12-05T17:16:50.763Z",
           "dueAt": "2026-12-12T17:16:50.763Z"
@@ -23169,6 +23349,11 @@
           "message": "Publishable reader context: 6/6 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -23193,7 +23378,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/rise-of-the-living-forge/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:50.763Z",
           "fetchedAt": "2026-12-05T17:16:50.763Z",
           "nextCheckAt": "2026-12-12T17:16:50.763Z"
@@ -23301,10 +23486,10 @@
       "knownWorks": 8,
       "confirmedAudioWorks": 8,
       "completeness": {
-        "percent": 84,
-        "earned": 70,
+        "percent": 86,
+        "earned": 71,
         "possible": 83,
-        "explanation": "70/83 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
+        "explanation": "71/83 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
         "percent": 46,
@@ -23448,7 +23633,7 @@
           "label": "Usable reader comments",
           "status": "missing",
           "available": true,
-          "explanation": "1/8 works are present/current; 7 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "2/8 works are present/current; 6 missing, 0 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -23458,7 +23643,7 @@
           "label": "Reader sample adequacy",
           "status": "missing",
           "available": false,
-          "explanation": "0/8 works are present/current; 7 missing, 1 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
+          "explanation": "0/8 works are present/current; 6 missing, 2 unknown, 0 stale. Every canonical work is included, regardless of audio status.",
           "sourceUrl": null,
           "observedAt": null,
           "dueAt": null
@@ -23486,9 +23671,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "17/17 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "16/17 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/rune-seeker/",
           "observedAt": "2026-12-06T17:13:33.193Z",
           "dueAt": "2026-12-13T17:13:33.193Z"
@@ -23558,17 +23743,17 @@
         {
           "code": "reader-sample:missing",
           "status": "missing",
-          "message": "Usable reader comments: 7/8 works are missing."
+          "message": "Usable reader comments: 6/8 works are missing."
         },
         {
           "code": "reader-adequacy:missing",
           "status": "missing",
-          "message": "Reader sample adequacy: 7/8 works are missing."
+          "message": "Reader sample adequacy: 6/8 works are missing."
         },
         {
           "code": "reader-adequacy:unknown",
           "status": "unknown",
-          "message": "Reader sample adequacy: 1/8 works are unknown."
+          "message": "Reader sample adequacy: 2/8 works are unknown."
         },
         {
           "code": "reader-traits:missing",
@@ -23579,6 +23764,11 @@
           "code": "reader-observation:missing",
           "status": "missing",
           "message": "Publishable reader context: 8/8 works are missing."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "16/17 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -23605,7 +23795,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/rune-seeker/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:33.193Z",
           "fetchedAt": "2026-12-06T17:13:33.193Z",
           "nextCheckAt": "2026-12-13T17:13:33.193Z"
@@ -23921,12 +24111,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07W5XPTR5",
-          "observedAt": "2026-09-20T18:31:46.435Z",
-          "dueAt": "2026-12-19T18:31:46.435Z"
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/shadow-sun-series/",
+          "observedAt": "2026-12-05T17:16:50.459Z",
+          "dueAt": "2026-12-12T17:16:50.459Z"
         },
         {
           "id": "series-summary",
@@ -24006,6 +24196,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -24051,7 +24246,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/shadow-sun-series/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:50.459Z",
           "fetchedAt": "2026-12-05T17:16:50.459Z",
           "nextCheckAt": "2026-12-12T17:16:50.459Z"
@@ -24280,12 +24475,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "15/15 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07FK68G1L",
-          "observedAt": "2026-09-20T18:31:34.204Z",
-          "dueAt": "2026-12-19T18:31:34.204Z"
+          "explanation": "14/15 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/stonehaven-league/",
+          "observedAt": "2026-12-05T17:16:49.100Z",
+          "dueAt": "2026-12-12T17:16:49.100Z"
         },
         {
           "id": "series-summary",
@@ -24365,6 +24560,11 @@
           "message": "Publishable reader context: 7/7 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "14/15 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -24438,7 +24638,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/stonehaven-league/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:49.100Z",
           "fetchedAt": "2026-12-05T17:16:49.100Z",
           "nextCheckAt": "2026-12-12T17:16:49.100Z"
@@ -25033,9 +25233,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "18/18 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "17/18 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/system-universe/",
           "observedAt": "2026-12-06T17:13:19.590Z",
           "dueAt": "2026-12-13T17:13:19.590Z"
@@ -25153,6 +25353,11 @@
           "message": "Publishable reader context: 9/9 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "17/18 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -25172,7 +25377,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/system-universe/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:19.590Z",
           "fetchedAt": "2026-12-06T17:13:19.590Z",
           "nextCheckAt": "2026-12-13T17:13:19.590Z"
@@ -25771,9 +25976,9 @@
         {
           "url": "https://www.mountaindalepress.store/pages/series/completionist-chronicles",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:29.469Z",
-          "fetchedAt": "2026-12-02T05:51:29.469Z",
-          "nextCheckAt": "2026-12-09T05:51:29.469Z"
+          "checkedAt": "2026-12-15T05:16:40.372Z",
+          "fetchedAt": "2026-12-15T05:16:40.372Z",
+          "nextCheckAt": "2026-12-22T05:16:40.372Z"
         },
         {
           "url": "https://www.mountaindalepress.store/products/implode-signed-hardcover-preorder",
@@ -26224,9 +26429,9 @@
         {
           "url": "https://podiumentertainment.com/series/1504/the-daily-grind",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:25.648Z",
-          "fetchedAt": "2026-12-02T05:51:25.648Z",
-          "nextCheckAt": "2026-12-09T05:51:25.648Z"
+          "checkedAt": "2026-12-15T05:16:36.496Z",
+          "fetchedAt": "2026-12-15T05:16:36.496Z",
+          "nextCheckAt": "2026-12-22T05:16:36.496Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/27159/the-daily-grind-5",
@@ -26619,9 +26824,9 @@
         {
           "url": "https://www.mountaindalepress.store/pages/series/divine-dungeon",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:30.904Z",
-          "fetchedAt": "2026-12-02T05:51:30.904Z",
-          "nextCheckAt": "2026-12-09T05:51:30.904Z"
+          "checkedAt": "2026-12-15T05:16:41.751Z",
+          "fetchedAt": "2026-12-15T05:16:41.751Z",
+          "nextCheckAt": "2026-12-22T05:16:41.751Z"
         },
         {
           "url": "https://www.mountaindalepress.store/products/dungeon-born-signed-hardcover",
@@ -26863,12 +27068,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "18/18 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B09D8K6HHB",
-          "observedAt": "2026-09-19T04:09:31.814Z",
-          "dueAt": "2026-12-18T04:09:31.814Z"
+          "explanation": "17/18 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://tomlitrpg.com/the-grand-game/",
+          "observedAt": "2026-12-05T17:16:41.469Z",
+          "dueAt": "2026-12-12T17:16:41.469Z"
         },
         {
           "id": "series-summary",
@@ -26951,6 +27156,11 @@
           "code": "reader-observation:missing",
           "status": "missing",
           "message": "Publishable reader context: 9/9 works are missing."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "17/18 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -27091,7 +27301,7 @@
         },
         {
           "url": "https://tomlitrpg.com/the-grand-game/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:41.469Z",
           "fetchedAt": "2026-12-05T17:16:41.469Z",
           "nextCheckAt": "2026-12-12T17:16:41.469Z"
@@ -27297,12 +27507,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07B8635CD",
-          "observedAt": "2026-09-20T18:30:02.654Z",
-          "dueAt": "2026-12-19T18:30:02.654Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/the-greystone-chronicles/",
+          "observedAt": "2026-12-04T17:04:07.326Z",
+          "dueAt": "2026-12-11T17:04:07.326Z"
         },
         {
           "id": "series-summary",
@@ -27382,6 +27592,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -27441,7 +27656,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/the-greystone-chronicles/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:07.326Z",
           "fetchedAt": "2026-12-04T17:04:07.326Z",
           "nextCheckAt": "2026-12-11T17:04:07.326Z"
@@ -27684,9 +27899,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "18/18 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "16/18 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/the-hedge-wizard/",
           "observedAt": "2026-12-06T17:13:44.009Z",
           "dueAt": "2026-12-13T17:13:44.009Z"
@@ -27799,6 +28014,11 @@
           "message": "Publishable reader context: 7/7 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "16/18 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -27818,7 +28038,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/the-hedge-wizard/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:44.009Z",
           "fetchedAt": "2026-12-06T17:13:44.009Z",
           "nextCheckAt": "2026-12-13T17:13:44.009Z"
@@ -27889,13 +28109,13 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:52.567Z",
-          "fetchedAt": "2026-09-19T03:32:39.839Z",
-          "nextCheckAt": "2026-12-13T17:13:52.567Z"
+          "checkedAt": "2026-12-15T05:17:02.564Z",
+          "fetchedAt": "2026-12-15T05:17:02.564Z",
+          "nextCheckAt": "2026-12-22T00:00:00.000Z"
         },
         {
           "url": "https://podiumentertainment.com/series/509/the-hedge-wizard",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:42.543Z",
           "fetchedAt": "2026-12-06T17:13:42.543Z",
           "nextCheckAt": "2026-12-13T17:13:42.543Z"
@@ -28142,12 +28362,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "9/9 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/1039400450",
-          "observedAt": "2026-09-19T04:45:35.365Z",
-          "dueAt": "2026-12-18T04:45:35.365Z"
+          "explanation": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/1139/the-infinite-world",
+          "observedAt": "2026-12-04T17:03:50.077Z",
+          "dueAt": "2026-12-11T17:03:50.077Z"
         },
         {
           "id": "series-summary",
@@ -28232,6 +28452,11 @@
           "message": "Publishable reader context: 4/4 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "8/9 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -28284,7 +28509,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1139/the-infinite-world",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:50.077Z",
           "fetchedAt": "2026-12-04T17:03:50.077Z",
           "nextCheckAt": "2026-12-11T17:03:50.077Z"
@@ -28342,10 +28567,10 @@
         "explanation": "75/83 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
-        "percent": 50,
-        "earned": 37,
+        "percent": 49,
+        "earned": 36,
         "possible": 74,
-        "explanation": "37/74 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
+        "explanation": "36/74 equally weighted checks across all 8 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
       },
       "checks": [
         {
@@ -28523,7 +28748,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "16/17 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "15/17 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.litrpg.com/updates-1",
           "observedAt": null,
           "dueAt": null
@@ -28601,9 +28826,14 @@
           "message": "Publishable reader context: 7/8 works are missing."
         },
         {
+          "code": "source-freshness:stale",
+          "status": "stale",
+          "message": "Source checks: 1/8 works are stale."
+        },
+        {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "16/17 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "15/17 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -28721,7 +28951,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-founding-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:48.338Z",
           "fetchedAt": "2026-12-06T17:13:48.338Z",
           "nextCheckAt": "2026-12-13T17:13:48.338Z"
@@ -28959,9 +29189,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "31/31 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "30/31 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/the-legend-of-randidly-ghosthound/",
           "observedAt": "2026-12-06T17:13:31.265Z",
           "dueAt": "2026-12-13T17:13:31.265Z"
@@ -29089,6 +29319,11 @@
           "message": "Publishable reader context: 16/16 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "30/31 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -29108,7 +29343,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/the-legend-of-randidly-ghosthound/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:31.265Z",
           "fetchedAt": "2026-12-06T17:13:31.265Z",
           "nextCheckAt": "2026-12-13T17:13:31.265Z"
@@ -29525,12 +29760,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "13/13 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B09JJ2BHQ5",
-          "observedAt": "2026-09-19T04:45:02.184Z",
-          "dueAt": "2026-12-18T04:45:02.184Z"
+          "explanation": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/696/the-menocht-loop",
+          "observedAt": "2026-12-04T17:03:44.559Z",
+          "dueAt": "2026-12-11T17:03:44.559Z"
         },
         {
           "id": "series-summary",
@@ -29615,6 +29850,11 @@
           "message": "Publishable reader context: 6/6 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -29681,7 +29921,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/696/the-menocht-loop",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:44.559Z",
           "fetchedAt": "2026-12-04T17:03:44.559Z",
           "nextCheckAt": "2026-12-11T17:03:44.559Z"
@@ -29938,7 +30178,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "22/25 associated source checks are current; 0 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "21/25 associated source checks are current; 1 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://books.apple.com/us/audiobook/the-path-of-ascension-2-unabridged/id1670247561",
           "observedAt": null,
           "dueAt": null
@@ -30053,7 +30293,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "22/25 associated source checks are current; 0 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "21/25 associated source checks are current; 1 are due and 3 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -30075,7 +30315,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/the-path-of-ascension/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:17.999Z",
           "fetchedAt": "2026-12-06T17:13:17.999Z",
           "nextCheckAt": "2026-12-13T17:13:17.999Z"
@@ -30223,9 +30463,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:51.262Z",
+          "checkedAt": "2026-12-15T05:17:00.046Z",
           "fetchedAt": "2026-09-19T03:30:43.706Z",
-          "nextCheckAt": "2026-12-13T17:13:51.262Z"
+          "nextCheckAt": "2026-12-22T05:17:00.046Z"
         },
         {
           "url": "https://books.apple.com/us/audiobook/the-path-of-ascension-2-unabridged/id1670247561",
@@ -30583,9 +30823,9 @@
         {
           "url": "https://podiumentertainment.com/series/387/the-perfect-run",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:21.554Z",
-          "fetchedAt": "2026-12-02T05:51:21.554Z",
-          "nextCheckAt": "2026-12-09T05:51:21.554Z"
+          "checkedAt": "2026-12-15T05:16:32.129Z",
+          "fetchedAt": "2026-12-15T05:16:32.129Z",
+          "nextCheckAt": "2026-12-22T05:16:32.129Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/1696/the-perfect-run",
@@ -30821,9 +31061,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "33/33 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "32/33 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/the-primal-hunter/",
           "observedAt": "2026-12-06T17:13:15.427Z",
           "dueAt": "2026-12-13T17:13:15.427Z"
@@ -30961,6 +31201,11 @@
           "message": "Publishable reader context: 1/17 works are unknown."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "32/33 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -30980,7 +31225,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/the-primal-hunter/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:15.427Z",
           "fetchedAt": "2026-12-06T17:13:15.427Z",
           "nextCheckAt": "2026-12-13T17:13:15.427Z"
@@ -31198,16 +31443,16 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:48.648Z",
+          "checkedAt": "2026-12-15T05:16:58.790Z",
           "fetchedAt": "2026-09-19T03:28:44.999Z",
-          "nextCheckAt": "2026-12-13T17:13:48.648Z"
+          "nextCheckAt": "2026-12-22T05:16:58.790Z"
         },
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:49.957Z",
+          "checkedAt": "2026-12-15T05:16:57.535Z",
           "fetchedAt": "2026-09-19T03:28:34.652Z",
-          "nextCheckAt": "2026-12-13T17:13:49.957Z"
+          "nextCheckAt": "2026-12-22T05:16:57.535Z"
         }
       ]
     },
@@ -31233,10 +31478,10 @@
         "explanation": "52/73 equally weighted checks across all 7 canonical works plus series metadata and bibliography. This measures retained catalog data, not the quality of the story or completeness of its unknown tail."
       },
       "evidenceQuality": {
-        "percent": 35,
-        "earned": 23,
+        "percent": 34,
+        "earned": 22,
         "possible": 65,
-        "explanation": "23/65 equally weighted checks across all 7 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
+        "explanation": "22/65 equally weighted checks across all 7 canonical works plus series metadata and bibliography. This measures retained catalog evidence and review, not the quality of the story or completeness of its unknown tail."
       },
       "checks": [
         {
@@ -31414,7 +31659,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "7/13 associated source checks are current; 0 are due and 6 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "6/13 associated source checks are current; 1 are due and 6 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Black-Sand-Baron-Audiobook/B09GW6QH6B",
           "observedAt": null,
           "dueAt": null
@@ -31562,9 +31807,14 @@
           "message": "Source checks: 6/7 works are unknown."
         },
         {
+          "code": "source-freshness:stale",
+          "status": "stale",
+          "message": "Source checks: 1/7 works are stale."
+        },
+        {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "7/13 associated source checks are current; 0 are due and 6 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "6/13 associated source checks are current; 1 are due and 6 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -31628,7 +31878,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -32013,9 +32263,9 @@
         {
           "url": "https://aethonbooks.com/book-series/the-ten-realms/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:18.812Z",
-          "fetchedAt": "2026-12-02T05:51:18.812Z",
-          "nextCheckAt": "2026-12-09T05:51:18.812Z"
+          "checkedAt": "2026-12-15T05:16:31.840Z",
+          "fetchedAt": "2026-12-15T05:16:31.840Z",
+          "nextCheckAt": "2026-12-22T05:16:31.840Z"
         },
         {
           "url": "https://aethonbooks.com/book/the-two-week-curse/",
@@ -32174,9 +32424,9 @@
         {
           "url": "https://michaelchatfield.com/collections/the-ten-realms",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:20.475Z",
-          "fetchedAt": "2026-12-02T05:51:20.475Z",
-          "nextCheckAt": "2026-12-09T05:51:20.475Z"
+          "checkedAt": "2026-12-15T05:16:31.168Z",
+          "fetchedAt": "2026-12-15T05:16:31.168Z",
+          "nextCheckAt": "2026-12-22T05:16:31.168Z"
         },
         {
           "url": "https://michaelchatfield.com/collections/the-ten-realms/products/the-eighth-realm-book",
@@ -32495,7 +32745,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "42/43 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "41/43 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://wanderinginn.com/new-landing-page/",
           "observedAt": null,
           "dueAt": null
@@ -32620,7 +32870,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "42/43 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "41/43 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "bibliography",
@@ -32781,9 +33031,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:44.174Z",
-          "fetchedAt": "2026-12-02T05:51:44.174Z",
-          "nextCheckAt": "2026-12-09T05:51:44.174Z"
+          "checkedAt": "2026-12-15T05:17:01.303Z",
+          "fetchedAt": "2026-12-15T05:17:01.303Z",
+          "nextCheckAt": "2027-03-15T05:17:01.303Z"
         },
         {
           "url": "https://wanderinginn.com/new-landing-page/",
@@ -32794,7 +33044,7 @@
         },
         {
           "url": "https://www.podiumentertainment.com/series/1581/litrpg-and-gamelit/the-wandering-inn",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:40.741Z",
           "fetchedAt": "2026-12-06T17:13:40.741Z",
           "nextCheckAt": "2026-12-13T17:13:40.741Z"
@@ -33652,9 +33902,9 @@
         {
           "url": "https://soundbooththeater.com/series/the-wraiths-haunt-series/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:15.765Z",
-          "fetchedAt": "2026-12-02T05:51:15.765Z",
-          "nextCheckAt": "2026-12-09T05:51:15.765Z"
+          "checkedAt": "2026-12-15T05:16:26.547Z",
+          "fetchedAt": "2026-12-15T05:16:26.547Z",
+          "nextCheckAt": "2026-12-22T05:16:26.547Z"
         },
         {
           "url": "https://soundbooththeater.com/shop/audiobooks/dungeon-lord-abominable-creatures-the-wraiths-haunt-book-3/",
@@ -33893,12 +34143,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "13/13 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/1772306983",
-          "observedAt": "2026-09-19T04:44:29.092Z",
-          "dueAt": "2026-12-18T04:44:29.092Z"
+          "explanation": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/1435/threadbare",
+          "observedAt": "2026-12-04T17:03:40.568Z",
+          "dueAt": "2026-12-11T17:03:40.568Z"
         },
         {
           "id": "series-summary",
@@ -33983,6 +34233,11 @@
           "message": "Publishable reader context: 6/6 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "12/13 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -34049,7 +34304,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1435/threadbare",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:40.568Z",
           "fetchedAt": "2026-12-04T17:03:40.568Z",
           "nextCheckAt": "2026-12-11T17:03:40.568Z"
@@ -34294,9 +34549,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "5/7 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/unorthodox-farming/",
           "observedAt": "2026-12-06T17:13:42.096Z",
           "dueAt": "2026-12-13T17:13:42.096Z"
@@ -34384,6 +34639,11 @@
           "message": "Publishable reader context: 2/2 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "5/7 associated source checks are current; 2 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -34403,7 +34663,7 @@
       "sources": [
         {
           "url": "https://aethonbooks.com/book-series/unorthodox-farming/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:42.096Z",
           "fetchedAt": "2026-12-06T17:13:42.096Z",
           "nextCheckAt": "2026-12-13T17:13:42.096Z"
@@ -34431,7 +34691,7 @@
         },
         {
           "url": "https://podiumentertainment.com/series/1680/unorthodox-farming",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:41.196Z",
           "fetchedAt": "2026-12-06T17:13:41.196Z",
           "nextCheckAt": "2026-12-13T17:13:41.196Z"
@@ -34658,12 +34918,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "25/25 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0BPJV2YYV",
-          "observedAt": "2026-09-20T18:33:45.253Z",
-          "dueAt": "2026-12-19T18:33:45.253Z"
+          "explanation": "24/25 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://podiumentertainment.com/series/87/victor-of-tucson",
+          "observedAt": "2026-12-05T17:16:52.753Z",
+          "dueAt": "2026-12-12T17:16:52.753Z"
         },
         {
           "id": "series-summary",
@@ -34756,6 +35016,11 @@
           "code": "reader-observation:missing",
           "status": "missing",
           "message": "Publishable reader context: 12/12 works are missing."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "24/25 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         },
         {
           "code": "series-reviewed-metadata",
@@ -34860,13 +35125,13 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
           "status": "present",
-          "checkedAt": "2026-12-05T17:17:00.330Z",
+          "checkedAt": "2026-12-15T05:16:55.017Z",
           "fetchedAt": "2026-11-20T17:00:20.839Z",
-          "nextCheckAt": "2026-12-12T17:17:00.330Z"
+          "nextCheckAt": "2026-12-22T05:16:55.017Z"
         },
         {
           "url": "https://podiumentertainment.com/series/87/victor-of-tucson",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:52.753Z",
           "fetchedAt": "2026-12-05T17:16:52.753Z",
           "nextCheckAt": "2026-12-12T17:16:52.753Z"
@@ -35156,12 +35421,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "11/11 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B079G8BKR7",
-          "observedAt": "2026-09-20T18:30:40.660Z",
-          "dueAt": "2026-12-19T18:30:40.660Z"
+          "explanation": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/war-aeternus/",
+          "observedAt": "2026-12-05T17:16:43.650Z",
+          "dueAt": "2026-12-12T17:16:43.650Z"
         },
         {
           "id": "series-summary",
@@ -35241,6 +35506,11 @@
           "message": "Publishable reader context: 5/5 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "10/11 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "series-reviewed-metadata",
           "status": "missing",
           "message": "No source-bound editorial review is retained; automatic tags are not reviewed facts."
@@ -35300,7 +35570,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/war-aeternus/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-05T17:16:43.650Z",
           "fetchedAt": "2026-12-05T17:16:43.650Z",
           "nextCheckAt": "2026-12-12T17:16:43.650Z"
@@ -35667,9 +35937,9 @@
         {
           "url": "https://podiumentertainment.com/series/1786/undefined",
           "status": "present",
-          "checkedAt": "2026-12-04T17:03:38.792Z",
-          "fetchedAt": "2026-12-04T17:03:38.792Z",
-          "nextCheckAt": "2026-12-11T17:03:38.792Z"
+          "checkedAt": "2026-12-15T05:16:53.210Z",
+          "fetchedAt": "2026-12-15T05:16:53.210Z",
+          "nextCheckAt": "2026-12-22T05:16:53.210Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/153/fire-and-song",
@@ -35887,12 +36157,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "10/10 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0BL8ZM1LL",
-          "observedAt": "2026-09-20T18:30:27.559Z",
-          "dueAt": "2026-12-19T18:30:27.559Z"
+          "explanation": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/world-of-chains/",
+          "observedAt": "2026-12-04T17:04:10.624Z",
+          "dueAt": "2026-12-11T17:04:10.624Z"
         },
         {
           "id": "series-summary",
@@ -35992,6 +36262,11 @@
           "message": "Publishable reader context: 6/6 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "9/10 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -36032,7 +36307,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/world-of-chains/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:04:10.624Z",
           "fetchedAt": "2026-12-04T17:04:10.624Z",
           "nextCheckAt": "2026-12-11T17:04:10.624Z"
@@ -36278,12 +36553,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B07QRXGRVC",
-          "observedAt": "2026-09-19T04:45:09.805Z",
-          "dueAt": "2026-12-18T04:45:09.805Z"
+          "explanation": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://soundbooththeater.com/series/world-tree-trilogy/",
+          "observedAt": "2026-12-04T17:03:45.116Z",
+          "dueAt": "2026-12-11T17:03:45.116Z"
         },
         {
           "id": "series-summary",
@@ -36368,6 +36643,11 @@
           "message": "Publishable reader context: 3/3 works are missing."
         },
         {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "6/7 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+        },
+        {
           "code": "bibliography",
           "status": "unknown",
           "message": "No current retained, reviewed primary bibliography establishes the expected list. A contiguous discovered list cannot rule out an unseen later volume."
@@ -36413,7 +36693,7 @@
         },
         {
           "url": "https://soundbooththeater.com/series/world-tree-trilogy/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-04T17:03:45.116Z",
           "fetchedAt": "2026-12-04T17:03:45.116Z",
           "nextCheckAt": "2026-12-11T17:03:45.116Z"
@@ -36642,8 +36922,8 @@
           "available": true,
           "explanation": "7/7 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://aethonbooks.com/book-series/psychokinetic-eyeball-pulling/",
-          "observedAt": "2026-12-02T05:51:31.815Z",
-          "dueAt": "2026-12-09T05:51:31.815Z"
+          "observedAt": "2026-12-15T05:16:42.493Z",
+          "dueAt": "2026-12-22T05:16:42.493Z"
         },
         {
           "id": "series-summary",
@@ -36748,9 +37028,9 @@
         {
           "url": "https://aethonbooks.com/book-series/psychokinetic-eyeball-pulling/",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:31.815Z",
-          "fetchedAt": "2026-12-02T05:51:31.815Z",
-          "nextCheckAt": "2026-12-09T05:51:31.815Z"
+          "checkedAt": "2026-12-15T05:16:42.493Z",
+          "fetchedAt": "2026-12-15T05:16:42.493Z",
+          "nextCheckAt": "2026-12-22T05:16:42.493Z"
         },
         {
           "url": "https://aethonbooks.com/book/psychokinetic-eyeball-pulling-2/",
@@ -54718,7 +54998,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
-          "observedAt": "2026-12-06T17:13:53.876Z",
+          "observedAt": "2026-12-15T05:16:53.767Z",
           "dueAt": null
         },
         {
@@ -54728,8 +55008,8 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes a current preorder schedule. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
-          "observedAt": "2026-12-06T17:13:53.876Z",
-          "dueAt": "2026-12-13T17:13:53.876Z"
+          "observedAt": "2026-12-15T05:16:53.767Z",
+          "dueAt": "2026-12-22T05:16:53.767Z"
         },
         {
           "id": "narrator",
@@ -54738,7 +55018,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
-          "observedAt": "2026-12-06T17:13:53.876Z",
+          "observedAt": "2026-12-15T05:16:53.767Z",
           "dueAt": null
         },
         {
@@ -54748,7 +55028,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
-          "observedAt": "2026-12-06T17:13:53.876Z",
+          "observedAt": "2026-12-15T05:16:53.767Z",
           "dueAt": null
         },
         {
@@ -54828,8 +55108,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
-          "observedAt": "2026-12-06T17:13:53.876Z",
-          "dueAt": "2026-12-13T17:13:53.876Z"
+          "observedAt": "2026-12-15T05:16:53.767Z",
+          "dueAt": "2026-12-22T05:16:53.767Z"
         }
       ],
       "issues": [
@@ -54909,9 +55189,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HDBX2JGY",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:53.876Z",
+          "checkedAt": "2026-12-15T05:16:53.767Z",
           "fetchedAt": "2026-09-19T04:45:00.882Z",
-          "nextCheckAt": "2026-12-13T17:13:53.876Z"
+          "nextCheckAt": "2026-12-22T05:16:53.767Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/172297/running-wild",
@@ -84753,7 +85033,7 @@
           "available": true,
           "explanation": "At least 100 characters of attributable description are retained privately. Length alone does not establish factual or literary quality.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
-          "observedAt": "2026-12-03T10:19:16.890Z",
+          "observedAt": "2026-12-15T05:16:56.288Z",
           "dueAt": null
         },
         {
@@ -84813,7 +85093,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
-          "observedAt": "2026-12-03T10:19:16.890Z",
+          "observedAt": "2026-12-15T05:16:56.288Z",
           "dueAt": null
         },
         {
@@ -84823,7 +85103,7 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes an observed released recording. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
-          "observedAt": "2026-12-03T10:19:16.890Z",
+          "observedAt": "2026-12-15T05:16:56.288Z",
           "dueAt": null
         },
         {
@@ -84833,7 +85113,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
-          "observedAt": "2026-12-03T10:19:16.890Z",
+          "observedAt": "2026-12-15T05:16:56.288Z",
           "dueAt": null
         },
         {
@@ -84843,7 +85123,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
-          "observedAt": "2026-12-03T10:19:16.890Z",
+          "observedAt": "2026-12-15T05:16:56.288Z",
           "dueAt": null
         },
         {
@@ -85026,9 +85306,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HPQWN37Q",
           "status": "present",
-          "checkedAt": "2026-12-03T10:19:16.890Z",
-          "fetchedAt": "2026-12-03T10:19:16.890Z",
-          "nextCheckAt": "2026-12-10T10:19:16.890Z"
+          "checkedAt": "2026-12-15T05:16:56.288Z",
+          "fetchedAt": "2026-12-15T05:16:56.288Z",
+          "nextCheckAt": "2026-12-22T05:16:56.288Z"
         }
       ]
     },
@@ -126081,7 +126361,7 @@
           "available": true,
           "explanation": "At least 100 characters of attributable description are retained privately. Length alone does not establish factual or literary quality.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-12-02T05:51:27.265Z",
+          "observedAt": "2026-12-15T05:16:38.174Z",
           "dueAt": null
         },
         {
@@ -126326,9 +126606,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -126621,9 +126901,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -126916,9 +127196,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -127211,9 +127491,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -127247,7 +127527,7 @@
           "available": false,
           "explanation": "No source description is retained for this work.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-12-02T05:51:27.265Z",
+          "observedAt": "2026-12-15T05:16:38.174Z",
           "dueAt": null
         },
         {
@@ -127417,8 +127697,8 @@
           "available": true,
           "explanation": "1/1 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://jrmathewsauthor.com/portal-to-nova-roma",
-          "observedAt": "2026-12-02T05:51:27.265Z",
-          "dueAt": "2026-12-09T05:51:27.265Z"
+          "observedAt": "2026-12-15T05:16:38.174Z",
+          "dueAt": "2026-12-22T05:16:38.174Z"
         }
       ],
       "issues": [
@@ -127543,9 +127823,9 @@
         {
           "url": "https://jrmathewsauthor.com/portal-to-nova-roma",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:27.265Z",
-          "fetchedAt": "2026-12-02T05:51:27.265Z",
-          "nextCheckAt": "2026-12-09T05:51:27.265Z"
+          "checkedAt": "2026-12-15T05:16:38.174Z",
+          "fetchedAt": "2026-12-15T05:16:38.174Z",
+          "nextCheckAt": "2026-12-22T05:16:38.174Z"
         }
       ]
     },
@@ -133106,10 +133386,10 @@
       ],
       "publicationStatus": "released",
       "completeness": {
-        "percent": 90,
-        "earned": 9,
+        "percent": 100,
+        "earned": 10,
         "possible": 10,
-        "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
+        "explanation": "10/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
         "percent": 44,
@@ -133251,21 +133531,21 @@
         {
           "id": "reader-sample",
           "label": "Usable reader comments",
-          "status": "missing",
-          "available": false,
-          "explanation": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "status": "present",
+          "available": true,
+          "explanation": "1 usable comments are selected from 1 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook.",
+          "sourceUrl": "https://hardcover.app/books/rune-seeker-2",
+          "observedAt": "2026-12-15T05:17:18.557Z",
           "dueAt": null
         },
         {
           "id": "reader-adequacy",
           "label": "Reader sample adequacy",
-          "status": "missing",
+          "status": "unknown",
           "available": false,
-          "explanation": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "explanation": "1/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality.",
+          "sourceUrl": "https://hardcover.app/books/rune-seeker-2",
+          "observedAt": "2026-12-15T05:17:18.557Z",
           "dueAt": null
         },
         {
@@ -133274,7 +133554,7 @@
           "status": "missing",
           "available": false,
           "explanation": "No current set of reader-trait receipts is retained.",
-          "sourceUrl": null,
+          "sourceUrl": "https://hardcover.app/books/rune-seeker-2",
           "observedAt": null,
           "dueAt": null
         },
@@ -133284,8 +133564,8 @@
           "status": "missing",
           "available": false,
           "explanation": "No retained reader observation is available.",
-          "sourceUrl": null,
-          "observedAt": null,
+          "sourceUrl": "https://hardcover.app/books/rune-seeker-2",
+          "observedAt": "2026-12-15T05:17:18.557Z",
           "dueAt": null
         },
         {
@@ -133311,14 +133591,9 @@
           "message": "The cover URL has not been checked within 30 days; cached bytes and the earlier observation remain retained."
         },
         {
-          "code": "reader-sample",
-          "status": "missing",
-          "message": "0 usable comments are selected from 0 retained, nonremoved comments after deduplication, minimum length, spoiler exclusion, and the 60-comment cap. This does not establish that contributors listened to the audiobook."
-        },
-        {
           "code": "reader-adequacy",
-          "status": "missing",
-          "message": "0/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
+          "status": "unknown",
+          "message": "1/5 required selected voices. This is the existing aggregation gate, not measured agreement, representativeness, or a judgement of comment quality."
         },
         {
           "code": "reader-traits",
@@ -133341,7 +133616,7 @@
         "audioDateVerified": true,
         "coverAsset": true,
         "coverReviewed": false,
-        "readerSample": false,
+        "readerSample": true,
         "readerAdequate": false
       },
       "audio": {
@@ -133351,13 +133626,15 @@
         "releaseDate": "2024-01-10"
       },
       "reader": {
-        "retainedCount": 0,
-        "selectedCount": 0,
+        "retainedCount": 1,
+        "selectedCount": 1,
         "eligible": false,
         "minimum": 5,
         "currentTraits": false,
         "observation": "missing",
-        "sourceUrls": []
+        "sourceUrls": [
+          "https://hardcover.app/books/rune-seeker-2"
+        ]
       },
       "cover": {
         "url": "https://m.media-amazon.com/images/I/51us-dWURcL._SL500_.jpg",
@@ -154001,7 +154278,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
-          "observedAt": "2026-12-06T17:13:52.567Z",
+          "observedAt": "2026-12-15T05:17:02.564Z",
           "dueAt": null
         },
         {
@@ -154011,8 +154288,8 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes a current preorder schedule. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
-          "observedAt": "2026-12-06T17:13:52.567Z",
-          "dueAt": "2026-12-13T17:13:52.567Z"
+          "observedAt": "2026-12-15T05:17:02.564Z",
+          "dueAt": "2026-12-22T00:00:00.000Z"
         },
         {
           "id": "narrator",
@@ -154021,7 +154298,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
-          "observedAt": "2026-12-06T17:13:52.567Z",
+          "observedAt": "2026-12-15T05:17:02.564Z",
           "dueAt": null
         },
         {
@@ -154031,7 +154308,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
-          "observedAt": "2026-12-06T17:13:52.567Z",
+          "observedAt": "2026-12-15T05:17:02.564Z",
           "dueAt": null
         },
         {
@@ -154199,9 +154476,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0H8HM7H4B",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:52.567Z",
-          "fetchedAt": "2026-09-19T03:32:39.839Z",
-          "nextCheckAt": "2026-12-13T17:13:52.567Z"
+          "checkedAt": "2026-12-15T05:17:02.564Z",
+          "fetchedAt": "2026-12-15T05:17:02.564Z",
+          "nextCheckAt": "2026-12-22T00:00:00.000Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/109158/the-hedge-wizard-6",
@@ -157707,10 +157984,10 @@
         "explanation": "9/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 44,
-        "earned": 4,
+        "percent": 33,
+        "earned": 3,
         "possible": 9,
-        "explanation": "4/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "3/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -157886,12 +158163,12 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
-          "sourceUrl": "https://api.audible.com/1.0/catalog/products/B088WZZX2W",
-          "observedAt": "2026-09-19T05:44:26.187Z",
-          "dueAt": "2026-12-18T05:44:26.187Z"
+          "explanation": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "sourceUrl": "https://www.litrpg.com/the-land-founding-1",
+          "observedAt": "2026-12-06T17:13:48.338Z",
+          "dueAt": "2026-12-13T17:13:48.338Z"
         }
       ],
       "issues": [
@@ -157924,6 +158201,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "1/2 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -157972,7 +158254,7 @@
         },
         {
           "url": "https://www.litrpg.com/the-land-founding-1",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:48.338Z",
           "fetchedAt": "2026-12-06T17:13:48.338Z",
           "nextCheckAt": "2026-12-13T17:13:48.338Z"
@@ -167817,7 +168099,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
-          "observedAt": "2026-12-06T17:13:51.262Z",
+          "observedAt": "2026-12-15T05:17:00.046Z",
           "dueAt": null
         },
         {
@@ -167827,7 +168109,7 @@
           "available": false,
           "explanation": "No resolved audio-specific date is established. Print and ebook dates cannot fill this gap.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
-          "observedAt": "2026-12-06T17:13:51.262Z",
+          "observedAt": "2026-12-15T05:17:00.046Z",
           "dueAt": null
         },
         {
@@ -167837,7 +168119,7 @@
           "available": false,
           "explanation": "No named recording narrator is established; placeholders are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
-          "observedAt": "2026-12-06T17:13:51.262Z",
+          "observedAt": "2026-12-15T05:17:00.046Z",
           "dueAt": null
         },
         {
@@ -167847,7 +168129,7 @@
           "available": false,
           "explanation": "No valid recording duration is established.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
-          "observedAt": "2026-12-06T17:13:51.262Z",
+          "observedAt": "2026-12-15T05:17:00.046Z",
           "dueAt": null
         },
         {
@@ -168030,9 +168312,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0GRGHTRH6",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:51.262Z",
+          "checkedAt": "2026-12-15T05:17:00.046Z",
           "fetchedAt": "2026-09-19T03:30:43.706Z",
-          "nextCheckAt": "2026-12-13T17:13:51.262Z"
+          "nextCheckAt": "2026-12-22T05:17:00.046Z"
         }
       ]
     },
@@ -172754,7 +173036,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
-          "observedAt": "2026-12-06T17:13:48.648Z",
+          "observedAt": "2026-12-15T05:16:58.790Z",
           "dueAt": null
         },
         {
@@ -172764,7 +173046,7 @@
           "available": false,
           "explanation": "No resolved audio-specific date is established. Print and ebook dates cannot fill this gap.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
-          "observedAt": "2026-12-06T17:13:48.648Z",
+          "observedAt": "2026-12-15T05:16:58.790Z",
           "dueAt": null
         },
         {
@@ -172774,7 +173056,7 @@
           "available": false,
           "explanation": "No named recording narrator is established; placeholders are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
-          "observedAt": "2026-12-06T17:13:48.648Z",
+          "observedAt": "2026-12-15T05:16:58.790Z",
           "dueAt": null
         },
         {
@@ -172784,7 +173066,7 @@
           "available": false,
           "explanation": "No valid recording duration is established.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
-          "observedAt": "2026-12-06T17:13:48.648Z",
+          "observedAt": "2026-12-15T05:16:58.790Z",
           "dueAt": null
         },
         {
@@ -172967,9 +173249,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0G8G2J32K",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:48.648Z",
+          "checkedAt": "2026-12-15T05:16:58.790Z",
           "fetchedAt": "2026-09-19T03:28:44.999Z",
-          "nextCheckAt": "2026-12-13T17:13:48.648Z"
+          "nextCheckAt": "2026-12-22T05:16:58.790Z"
         }
       ]
     },
@@ -173064,7 +173346,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
-          "observedAt": "2026-12-06T17:13:49.957Z",
+          "observedAt": "2026-12-15T05:16:57.535Z",
           "dueAt": null
         },
         {
@@ -173074,7 +173356,7 @@
           "available": false,
           "explanation": "No resolved audio-specific date is established. Print and ebook dates cannot fill this gap.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
-          "observedAt": "2026-12-06T17:13:49.957Z",
+          "observedAt": "2026-12-15T05:16:57.535Z",
           "dueAt": null
         },
         {
@@ -173084,7 +173366,7 @@
           "available": false,
           "explanation": "No named recording narrator is established; placeholders are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
-          "observedAt": "2026-12-06T17:13:49.957Z",
+          "observedAt": "2026-12-15T05:16:57.535Z",
           "dueAt": null
         },
         {
@@ -173094,7 +173376,7 @@
           "available": false,
           "explanation": "No valid recording duration is established.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
-          "observedAt": "2026-12-06T17:13:49.957Z",
+          "observedAt": "2026-12-15T05:16:57.535Z",
           "dueAt": null
         },
         {
@@ -173277,9 +173559,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0G8G4VQLJ",
           "status": "present",
-          "checkedAt": "2026-12-06T17:13:49.957Z",
+          "checkedAt": "2026-12-15T05:16:57.535Z",
           "fetchedAt": "2026-09-19T03:28:34.652Z",
-          "nextCheckAt": "2026-12-13T17:13:49.957Z"
+          "nextCheckAt": "2026-12-22T05:16:57.535Z"
         }
       ]
     },
@@ -174121,7 +174403,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Shadeslinger-Audiobook/B08V4MTZTP",
           "observedAt": null,
           "dueAt": null
@@ -174141,7 +174423,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -174192,7 +174474,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -174405,7 +174687,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Black-Sand-Baron-Audiobook/B09GW6QH6B",
           "observedAt": null,
           "dueAt": null
@@ -174450,7 +174732,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -174499,7 +174781,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -174712,7 +174994,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Gilded-Ghost-Audiobook/B0B91LZ9GB",
           "observedAt": null,
           "dueAt": null
@@ -174757,7 +175039,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -174806,7 +175088,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -175019,7 +175301,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Shattersoul-Audiobook/B0C4V86KCK",
           "observedAt": null,
           "dueAt": null
@@ -175064,7 +175346,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -175113,7 +175395,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -175326,7 +175608,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Emperors-End-Audiobook/B0D5DPFBXL",
           "observedAt": null,
           "dueAt": null
@@ -175371,7 +175653,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -175420,7 +175702,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -175633,7 +175915,7 @@
           "label": "Source checks",
           "status": "unknown",
           "available": true,
-          "explanation": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://www.audible.com/pd/Lunatics-Landing-Audiobook/B0G1NFPC4M",
           "observedAt": null,
           "dueAt": null
@@ -175678,7 +175960,7 @@
         {
           "code": "source-freshness",
           "status": "unknown",
-          "message": "2/3 associated source checks are current; 0 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
+          "message": "1/3 associated source checks are current; 1 are due and 1 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -175727,7 +176009,7 @@
         },
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -175758,10 +176040,10 @@
         "explanation": "0/10 equally weighted usable retained data checks. Retained data can earn presence credit while still needing verification."
       },
       "evidenceQuality": {
-        "percent": 11,
-        "earned": 1,
+        "percent": 0,
+        "earned": 0,
         "possible": 9,
-        "explanation": "1/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
+        "explanation": "0/9 equally weighted current evidence and review checks. Unknown, missing, and stale checks earn no evidence credit."
       },
       "checks": [
         {
@@ -175937,9 +176219,9 @@
         {
           "id": "source-freshness",
           "label": "Source checks",
-          "status": "present",
+          "status": "stale",
           "available": true,
-          "explanation": "1/1 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
+          "explanation": "0/1 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://portal-books.com/author/kyle-kirrin/",
           "observedAt": "2026-12-06T17:13:38.266Z",
           "dueAt": "2026-12-13T17:13:38.266Z"
@@ -176030,6 +176312,11 @@
           "code": "reader-observation",
           "status": "missing",
           "message": "No retained reader observation is available."
+        },
+        {
+          "code": "source-freshness",
+          "status": "stale",
+          "message": "0/1 associated source checks are current; 1 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl."
         }
       ],
       "flags": {
@@ -176071,7 +176358,7 @@
       "sources": [
         {
           "url": "https://portal-books.com/author/kyle-kirrin/",
-          "status": "present",
+          "status": "stale",
           "checkedAt": "2026-12-06T17:13:38.266Z",
           "fetchedAt": "2026-12-06T17:13:38.266Z",
           "nextCheckAt": "2026-12-13T17:13:38.266Z"
@@ -185391,7 +185678,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-12-02T05:51:44.174Z",
+          "observedAt": "2026-12-15T05:17:01.303Z",
           "dueAt": null
         },
         {
@@ -185401,7 +185688,7 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes an observed released recording. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-12-02T05:51:44.174Z",
+          "observedAt": "2026-12-15T05:17:01.303Z",
           "dueAt": null
         },
         {
@@ -185411,7 +185698,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-12-02T05:51:44.174Z",
+          "observedAt": "2026-12-15T05:17:01.303Z",
           "dueAt": null
         },
         {
@@ -185421,7 +185708,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-12-02T05:51:44.174Z",
+          "observedAt": "2026-12-15T05:17:01.303Z",
           "dueAt": null
         },
         {
@@ -185501,8 +185788,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
-          "observedAt": "2026-12-02T05:51:44.174Z",
-          "dueAt": "2026-12-09T05:51:44.174Z"
+          "observedAt": "2026-12-15T05:17:01.303Z",
+          "dueAt": "2027-03-15T05:17:01.303Z"
         }
       ],
       "issues": [
@@ -185582,9 +185869,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HGBVHDM2",
           "status": "present",
-          "checkedAt": "2026-12-02T05:51:44.174Z",
-          "fetchedAt": "2026-12-02T05:51:44.174Z",
-          "nextCheckAt": "2026-12-09T05:51:44.174Z"
+          "checkedAt": "2026-12-15T05:17:01.303Z",
+          "fetchedAt": "2026-12-15T05:17:01.303Z",
+          "nextCheckAt": "2027-03-15T05:17:01.303Z"
         },
         {
           "url": "https://www.podiumentertainment.com/titles/108158/litrpg-and-gamelit/memorys-flame",
@@ -194466,7 +194753,7 @@
           "available": true,
           "explanation": "1 current exact US product documents pass the canonical title, complete author credits, selected series/volume, English, full-audio, and retained work-binding checks.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-12-05T17:17:00.330Z",
+          "observedAt": "2026-12-15T05:16:55.017Z",
           "dueAt": null
         },
         {
@@ -194476,8 +194763,8 @@
           "available": true,
           "explanation": "A verified audio-specific date establishes a current preorder schedule. Print and ebook dates are excluded.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-12-05T17:17:00.330Z",
-          "dueAt": "2026-12-12T17:17:00.330Z"
+          "observedAt": "2026-12-15T05:16:55.017Z",
+          "dueAt": "2026-12-22T05:16:55.017Z"
         },
         {
           "id": "narrator",
@@ -194486,7 +194773,7 @@
           "available": true,
           "explanation": "A named narrator is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-12-05T17:17:00.330Z",
+          "observedAt": "2026-12-15T05:16:55.017Z",
           "dueAt": null
         },
         {
@@ -194496,7 +194783,7 @@
           "available": true,
           "explanation": "A positive whole-minute duration is present in a verified recording product.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-12-05T17:17:00.330Z",
+          "observedAt": "2026-12-15T05:16:55.017Z",
           "dueAt": null
         },
         {
@@ -194576,8 +194863,8 @@
           "available": true,
           "explanation": "2/2 associated source checks are current; 0 are due and 0 lack a valid recorded check or refresh schedule. Retained notes and buy links alone do not establish a crawl.",
           "sourceUrl": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
-          "observedAt": "2026-12-05T17:17:00.330Z",
-          "dueAt": "2026-12-12T17:17:00.330Z"
+          "observedAt": "2026-12-15T05:16:55.017Z",
+          "dueAt": "2026-12-22T05:16:55.017Z"
         }
       ],
       "issues": [
@@ -194672,9 +194959,9 @@
         {
           "url": "https://api.audible.com/1.0/catalog/products/B0HS7F11KV",
           "status": "present",
-          "checkedAt": "2026-12-05T17:17:00.330Z",
+          "checkedAt": "2026-12-15T05:16:55.017Z",
           "fetchedAt": "2026-11-20T17:00:20.839Z",
-          "nextCheckAt": "2026-12-12T17:17:00.330Z"
+          "nextCheckAt": "2026-12-22T05:16:55.017Z"
         },
         {
           "url": "https://podiumentertainment.com/titles/175968/conqueror",
