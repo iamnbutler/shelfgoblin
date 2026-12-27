@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'Verify private producer code, or refresh, publish and deploy catalog JSON'
+        description: 'Verify code, refresh the catalog, or republish the latest checkpoint'
         type: choice
-        options: [verify, refresh]
+        options: [verify, refresh, republish]
         required: true
         default: verify
       no_enrich:
@@ -94,7 +94,7 @@ jobs:
           GITHUB_TOKEN: ''
 
   refresh:
-    if: github.repository == 'iamnbutler/shelfgoblin' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.task == 'refresh'))
+    if: github.repository == 'iamnbutler/shelfgoblin' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.task == 'refresh' || inputs.task == 'republish')))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -107,7 +107,7 @@ jobs:
       - name: Check the UTC run window
         id: window
         env:
-          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_outside_window || false }}
+          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'refresh' && inputs.allow_outside_window || false }}
         run: |
           python3 - <<'PY'
           import datetime, os
@@ -131,7 +131,7 @@ jobs:
           path: app
           persist-credentials: false
 
-      - name: Mint one-hour producer access (write)
+      - name: Mint one-hour producer access for the selected operation
         if: steps.window.outputs.allowed == 'true'
         id: producer_access
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -140,7 +140,7 @@ jobs:
           private-key: ${{ secrets.CATALOG_APP_PRIVATE_KEY }}
           owner: iamnbutler
           repositories: shelfgoblin-data
-          permission-contents: write
+          permission-contents: ${{ inputs.task == 'republish' && 'read' || 'write' }}
 
       - name: Check out the private producer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -174,29 +174,34 @@ jobs:
           fi
 
       # The private checkpoint must finish before any public JSON commit. No raw artifacts or child logs are uploaded.
-      - name: Restore, refresh, checkpoint privately, and publish public JSON
+      - name: Restore, verify the private checkpoint, and publish public JSON
         if: steps.window.outputs.allowed == 'true'
         working-directory: catalog
         # Module-loader failures happen before the worker's sanitized error handler.
         # Capture the whole entrypoint, including those failures, on the runner.
         run: |
-          if ! node --import tsx scripts/backend/automation/worker.ts > "$RUNNER_TEMP/catalog-refresh.log" 2>&1; then
+          args=()
+          if [[ "$CATALOG_OPERATION" == 'republish' ]]; then
+            args+=(--from-checkpoint)
+          fi
+          if ! node --import tsx scripts/backend/automation/worker.ts "${args[@]}" > "$RUNNER_TEMP/catalog-refresh.log" 2>&1; then
             CATALOG_REFRESH_LOG="$RUNNER_TEMP/catalog-refresh.log" node ../app/scripts/catalog-deploy.mjs failure
             exit 1
           fi
-          echo 'Catalog refresh finished and private progress was checkpointed.'
+          echo 'Catalog export finished with a verified private checkpoint.'
         env:
+          CATALOG_OPERATION: ${{ inputs.task || 'refresh' }}
           CATALOG_APP_ROOT: ${{ github.workspace }}/app
           GITHUB_TOKEN: ${{ github.token }}
           CATALOG_DATA_TOKEN: ${{ steps.producer_access.outputs.token }}
-          OPENAI_API_KEY: ${{ (github.event_name == 'schedule' || !inputs.no_enrich) && secrets.OPENAI_API_KEY || '' }}
-          TYPESAFE_API_KEY: ${{ (github.event_name == 'schedule' || !inputs.no_enrich) && secrets.TYPESAFE_API_KEY || '' }}
-          HARDCOVER_API_TOKEN: ${{ secrets.HARDCOVER_API_TOKEN }}
+          OPENAI_API_KEY: ${{ (github.event_name == 'schedule' || (inputs.task == 'refresh' && !inputs.no_enrich)) && secrets.OPENAI_API_KEY || '' }}
+          TYPESAFE_API_KEY: ${{ (github.event_name == 'schedule' || (inputs.task == 'refresh' && !inputs.no_enrich)) && secrets.TYPESAFE_API_KEY || '' }}
+          HARDCOVER_API_TOKEN: ${{ inputs.task != 'republish' && secrets.HARDCOVER_API_TOKEN || '' }}
           CATALOG_OPENAI_MODEL: gpt-5.6-terra
           JEV_MODEL: jev-latest
           COVER_MODEL: gpt-4.1-mini
-          CATALOG_NO_ENRICH: ${{ github.event_name == 'workflow_dispatch' && inputs.no_enrich || false }}
-          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_outside_window || false }}
+          CATALOG_NO_ENRICH: ${{ github.event_name == 'workflow_dispatch' && (inputs.task == 'republish' || inputs.no_enrich) || false }}
+          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'refresh' && inputs.allow_outside_window || false }}
 
       # Only the sanitized completion receipt and the public Git history cross the job boundary.
       - name: Verify checkpoint and exact public commit
@@ -205,6 +210,7 @@ jobs:
         working-directory: app
         run: node scripts/catalog-deploy.mjs receipt
         env:
+          CATALOG_EXPECT_REPLAY: ${{ inputs.task == 'republish' }}
           CATALOG_BASE_SHA: ${{ steps.app_base.outputs.sha }}
           CATALOG_REFRESH_LOG: ${{ runner.temp }}/catalog-refresh.log
 
@@ -227,7 +233,7 @@ jobs:
       - name: Recheck the UTC window after refresh and runner delays
         id: window
         env:
-          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_outside_window || false }}
+          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'refresh' && inputs.allow_outside_window || false }}
         run: |
           python3 - <<'PY'
           import datetime, os
@@ -291,7 +297,7 @@ jobs:
           # This secret is never present in the private producer or app installation/build.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CATALOG_DEPLOY_SHA: ${{ needs.refresh.outputs.sha }}
-          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_outside_window || false }}
+          CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'refresh' && inputs.allow_outside_window || false }}
 
       - name: Confirm the live reader serves this exact catalog
         if: steps.window.outputs.allowed == 'true'

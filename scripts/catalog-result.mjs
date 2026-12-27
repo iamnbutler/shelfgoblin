@@ -15,6 +15,7 @@ const failures = new Map([
   ['preflight', 'Checkout or checkpoint preflight failed'],
   ['work', 'Processing stopped. Private progress was checkpointed'],
   ['export', 'Export or consistency checks failed. Private progress was checkpointed'],
+  ['replay-export', 'Could not export the verified checkpoint. No source or paid work was attempted'],
   ['checkpoint', 'Private checkpoint could not be confirmed. Review it before retrying paid work'],
   ['publication', 'Publication could not be confirmed. Check public main before retrying']
 ]);
@@ -28,13 +29,15 @@ export function failureNotice(tail) {
   return 'Catalog processing failed. Check the private checkpoint before retrying paid work';
 }
 
-/** @param {string} tail */
-export function stageSummary(tail) {
+/** @param {string} tail
+ * @param {boolean} [expectReplay] */
+export function stageSummary(tail, expectReplay = false) {
   const invalid = () => new Error('Missing or invalid stage report.');
   let result;
   try { result = JSON.parse(tail.trimEnd().split('\n').at(-1) ?? ''); } catch { throw invalid(); }
   if (result?.ok !== true || result.privateCheckpoint !== true || typeof result.noEnrich !== 'boolean') throw invalid();
-  const lines = [result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.',
+  if ((result.replay ?? false) !== expectReplay || (expectReplay && !result.noEnrich)) throw invalid();
+  const lines = [expectReplay ? 'Republished the verified checkpoint without acquisition or enrichment.' : result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.',
     '', '| Stage | Attempts | Completed | Errors | Review | Status |', '|---|---:|---:|---:|---:|---|'];
   const warnings = [];
   let degraded = false;
@@ -42,6 +45,7 @@ export function stageSummary(tail) {
     const stage = result.stages?.[key];
     if (!stage) throw invalid();
     const { attempted, completed, errors, review, stopped } = stage;
+    if (expectReplay && (attempted !== 0 || stopped !== undefined)) throw invalid();
     const paid = ['extract', 'assess', 'cover', 'readerEnrich'].includes(key);
     if (![attempted, completed, errors, review].every(n => Number.isSafeInteger(n) && n >= 0 && n <= limit)
       || completed + errors > attempted || (key === 'discovery' ? completed + errors + review > attempted : review > errors)

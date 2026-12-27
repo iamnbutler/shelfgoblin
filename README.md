@@ -91,7 +91,7 @@ remain in force.
 The private GitHub App **Shelf Goblin Catalog CI** is installed only on
 `iamnbutler/shelfgoblin-data` with Contents read/write and required metadata
 access. It has no webhook or user authorization flow. Each job mints its own
-one-hour token for that repository, read-only for verification and read/write
+one-hour token for that repository, read-only for verification or recovery and read/write
 for checkpoints. The token is revoked at job exit. Only the pinned token action
 receives `CATALOG_APP_PRIVATE_KEY`, an Actions secret. `CATALOG_APP_CLIENT_ID`
 is a repository variable. To rotate the key, add a second key in the app settings,
@@ -105,6 +105,13 @@ Manual dispatch defaults to `task=verify`, which installs, type-checks, and test
 the private producer without model credentials. Use `task=refresh` for catalog
 work; its manual default `no_enrich=true` skips paid inference. The scheduled
 refresh enables the configured bounded enrichment stages.
+
+After an export failure with a verified private checkpoint, fix the export and
+run `task=republish`. It reads the latest verified checkpoint and regenerates
+the public files without source requests, inference or a new private release.
+It checks the restored files and latest release again before publication.
+The normal UTC window and public deployment checks apply. A new generation
+timestamp leaves each source observation and recording date unchanged.
 
 A refresh restores and verifies the private snapshot, processes selected work,
 and saves a private checkpoint before committing allowed public JSON. Private

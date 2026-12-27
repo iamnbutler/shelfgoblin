@@ -10,7 +10,7 @@ describe('unattended credentials and live verification', () => {
     expect(workflow).not.toContain('secrets.CATALOG_DATA_TOKEN');
     const [verify, rest] = workflow.split('\n  refresh:\n');
     const [refresh, deploy] = rest.split('\n  deploy:\n');
-    for (const [job, level] of [[verify, 'read'], [refresh, 'write']]) {
+    for (const [job, level] of [[verify, 'read'], [refresh, "${{ inputs.task == 'republish' && 'read' || 'write' }}"]]) {
       const step = job.split('      - name: Mint one-hour producer access')[1].split('\n\n')[0];
       expect(step).toContain("if: steps.window.outputs.allowed == 'true'");
       expect(step).toMatch(/actions\/create-github-app-token@[0-9a-f]{40}/);
@@ -19,6 +19,16 @@ describe('unattended credentials and live verification', () => {
       expect(job.match(/secrets.CATALOG_APP_PRIVATE_KEY/g)).toHaveLength(1);
       expect(job).toContain('token: ${{ steps.producer_access.outputs.token }}');
       expect(job).not.toContain('persist-credentials: true');
+    }
+    expect(refresh).toContain('args+=(--from-checkpoint)');
+    expect(refresh).toContain("inputs.task == 'republish' || inputs.no_enrich");
+    expect(refresh).toContain("inputs.task != 'republish' && secrets.HARDCOVER_API_TOKEN");
+    for (const secret of ['OPENAI_API_KEY', 'TYPESAFE_API_KEY']) {
+      expect(refresh).toContain("(github.event_name == 'schedule' || (inputs.task == 'refresh' && !inputs.no_enrich)) && secrets." + secret);
+    }
+    for (const job of [refresh, deploy]) {
+      for (const line of job.split('\n').filter(line=>line.includes('inputs.allow_outside_window')))
+        expect(line).toContain("inputs.task == 'refresh' && inputs.allow_outside_window");
     }
     expect(deploy).not.toMatch(/CATALOG_APP_|producer_access/);
     const [before, after] = deploy.split('      - name: Confirm the live reader');

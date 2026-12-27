@@ -104,7 +104,7 @@ function main(mode) {
     if (!process.env.CATALOG_REFRESH_LOG || !process.env.GITHUB_OUTPUT) throw new Error('Missing completion receipt paths.');
     const tail = logTail(process.env.CATALOG_REFRESH_LOG);
     const receipt = parseWorkerResult(tail);
-    const stages = stageSummary(tail);
+    const stages = stageSummary(tail, process.env.CATALOG_EXPECT_REPLAY === 'true');
     const headSha = git(cwd, ['rev-parse', 'HEAD']).trim();
     const baseSha = process.env.CATALOG_BASE_SHA ?? '';
     const result = validatePublication({ ...receipt, baseSha, headSha,
