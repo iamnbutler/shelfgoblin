@@ -12,7 +12,7 @@
 	} from '$lib/library';
 	import { editionRelease, groupSeries, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
 	import { eligibleSeriesEntries, recommendSeries } from '$lib/recommendations';
-	import { explicitEditionKind } from '$lib/edition';
+	import { isCalendarEdition } from '$lib/edition';
 	import { compareTitles } from '$lib/title-sort';
 	import Icon from '$lib/components/Icon.svelte';
 	import Popover from '$lib/components/Popover.svelte';
@@ -101,7 +101,7 @@
 	const followedCount = $derived(followed.length);
 	// Keep the original record and selection ID. The release calendar uses the
 	// selected recording's verified date and expires unreconfirmed preorders.
-	const calendarBooks = $derived(catalogBooks.map(book => {
+	const calendarBooks = $derived(catalogBooks.filter(isCalendarEdition).map(book => {
 		const hit = works.get(book.id);
 		if (!hit) return book;
 		const release = editionRelease(hit.series, hit.work, book, nowIso);
@@ -150,8 +150,6 @@
 	const similarSeries = $derived(seed ? recommendSeries(seed, allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, seriesContent, weights, limit: similarLimit }) : []);
 
 	const releaseBooks = $derived(searchBooks(calendarBooks, query).filter((b) => {
-		// A podcast feed is not an audiobook release. Collections and full-cast editions stay.
-		if (explicitEditionKind(b) === 'podcast') return false;
 		if (followedOnly) { const parent = seriesOf(b); if (!parent || !isFollowing(library, parent.id)) return false; }
 		if (releaseMode === 'unknown') return !b.releaseDate;
 		if (!b.releaseDate) return false;

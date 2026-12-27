@@ -54,3 +54,27 @@ export function explicitEditionKind(evidence: EditionEvidence): ExplicitEditionK
 	if (fields(evidence).some(text => /\b(?:dramatized|dramatised|graphic[ -]?audio|full[ -]cast)\b/i.test(text))) return 'dramatized';
 	return null;
 }
+
+type Listing = EditionEvidence & { edition: 'audiobook' | ExplicitEditionKind };
+
+/** A snapshot can retain the feed type without the original product fields.
+ * Older snapshots can carry a format label only in the title or subtitle. */
+export function listingEdition(book: Listing): Listing['edition'] {
+	if (book.edition === 'podcast') return 'podcast';
+	const label = explicitEditionKind(book);
+	if (label === 'podcast') return label;
+	if (label === 'collection' || book.edition === 'collection') return 'collection';
+	return label ?? book.edition;
+}
+
+/** Release calendars can include full casts and collections. */
+export function isCalendarEdition(book: Listing): boolean {
+	return listingEdition(book) !== 'podcast';
+}
+
+/** A range or a feed position cannot identify an individual volume.
+ * Keep the raw sequence in the underlying product record. */
+export function listingVolume(book: Listing & { seriesNumber: number | null }): number | null {
+	const kind = listingEdition(book);
+	return kind === 'collection' || kind === 'podcast' ? null : book.seriesNumber;
+}

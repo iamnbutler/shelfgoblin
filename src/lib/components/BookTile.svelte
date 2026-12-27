@@ -1,24 +1,27 @@
 <script lang="ts">
     import { displayDate, genreLabels, type CatalogBook, type Recommendation } from '$lib/catalog';
     import { shelfLabels, type ShelfEntry } from '$lib/library';
+    import { listingEdition, listingVolume } from '$lib/edition';
     import Icon from './Icon.svelte';
     let { book, entry, recommendation, onopen, onsave, onlike, layout = 'grid' }: {
         layout?: 'grid' | 'list'; book: CatalogBook; entry?: ShelfEntry; recommendation?: Recommendation;
         onopen: (book: CatalogBook) => void; onsave: (book: CatalogBook) => void; onlike: (book: CatalogBook) => void;
     } = $props();
     let imageFailed = $state(false);
+    const format = $derived(listingEdition(book));
+    const volume = $derived(listingVolume(book));
     // Edition joins the genre list rather than being appended to it, so a book with no
     // genres reads "Dramatized" and not " \u00b7 Dramatized".
     const genres = $derived([
         ...book.subgenres.slice(0, 3).map((g) => genreLabels[g] ?? g),
-        ...(book.edition === 'audiobook' ? [] : [book.edition === 'dramatized' ? 'Dramatized' : 'Collection'])
+        ...(format === 'audiobook' ? [] : [format === 'podcast' ? 'Podcast' : format === 'dramatized' ? 'Dramatized' : 'Collection'])
     ].join(' \u00b7 '));
 </script>
 <article class="book-row" class:grid={layout === 'grid'} role="listitem">
     <button class="book-cover" onclick={() => onopen(book)} aria-label={`Open ${book.title}`}>{#if book.coverUrl && !imageFailed}<img src={book.coverUrl} alt="" loading="lazy" onerror={() => imageFailed = true}/>{:else}<Icon name="book" size={24}/>{/if}</button>
     <div class="book-info">
         <h3><button onclick={() => onopen(book)}>{book.title}</button></h3>
-        <p class="author">{book.author}{#if book.seriesNumber != null}<span>&nbsp;· Book {book.seriesNumber}</span>{/if}</p>
+        <p class="author">{book.author}{#if volume != null}<span>&nbsp;· Book {volume}</span>{/if}</p>
         {#if recommendation}<p class="match-reason">{recommendation.method === 'taste' ? 'Shared traits' : 'Shared genres'}: {recommendation.reasons.join(', ')}</p>
         {:else}<p class="genres">{genres}</p>{/if}
     </div>

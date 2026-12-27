@@ -42,6 +42,17 @@ describe('all listings', () => {
 		expect(visibleListings(rows, 'aliases', 'all', '', 'old').map(row => row.book.id)).toEqual(['old-id']);
 		expect(visibleListings(rows, 'other', 'all', '', 'title').map(row => row.book.id)).toEqual(['set']);
 	});
+	it('keeps feeds and collections in listings without inventing a single book label', () => {
+		const items = listingRows({ ...catalog, books: [
+			book('bundle', { title: 'The Garden, Books 1-3', edition: 'collection' }),
+			book('radio', { title: 'Evening News', edition: 'podcast' })
+		] });
+		expect(items.map(row => row.label)).toEqual(['Collection', 'Podcast']);
+		expect(items.map(row => row.volume)).toEqual([null, null]);
+		const html = render(ListingTable, { props: { rows: items } }).body;
+		expect(html).toContain('The Garden, Books 1-3');
+		expect(html).not.toContain(' · Book 1');
+	});
 	it('searches narrator, title and exact work or listing ID', () => {
 		expect(visibleListings(rows, 'all', 'released', 'renee first', 'title')).toHaveLength(1);
 		expect(visibleListings(rows, 'all', 'all', 'work-example-1', 'series')).toHaveLength(3);

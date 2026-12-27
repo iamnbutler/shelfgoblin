@@ -411,6 +411,18 @@ describe('podcasts are not audiobooks', () => {
 		expect(html).toContain('Podcast');
 		expect(html).not.toContain('>Audiobook<');
 	});
+	it('honors a stored podcast type without a title cue or a book-number label', () => {
+		const book = makeBook({ edition: 'podcast', title: 'Radio Nights', series: 'Evenings', seriesNumber: 3 });
+		const html = render(BookDetail, { props: {
+			book, series: null, books: bookMap([book]), library: emptyLibrary(), today: TODAY, now: NOW,
+			onclose: () => {}, onshelf: () => {}, onrating: () => {}, onlike: () => {}, onopen: () => {}, onseries: () => {}
+		} }).body;
+		expect(html).toContain('Podcast');
+		expect(html).not.toContain('Book 3');
+		expect(html).not.toContain('>Audiobook<');
+		expect(html).not.toContain('Your rating');
+		expect(html).not.toContain('Tracked through its series');
+	});
 	it('keeps podcasts out of the mainline volumes of a series', () => {
 		const grouped = groupSeries([vol(1, 'One', '2021-01-28'), makeBook({ id: 'POD2', seriesNumber: null, title: 'The Series Podcast', releaseDate: '2024-01-01' })]);
 		expect(grouped.flatMap((s) => s.works).some((w) => w.editionIds.includes('POD2'))).toBe(false);

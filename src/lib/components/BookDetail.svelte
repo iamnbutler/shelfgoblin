@@ -2,7 +2,7 @@
 	import { displayDate, formatRuntime, genreLabels, tasteLabels, type CatalogBook, type Taste } from '$lib/catalog';
 	import { shelfLabels, workEntry, type SeriesLibrary, type ShelfEntry, type ShelfStatus } from '$lib/library';
 	import { editionRelease, mainlineWorks, workRelease, type CatalogSeries } from '$lib/series';
-	import { explicitEditionKind } from '$lib/edition';
+	import { listingEdition, listingVolume } from '$lib/edition';
 	import Icon from './Icon.svelte';
 	import ReaderImpressions from './ReaderImpressions.svelte';
 	import { readerNote, readerIssues } from '$lib/content-notes';
@@ -23,11 +23,11 @@
 	};
 	const contentLabels: Record<keyof CatalogBook['content'], string> = { sexualized: 'Sexualized cover and marketing', explicit: 'Explicit sexual content', harem: 'Harem and reverse harem', aiNarration: 'AI narration', aiWriting: 'AI writing', quality: 'Poor-quality listing' };
 	const siblings = $derived(series ? mainlineWorks(series).map((work) => ({ work, entry: workEntry(library, work), release: workRelease(series, work, now), book: books.get(work.bookId) })) : []);
-	const current = $derived(series?.works.find((w) => w.id === book.id || w.bookId === book.id || w.editionIds.includes(book.id)) ?? null);
+	const editionKind = $derived(listingEdition(book));
+	const volume = $derived(listingVolume(book));
+	const current = $derived(editionKind !== 'audiobook' ? null : series?.works.find((w) => w.id === book.id || w.bookId === book.id || w.editionIds.includes(book.id)) ?? null);
 	const firstRelease = $derived(series && current ? workRelease(series, current, now) : null);
 	const release = $derived(series && current ? editionRelease(series, current, book, now) : null);
-	// A retailer Podcast type is not an audiobook, whatever the edition column says.
-	const editionKind = $derived(explicitEditionKind(book));
 </script>
 
 <dialog {@attach (node) => { dialog = node; node.showModal(); }} onclose={onclose} aria-labelledby="detail-title">
@@ -36,14 +36,14 @@
 		<div class="detail-cover">{#if book.coverUrl && !failedImage}<img src={book.coverUrl} alt={`Cover of ${book.title}`} onerror={() => failedImage = true}/>{:else}<Icon name="book" size={64}/>{/if}</div>
 		<div><div class="detail-genres">{book.subgenres.map((g) => genreLabels[g] ?? g).join(' · ')}</div><h2 id="detail-title">{book.title}</h2><p class="detail-author">by {book.author}</p>
 			{#if series}<p class="detail-series"><button class="text-link" onclick={() => onseries(series)}>{series.title}</button>{current?.number != null ? ` · Book ${current.number}` : ''}</p>
-			{:else if book.series}<p class="detail-series">{book.series}{book.seriesNumber != null ? ` · Book ${book.seriesNumber}` : ''}</p>{/if}
+			{:else if book.series}<p class="detail-series">{book.series}{volume != null ? ` · Book ${volume}` : ''}</p>{/if}
 			<p class="detail-rating"><span>★</span> <strong>{book.rating?.toFixed(2) ?? 'Not yet rated'}</strong> <small>{book.ratingCount.toLocaleString()} Audible ratings</small></p>
 			<label class="shelf-select">Your progress<select value={entry?.status ?? ''} onchange={(e) => onshelf(book, e.currentTarget.value as ShelfStatus | '')}><option value="">Not tracked</option>{#each Object.entries(shelfLabels) as [key, label] (key)}<option value={key}>{label}</option>{/each}</select></label>
-			{#if rateable}<div class="your-rating"><span>Your rating</span>{#each [1,2,3,4,5] as value (value)}<button aria-label={`Rate ${value} ${value === 1 ? 'star' : 'stars'}`} class:filled={(entry?.rating ?? 0) >= value} onclick={() => onrating(book, entry?.rating === value ? 0 : value)}>★</button>{/each}</div>{:else}<p class="edition-note">Tracked through its series. Only numbered audiobooks carry their own progress and rating.</p>{/if}
+			{#if rateable && editionKind === 'audiobook'}<div class="your-rating"><span>Your rating</span>{#each [1,2,3,4,5] as value (value)}<button aria-label={`Rate ${value} ${value === 1 ? 'star' : 'stars'}`} class:filled={(entry?.rating ?? 0) >= value} onclick={() => onrating(book, entry?.rating === value ? 0 : value)}>★</button>{/each}</div>{:else}<p class="edition-note">{series ? 'Tracked through its series. ' : ''}Only numbered audiobooks carry their own progress and rating.</p>{/if}
 		</div>
 	</div>
 	<div class="detail-body">
-		<div class="detail-facts"><span><Icon name="calendar" size={16}/>{#if release && release.state === 'scheduled'}Audio {displayDate(release.date)}{:else if release && release.state === 'unknown'}Release not confirmed{:else}{displayDate(release?.date ?? book.releaseDate)}{/if}</span><span><Icon name="headphones" size={16}/>{formatRuntime(book.runtimeMinutes)}</span><span>{editionKind === 'podcast' ? 'Podcast' : book.edition === 'dramatized' ? 'Dramatized audio' : book.edition === 'collection' ? 'Audio collection' : 'Audiobook'}</span></div>
+		<div class="detail-facts"><span><Icon name="calendar" size={16}/>{#if release && release.state === 'scheduled'}Audio {displayDate(release.date)}{:else if release && release.state === 'unknown'}Release not confirmed{:else}{displayDate(release?.date ?? book.releaseDate)}{/if}</span><span><Icon name="headphones" size={16}/>{formatRuntime(book.runtimeMinutes)}</span><span>{editionKind === 'podcast' ? 'Podcast' : editionKind === 'dramatized' ? 'Dramatized audio' : editionKind === 'collection' ? 'Audio collection' : 'Audiobook'}</span></div>
 		{#if firstRelease?.state === 'released' && firstRelease.date && release?.date && firstRelease.date !== release.date}
 			<p class="small-note">First audio release {displayDate(firstRelease.date)} · This recording {displayDate(release.date)}</p>
 		{/if}

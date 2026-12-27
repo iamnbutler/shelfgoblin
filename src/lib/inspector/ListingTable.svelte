@@ -40,7 +40,7 @@
 						onclick={() => openId = expanded ? null : book.id}>
 						<Icon name={expanded ? 'down' : 'chevron'} size={15} />
 						<span><strong>{book.title}</strong>
-							<small>{book.series || 'Standalone'}{book.seriesNumber != null ? ` · Book ${book.seriesNumber}` : ''}</small>
+							<small>{book.series || 'Standalone'}{row.volume != null ? ` · Book ${row.volume}` : ''}</small>
 							<span class="visually-hidden"> Listing {book.id}</span>
 						</span>
 					</button>

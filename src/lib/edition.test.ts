@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { explicitEditionKind, explicitVolumeNumbers, hasExplicitLaterVolume } from './edition.js';
+import { explicitEditionKind, explicitVolumeNumbers, hasExplicitLaterVolume, listingEdition, listingVolume, isCalendarEdition } from './edition.js';
 
 describe('explicit volume labels', () => {
 	it.each([
@@ -73,5 +73,22 @@ describe('explicit edition labels', () => {
 		['Radio Silence', 'A Novel']
 	])('does not infer a format from ordinary title words in %s / %s', (title, subtitle) => {
 		expect(explicitEditionKind({ title, subtitle })).toBeNull();
+	});
+});
+
+describe('listing format and release calendar', () => {
+	it.each([
+		['Dungeon Crawlers Radio', 'podcast', 'podcast', false, null],
+		['The Primal Podcast', 'audiobook', 'podcast', false, null],
+		['Reader Edition', 'collection', 'collection', true, null],
+		['A Puzzle, Books 1-3', 'audiobook', 'collection', true, null],
+		['A Puzzle', 'dramatized', 'dramatized', true, 3],
+		['A Puzzle', 'audiobook', 'audiobook', true, 3]
+	] as const)('uses the format of %s (%s)', (title, edition, kind, calendar, volume) => {
+		const book = { title, edition, seriesNumber: 3 };
+		expect(listingEdition(book)).toBe(kind);
+		expect(isCalendarEdition(book)).toBe(calendar);
+		expect(listingVolume(book)).toBe(volume);
+		expect(book.seriesNumber).toBe(3);
 	});
 });

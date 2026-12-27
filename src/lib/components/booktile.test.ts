@@ -12,3 +12,9 @@ describe('BookTile author line', () => {
     expect(text).toMatch(/Laplante\s+·\s+Book 10/);
   });
 });
+
+it.each([['collection', 'Collection'], ['podcast', 'Podcast']])('keeps the format and omits a single book number for %s', (edition, label) => {
+  const { body } = render(BookTile, { props: { book: { ...book, edition }, onopen: () => {}, onsave: () => {}, onlike: () => {} } });
+  expect(body).toContain(label);
+  expect(body).not.toContain('Book 10');
+});

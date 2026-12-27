@@ -10,6 +10,14 @@ package so existing application imports remain compatible. The private data
 producer installs a released, versioned package archive with lockfile integrity;
 it never imports a sibling application checkout.
 
+## Listing formats
+
+Version 1.4 adds `listingEdition`, `isCalendarEdition` and `listingVolume`.
+A feed remains a podcast even when its title omits that word. The release
+calendar includes collections and dramatized recordings. A collection or
+a feed has no single book number. Preserve the listing ID for lookup and
+the original order in the underlying source.
+
 ## Release evidence
 
 Version 1.1 adds optional per-recording proof to audio coverage. A producer

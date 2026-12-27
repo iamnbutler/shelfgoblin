@@ -1,3 +1,4 @@
+import { listingEdition, listingVolume } from '../edition';
 import { searchText } from './search';
 import type { Catalog, CatalogBook } from '../catalog';
 import { editionRelease, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '../series';
@@ -41,7 +42,9 @@ export function listingRows(catalog: Catalog) {
 		const work = parent?.work;
 		const series = parent?.series;
 		const alias = !!work?.recordingIds && !work.recordingIds.includes(book.id);
-		const other = book.edition !== 'audiobook' || !work;
+		const format = listingEdition(book);
+		const volume = listingVolume(book);
+		const other = format !== 'audiobook' || !work;
 		const audio = !alias && !other && series ? recording(book, series, work, catalog.generatedAt) : null;
 		const audible = book.sources.filter(source => source.name.toLowerCase() === 'audible');
 		const checked = (audible.length ? audible : book.sources).map(source => source.fetchedAt).sort().at(-1);
@@ -53,11 +56,11 @@ export function listingRows(catalog: Catalog) {
 			cast: !!audio && !book.narrator, runtime: !!audio && !book.runtimeMinutes, cover: !book.coverUrl,
 			summary: !book.description, old: !!checked && Date.parse(catalog.generatedAt) - Date.parse(checked) > 30 * day, unseen: !checked
 		};
-		const text = searchText([book.title, book.subtitle, book.author, book.narrator, book.series, book.seriesNumber,
+		const text = searchText([book.title, book.subtitle, book.author, book.narrator, book.series, volume,
 			book.id, work?.id, series?.id, series?.title, ...book.subgenres].join(' '));
 		return {
-			book, series, work, checked, audio, tags, text,
-			label: alias ? 'Lookup key' : audio?.label ?? formatLabels[book.edition],
+			book, series, work, checked, audio, tags, text, volume,
+			label: alias ? 'Lookup key' : audio?.label ?? formatLabels[format],
 			date: alias ? null : audio?.date ?? book.releaseDate
 		};
 	});
@@ -67,7 +70,7 @@ export type ListingRow = ReturnType<typeof listingRows>[number];
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 function bySeries(a: ListingRow, b: ListingRow) {
 	return collator.compare(a.book.series || a.book.title, b.book.series || b.book.title) ||
-		collator.compare(a.book.author, b.book.author) || (a.book.seriesNumber ?? Infinity) - (b.book.seriesNumber ?? Infinity) ||
+		collator.compare(a.book.author, b.book.author) || (a.volume ?? Infinity) - (b.volume ?? Infinity) ||
 		compareTitles(a.book.title, b.book.title) || a.book.id.localeCompare(b.book.id);
 }
 
