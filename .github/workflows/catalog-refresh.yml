@@ -49,20 +49,32 @@ jobs:
           print('Producer verification may run.' if allowed else 'Producer verification skipped: outside the permitted UTC window or too close to 22:00 UTC.')
           PY
 
+      - name: Mint one-hour producer access (read)
+        if: steps.window.outputs.allowed == 'true'
+        id: producer_access
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CATALOG_APP_PRIVATE_KEY }}
+          owner: iamnbutler
+          repositories: shelfgoblin-data
+          permission-contents: read
+
       # No caller-controlled ref: only reviewed code on the private repository's main branch.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.window.outputs.allowed == 'true'
         with:
           repository: iamnbutler/shelfgoblin-data
           ref: main
-          token: ${{ secrets.CATALOG_DATA_TOKEN }}
+          token: ${{ steps.producer_access.outputs.token }}
           path: catalog
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.window.outputs.allowed == 'true'
         with:
           node-version: 22
+          package-manager-cache: false
 
       # Tests may print source fixtures. Keep their output on the ephemeral runner, never in public logs/artifacts.
       - name: Install and verify the private producer without model credentials
@@ -111,20 +123,31 @@ jobs:
           PY
 
       - name: Check out the public app
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.window.outputs.allowed == 'true'
         with:
           ref: main
           path: app
           persist-credentials: false
 
+      - name: Mint one-hour producer access (write)
+        if: steps.window.outputs.allowed == 'true'
+        id: producer_access
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CATALOG_APP_PRIVATE_KEY }}
+          owner: iamnbutler
+          repositories: shelfgoblin-data
+          permission-contents: write
+
       - name: Check out the private producer
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.window.outputs.allowed == 'true'
         with:
           repository: iamnbutler/shelfgoblin-data
           ref: main
-          token: ${{ secrets.CATALOG_DATA_TOKEN }}
+          token: ${{ steps.producer_access.outputs.token }}
           path: catalog
           persist-credentials: false
 
@@ -134,10 +157,11 @@ jobs:
         working-directory: app
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.window.outputs.allowed == 'true'
         with:
           node-version: 22
+          package-manager-cache: false
 
       - name: Install the private producer
         if: steps.window.outputs.allowed == 'true'
@@ -163,9 +187,9 @@ jobs:
         env:
           CATALOG_APP_ROOT: ${{ github.workspace }}/app
           GITHUB_TOKEN: ${{ github.token }}
-          CATALOG_DATA_TOKEN: ${{ secrets.CATALOG_DATA_TOKEN }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+          CATALOG_DATA_TOKEN: ${{ steps.producer_access.outputs.token }}
+          OPENAI_API_KEY: ${{ (github.event_name == 'schedule' || !inputs.no_enrich) && secrets.OPENAI_API_KEY || '' }}
+          TYPESAFE_API_KEY: ${{ (github.event_name == 'schedule' || !inputs.no_enrich) && secrets.TYPESAFE_API_KEY || '' }}
           HARDCOVER_API_TOKEN: ${{ secrets.HARDCOVER_API_TOKEN }}
           CATALOG_OPENAI_MODEL: gpt-5.6-terra
           JEV_MODEL: jev-latest
@@ -214,17 +238,17 @@ jobs:
           PY
 
       - name: Check out the exact verified catalog commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.window.outputs.allowed == 'true'
         with:
           ref: ${{ needs.refresh.outputs.sha }}
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.window.outputs.allowed == 'true'
         with:
           node-version: 22
-          cache: npm
+          package-manager-cache: false
 
       - name: Install the public app without deployment credentials
         if: steps.window.outputs.allowed == 'true'
@@ -248,11 +272,12 @@ jobs:
         if: steps.window.outputs.allowed == 'true'
         timeout-minutes: 5
         run: |
-          node scripts/catalog-deploy.mjs guard
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo 'Cloudflare deployment token is not configured.'
             exit 1
           fi
+          node scripts/catalog-live.mjs credential
+          node scripts/catalog-deploy.mjs guard
           npx wrangler deploy --env=""
           echo "Cloudflare accepted deployment of [\`$CATALOG_DEPLOY_SHA\`](https://github.com/iamnbutler/shelfgoblin/commit/$CATALOG_DEPLOY_SHA) to https://shelfgobl.in/. The build and app checks used this exact catalog commit." >> "$GITHUB_STEP_SUMMARY"
         env:
@@ -260,3 +285,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CATALOG_DEPLOY_SHA: ${{ needs.refresh.outputs.sha }}
           CATALOG_ALLOW_OUTSIDE_WINDOW: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_outside_window || false }}
+
+      - name: Confirm the live reader serves this exact catalog
+        if: steps.window.outputs.allowed == 'true'
+        timeout-minutes: 2
+        run: node scripts/catalog-live.mjs snapshot
+        env:
+          CATALOG_DEPLOY_SHA: ${{ needs.refresh.outputs.sha }}

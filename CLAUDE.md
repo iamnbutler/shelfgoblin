@@ -55,8 +55,9 @@ ranking until calibrated and explicitly enabled.
 - `npm run deploy:cloudflare` builds and deploys the canonical app and account Worker directly.
 
 The public catalog workflow runs private producer code on standard public
-repository runners at 08:17 UTC. It requires a separately provisioned
-`CATALOG_DATA_TOKEN` scoped to private-repository Contents read/write. Neither
+repository runners at 08:17 UTC. Its private GitHub App issues short-lived
+Contents tokens for the producer repository alone. Use read-only access for
+verification and write access only for the refresh job. Neither
 private logs nor raw artifacts may be published. Recurring and manual producer
 runs must skip 22:00–02:00 UTC and reserve enough time to checkpoint before 22:00.
 An explicit user request can authorize the one-run `allow_outside_window` input

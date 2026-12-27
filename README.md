@@ -85,10 +85,15 @@ It defaults to false, applies only to that refresh and its deployment, and is
 ignored for scheduled runs. The work, checkpoint, and deployment time limits
 remain in force.
 
-`CATALOG_DATA_TOKEN` is provisioned as an encrypted secret in this public
-repository: a dedicated fine-grained token scoped to Contents read/write for
-**only** `iamnbutler/shelfgoblin-data`, expiring **December 18, 2026**. Rotate it
-before expiry. The workflow's `GITHUB_TOKEN` writes only to this public repository.
+The private GitHub App **Shelf Goblin Catalog CI** is installed only on
+`iamnbutler/shelfgoblin-data` with Contents read/write and required metadata
+access. It has no webhook or user authorization flow. Each job mints its own
+one-hour token for that repository, read-only for verification and read/write
+for checkpoints. The token is revoked at job exit. Only the pinned token action
+receives `CATALOG_APP_PRIVATE_KEY`, an Actions secret. `CATALOG_APP_CLIENT_ID`
+is a repository variable. To rotate the key, add a second key in the app settings,
+replace the encrypted secret, run verification, then revoke the old key.
+The workflow's `GITHUB_TOKEN` writes only to this public repository.
 Paid refreshes use the configured encrypted `OPENAI_API_KEY` and
 `TYPESAFE_API_KEY` secrets. The verification-only job reserves its 15-minute
 timeout; full refreshes reserve 27 minutes for work and checkpointing.
@@ -117,11 +122,14 @@ Cloudflare accepted its deployment.
 
 `CLOUDFLARE_API_TOKEN` is provisioned as an encrypted Actions repository secret.
 It has Workers Scripts:Edit for the configured Cloudflare account and Workers
-Routes:Edit only for `shelfgobl.in`; it has no D1 or DNS-edit permission. The
-credential expires **December 18, 2026 at 23:59:59 UTC** and is retained in the
-Dev vault as **Shelf Goblin Cloudflare Deploy**. Rotate it alongside
-`CATALOG_DATA_TOKEN`. A developer's local Wrangler sign-in does not configure
-this CI credential.
+Routes:Edit only for `shelfgobl.in`. It has no D1 or DNS-edit permission. The final step checks
+Cloudflare's token status and warns 45 days before expiry. The replacement
+credential is in the Dev vault as **Shelf Goblin Cloudflare Deploy 2027**.
+Renew by **December 26, 2027** and replace the encrypted Actions secret.
+A developer's local Wrangler sign-in does not configure this CI credential.
+After deployment a credential-free step compares the live catalog, metadata
+and health files byte for byte with the verified commit. If this step fails,
+check propagation and the deployed version before deciding whether to retry.
 
 Deployment reserves a fresh 15-minute window after runner delays and rechecks a
 five-minute reserve immediately before deploying. A late job is deferred; if
