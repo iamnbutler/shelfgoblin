@@ -103,8 +103,8 @@
 						</span>
 					</button>
 				</th>
-				<td data-label="Data"><DataScore score={work.completeness} label="Data completeness" /></td>
-				<td data-label="Evidence"><DataScore score={work.evidenceQuality} label="Evidence quality" /></td>
+				<td data-label="Data"><DataScore score={work.completeness} kind="completeness" /></td>
+				<td data-label="Evidence"><DataScore score={work.evidenceQuality} kind="evidence" /></td>
 				{#each checkGroups as group (group.id)}
 					{@const check = groupedCheck(work.checks, group)}
 					<td data-label={group.label}>
@@ -120,6 +120,7 @@
 					{#if expanded}
 						<div class="detail-heading">
 							<h4>Checks for {work.title}</h4>
+							<span>Data {work.completeness.earned}/{work.completeness.possible} · Evidence {work.evidenceQuality.earned}/{work.evidenceQuality.possible}</span>
 							<span>{work.audio.confirmedEditionCount} of {work.audio.retainedEditionCount} audio editions verified</span>
 							<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(work.id)}`)}>Work listings <Icon name="arrow" size={14} /></a>
 						</div>

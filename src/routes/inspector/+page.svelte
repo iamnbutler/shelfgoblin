@@ -281,8 +281,8 @@
 										<Icon name="chevron" size={14} />
 									</a>
 								</th>
-								<td data-label="Data"><DataScore score={row.series.completeness} label="Data completeness" /></td>
-								<td data-label="Evidence"><DataScore score={row.series.evidenceQuality} label="Evidence quality" /></td>
+								<td data-label="Data"><DataScore score={row.series.completeness} kind="completeness" /></td>
+								<td data-label="Evidence"><DataScore score={row.series.evidenceQuality} kind="evidence" /></td>
 								{#each checkGroups as item (item.id)}
 									{@const check = seriesGroupedCheck(row.series, item)}
 									{@const coverage = groupCoverage(row.works, item)}
