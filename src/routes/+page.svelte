@@ -13,6 +13,7 @@
 	import { editionRelease, groupSeries, individualWorks, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
 	import { eligibleSeriesEntries, recommendSeries } from '$lib/recommendations';
 	import { isCalendarEdition } from '$lib/edition';
+	import { releasePeriod, type ReleaseMode } from '$lib/release-period';
 	import { compareTitles } from '$lib/title-sort';
 	import CatalogFreshness from '$lib/components/CatalogFreshness.svelte';
 	import Icon from '$lib/components/Icon.svelte';
@@ -52,7 +53,8 @@
 	let selectedId: string | null = $state(null), seriesId = $state(''), seedId = $state(''), seedQuery = $state('');
 	let weights: TasteWeights = $state({});
 	let libraryState = $state('all');
-	let releaseMode = $state('upcoming'), releaseMonth = $state('all'), releaseYear = $state(String(new Date().getUTCFullYear())), followedOnly = $state(false);
+	const releaseModes = [{ id: 'upcoming', label: 'Upcoming' }, { id: 'year', label: 'By year' }, { id: 'unknown', label: 'Date unknown' }] as const;
+	let releaseMode = $state<ReleaseMode>('upcoming'), releaseMonth = $state('all'), yearChoice = $state(''), followedOnly = $state(false);
 	let toast = $state('');
 	let toastTimer: ReturnType<typeof setTimeout>;
 	// Coverage freshness is an instant, not a date: a date-only value can never be current, and
@@ -112,7 +114,6 @@
 		const releaseDate = release.state === 'unknown' ? null : release.date;
 		return releaseDate === book.releaseDate ? book : { ...book, releaseDate };
 	}));
-	const years = $derived([...new Set(calendarBooks.flatMap((b) => (b.releaseDate ? [b.releaseDate.slice(0, 4)] : [])))].sort().reverse());
 
 	/** The library view, its tab counts and the up-next queue each want progress for every
 	 * followed series, so compute it once. Index tiles fall through and compute on demand. */
@@ -153,13 +154,21 @@
 	/** Ranked over canonical starting works, each keeping the eligible edition it was scored on. */
 	const similarSeries = $derived(seed ? recommendSeries(seed, allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, surface: includeUnscreened ? 'catalog' : 'feed', seriesContent, weights, limit: similarLimit }) : []);
 
-	const releaseBooks = $derived(searchBooks(calendarBooks, query).filter((b) => {
-		if (followedOnly) { const parent = seriesOf(b); if (!parent || !isFollowing(library, parent.id)) return false; }
-		if (releaseMode === 'unknown') return !b.releaseDate;
-		if (!b.releaseDate) return false;
-		if (releaseMode === 'upcoming') return b.releaseDate >= today;
-		return b.releaseDate.startsWith(releaseYear) && (releaseMonth === 'all' || b.releaseDate.slice(5, 7) === releaseMonth);
-	}).sort((a, b) => (a.releaseDate ?? '').localeCompare(b.releaseDate ?? '') || a.title.localeCompare(b.title)));
+	const releaseMatches = $derived(searchBooks(calendarBooks, query).filter(book => {
+		if (!followedOnly) return true;
+		const parent = seriesOf(book);
+		return parent && isFollowing(library, parent.id);
+	}));
+	const period = $derived(releasePeriod(releaseMatches, today, releaseMode, yearChoice, releaseMonth));
+	const releaseBooks = $derived(period.books);
+	function showMatchingPeriod() {
+		if (!period.alternative) return;
+		const { mode, year } = period.alternative;
+		releaseMode = mode;
+		yearChoice = year;
+		releaseMonth = 'all';
+		visibleCount = 24;
+	}
 	const activePreferenceCount = $derived(Object.values(effectiveFilters).filter(Boolean).length);
 	const semanticCount = $derived(similarSeries.filter((m) => m.method === 'taste').length);
 	/** The direct lookup still matters: a reconciled id is deliberately absent from the work's
@@ -505,18 +514,27 @@
 		<div class="browse-toolbar compact-toolbar">
 			<span class="results-count" role="status">{releaseBooks.length.toLocaleString()} audiobook editions{query ? ` matching “${query}”` : ''}</span>
 			<Popover label="Release period" width={270} active={followedOnly}>
-				{#snippet trigger()}<Icon name="calendar" size={18}/><span class="control-label">{releaseMode === 'year' ? releaseYear : releaseMode === 'unknown' ? 'Date unknown' : 'Upcoming'}</span><span class="control-chevron"><Icon name="down" size={12}/></span>{/snippet}
+				{#snippet trigger()}<Icon name="calendar" size={18}/><span class="control-label">{releaseMode === 'year' ? period.year : releaseMode === 'unknown' ? 'Date unknown' : 'Upcoming'}</span><span class="control-chevron"><Icon name="down" size={12}/></span>{/snippet}
 				{#snippet children(close)}
 					<div class="popover-heading"><strong>Release period</strong><button class="icon-button" aria-label="Close release period" onclick={close}><Icon name="close" size={16}/></button></div>
-					<div class="menu-options">{#each [{ id: 'upcoming', label: 'Upcoming' }, { id: 'year', label: 'By year' }, { id: 'unknown', label: 'Date unknown' }] as mode (mode.id)}<button aria-pressed={releaseMode === mode.id} onclick={() => { releaseMode = mode.id; visibleCount = 24; }}>{mode.label}{#if releaseMode === mode.id}<Icon name="check" size={15}/>{/if}</button>{/each}</div>
-					{#if releaseMode === 'year'}<div class="release-date-fields"><label>Year<select bind:value={releaseYear} onchange={() => (visibleCount = 24)}>{#each years as year (year)}<option value={year}>{year}</option>{/each}</select></label><label>Month<select bind:value={releaseMonth} onchange={() => (visibleCount = 24)}><option value="all">All months</option>{#each Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')) as month (month)}<option value={month}>{new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(new Date(`2026-${month}-15T12:00:00Z`))}</option>{/each}</select></label></div>{/if}
+					<div class="menu-options">{#each releaseModes as mode (mode.id)}<button aria-pressed={releaseMode === mode.id} onclick={() => { releaseMode = mode.id; visibleCount = 24; }}>{mode.label}{#if releaseMode === mode.id}<Icon name="check" size={15}/>{/if}</button>{/each}</div>
+					{#if releaseMode === 'year'}<div class="release-date-fields"><label>Year<select value={period.year} onchange={(event) => { yearChoice = event.currentTarget.value; visibleCount = 24; }}>{#each period.years as year (year)}<option value={year}>{year}</option>{/each}</select></label><label>Month<select bind:value={releaseMonth} onchange={() => (visibleCount = 24)}><option value="all">All months</option>{#each Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')) as month (month)}<option value={month}>{new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(new Date(`${period.year}-${month}-15T12:00:00Z`))}</option>{/each}</select></label></div>{/if}
 					<label class="checkbox-label release-followed"><input type="checkbox" bind:checked={followedOnly} onchange={() => (visibleCount = 24)}/>Only series I follow</label>
 				{/snippet}
 			</Popover>
 			{@render filterButton()}
 		</div>
 		{#if releaseBooks.length}{@render listHeading()}<div class="book-list" role="list">{#each releaseBooks.slice(0, visibleCount) as book (book.id)}<BookTile layout="list" {book} entry={entryOf(book)} onopen={openBook} onsave={saveBook} onlike={findSimilar}/>{/each}</div><InfiniteScroll shown={visibleCount} total={releaseBooks.length} label="audiobooks" onload={() => showMore(releaseBooks.length)}/>
-		{:else}<div class="empty-state"><p>No releases found. The source snapshot may be out of date.</p><button class="secondary-button" onclick={() => { releaseMode = 'year'; releaseYear = '2026'; }}>View 2026 releases</button></div>{/if}
+		{:else}
+			<div class="empty-state">
+				{#if period.alternative}
+					<p>No matching releases in this period.</p>
+					<button class="secondary-button" onclick={showMatchingPeriod}>{period.alternative.mode === 'year' ? `View ${period.alternative.year} releases` : 'View editions with unknown dates'}</button>
+				{:else}
+					<p>No editions match your search and filters.</p>
+				{/if}
+			</div>
+		{/if}
 	{:else}
 		{@const list = view === 'library' ? librarySeries : indexSeries}
 		<div class="browse-toolbar compact-toolbar">
