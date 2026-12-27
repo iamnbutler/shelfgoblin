@@ -148,6 +148,12 @@ usual checks. Review each affected attempt in the private producer before
 resuming payments. To test a new save without paying for inference, dispatch
 `task=refresh` with `no_enrich=true` during the normal run window.
 
+A verified checkpoint can also contain individual provider requests whose
+outcome is unknown. The summary reports their count, capped at `100+`.
+Automatic retries for those requests stay blocked across refreshes while
+unrelated work can proceed. Reconcile each one in the private producer.
+This is independent of the hold for an unconfirmed checkpoint.
+
 A scheduled run may check up to three registered first books for text editions.
 The summary counts completed lookups, including searches without a match.
 A lookup cannot confirm a recording or change a reader's progress. Automatic

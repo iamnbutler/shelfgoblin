@@ -35,6 +35,14 @@ const paidHolds = new Map([
   ['unavailable', 'Paid enrichment held because the checkpoint review status was unavailable. Free work continued.']
 ]);
 
+/** A saved checkpoint can contain unresolved requests even on a free run.
+ * @param {unknown} count */
+function purchaseWarning(count) {
+  if (typeof count !== 'number' || !Number.isSafeInteger(count) || count < 1 || count > 100) return;
+  const amount = count === 100 ? '100+' : String(count);
+  return `Automatic retries blocked for ${amount} paid ${count === 1 ? 'request' : 'requests'} pending private reconciliation`;
+}
+
 /** @param {string} tail */
 export function failureNotice(tail) {
   try {
@@ -45,7 +53,11 @@ export function failureNotice(tail) {
       return 'Private checkpoint failed during ' + checkpointSteps.get(result.step) + '.' + earlier +
         ' Review the checkpoint before retrying paid work';
     }
-    if (result?.ok === false && failures.has(result.phase)) return failures.get(result.phase);
+    if (result?.ok === false && failures.has(result.phase)) {
+      const warning = purchaseWarning(result.pendingPurchases);
+      const saved = ['work', 'export', 'publication'].includes(result.phase);
+      return failures.get(result.phase) + (saved && warning ? '. ' + warning : '');
+    }
   } catch { /* Never interpolate the exception or the captured log. */ }
   return 'Catalog processing failed. Check the private checkpoint before retrying paid work';
 }
@@ -60,9 +72,13 @@ export function stageSummary(tail, expectReplay = false) {
   if ((result.replay ?? false) !== expectReplay || (expectReplay && !result.noEnrich)) throw invalid();
   const hold = paidHolds.get(result.paidHold);
   if (result.paidHold !== undefined && (!hold || !result.noEnrich || expectReplay)) throw invalid();
+  const pending = purchaseWarning(result.pendingPurchases);
+  if (result.pendingPurchases !== undefined && (!pending || expectReplay)) throw invalid();
   const lines = [hold ?? (expectReplay ? 'Republished the verified checkpoint without acquisition or enrichment.' : result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.'),
+    ...(pending ? ['', pending + '.'] : []),
     '', '| Stage | Attempts | Completed | Errors | Review | Status |', '|---|---:|---:|---:|---:|---|'];
   const warnings = hold ? [hold] : [];
+  if (pending) warnings.push(pending + '.');
   let degraded = false;
   for (const [key, label, limit] of stages) {
     const stage = result.stages?.[key];
