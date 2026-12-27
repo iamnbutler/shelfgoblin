@@ -25,18 +25,20 @@ export function fitsFeed(series: CatalogSeries, work: CatalogWork, book: Catalog
 	// this artwork. A historical observation cannot clear a content warning.
 	if (!book.narrator?.trim() || !book.description.trim() || !cover ||
 		cover.level !== 'none' || !(cover.confidence >= 0.8) || cover.signal.verdict !== 'absent') return false;
-	const genre = book.assessment?.genre;
-	if (genre) {
-		return (genre.value === 'litrpg' || genre.value === 'progression') && genre.confidence >= 0.8 &&
-			quality.verdict === 'absent' && quality.confidence >= 0.7;
-	}
-	return cover.current === true && hasGenreDeclaration(book);
+	return hasFeedAssessment(book);
 }
 
-/** An explicit identifying label on a substantial listing. */
+/** A label can prioritize a check. Genre and listing quality both need an
+ * actual assessment before an unreviewed opening can enter the feed. */
+export function hasFeedAssessment(book: CatalogBook): boolean {
+	const genre = book.assessment?.genre, quality = book.content.quality;
+	return !!genre && (genre.value === 'litrpg' || genre.value === 'progression') && genre.confidence >= 0.8 &&
+		quality.verdict === 'absent' && quality.confidence >= 0.7;
+}
+
+/** Prioritize explicit genre labels on substantial listings for review.
+ * Leave general words like "crafting", "system" and "dungeon" out. */
 export function hasGenreDeclaration(book: Pick<CatalogBook, 'title' | 'subtitle' | 'series' | 'description'>): boolean {
-	// A current visual check can also admit an explicitly labelled title.
-	// Leave general words like "crafting", "system" and "dungeon" out.
 	return book.description.trim().length >= 100 && /\b(?:lit[ -]?rpg|gamelit|progression fantasy|isekai|xianxia|wuxia|dungeon core)\b/i
 		.test([book.title, book.subtitle, book.series].join(' '));
 }

@@ -67,8 +67,10 @@ every retained audio work. Neither presence nor a link establishes a release.
 
 The `discovery` entry point selects the canonical opening work and eligible
 edition before ranking. Catalog mode allows broader browsing and direct search.
-Feed mode requires positive evidence for promotion. Recommendations default to
-feed mode. Both respect content preferences. Use the selected book for display
+Feed mode selects verified, reviewed openings or listings with a matching cover
+observation, a clear genre match and a coherent description assessment. Genre
+labels can help prioritize a check. They do not qualify an opening on their own.
+Recommendations default to feed mode. Both respect content preferences. Use the selected book for display
 and the original series for the library and reading progress.
 
 `retailerAudience` reports an explicit adult product marker or Erotica category

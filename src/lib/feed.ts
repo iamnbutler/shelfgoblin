@@ -1,1 +1,1 @@
-export { fitsFeed, hasGenreDeclaration } from '@shelfgoblin/catalog-contract/discovery';
+export { fitsFeed, hasFeedAssessment, hasGenreDeclaration } from '@shelfgoblin/catalog-contract/discovery';

@@ -355,10 +355,12 @@ describe('default discovery and the broader catalog', () => {
 			expect(feedEntry(entry(held),index(held))).toBeNull();
 		}
 	});
-	it('requires a current exact cover for a title-only genre declaration and never clears a warning', () => {
+	it('never promotes a genre label alone, including after a completed cover check', () => {
 		const b = book({subtitle:'A LitRPG adventure',description:'A traveler heads into the mountains to recover a lost relic and finds the last survivors of a legendary guild.'});
-		const ok = checked(b);
+		const ok = checked(assessed(b));
 		expect(feedEntry(entry(ok), index(ok))?.book).toBe(ok);
+		const onlyArt = checked(b);
+		expect(feedEntry(entry(onlyArt),index(onlyArt))).toBeNull();
 		for (const held of [checked(b,false),checked(book({title:'Marketcrafters',subgenres:['crafting']})),
 			flagged(ok,'harem'),flagged(ok,'sexualized')]) {
 			expect(feedEntry(entry(held),index(held))).toBeNull();
