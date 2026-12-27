@@ -10,6 +10,19 @@ package so existing application imports remain compatible. The private data
 producer installs a released, versioned package archive with lockfile integrity;
 it never imports a sibling application checkout.
 
+## Release evidence
+
+Version 1.1 adds optional per-recording proof to audio coverage. A producer
+providing `recordingScope` must supply all identity-checked full recordings
+for the selected market, including those with missing dates. An empty proof set
+means no confirmed recordings. A snapshot that predates this field keeps its
+previous fallback behavior. `workRelease` drives reading progress, and
+`editionRelease` resolves a particular performance. Only a complete, current
+bibliography supports a claim that a reader is up to date.
+
+`recordingIds` enumerates visible performances. `editionIds` also includes
+lookup aliases that keep old saves working. Keep these uses separate.
+
 ## Build and release
 
 From the application checkout:

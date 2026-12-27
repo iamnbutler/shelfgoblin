@@ -10,10 +10,10 @@
 	} = $props();
 	let imageFailed = $state(false);
 	const volumes = $derived(progress.total + upcoming);
-	const volumeLabel = $derived(`${volumes} audiobook${volumes === 1 ? '' : 's'}`);
+	const volumeLabel = $derived(volumes ? `${volumes} audiobook${volumes === 1 ? '' : 's'}` : 'Audio unconfirmed');
 	const statusLabel = $derived(progress.state === 'caught-up' ? 'Up to date'
 		: progress.state === 'caught-up-partial' ? 'All known audio read' : '');
-	const label = $derived(statusLabel || (progress.read > 0 ? `${progress.read} of ${progress.total} read` : volumeLabel));
+	const label = $derived(statusLabel || (progress.read > 0 ? `${progress.read} of ${progress.total} read` : progress.savedOutsideTotal ? `${progress.savedOutsideTotal} marked read` : volumeLabel));
 	const followLabel = $derived(`${following ? 'Unfollow' : 'Follow'} ${series.title}`);
 </script>
 
@@ -32,7 +32,7 @@
 		{#if reason}<p class="match-reason">{reason}</p>{:else if layout === 'list'}<p class="genres">{#each series.genres.slice(0, 2) as genre, i (genre)}{#if i}<span class="genre-separator"> · </span>{/if}<span class="genre" data-genre={genre}>{genreLabels[genre] ?? genre}</span>{/each}</p>{/if}
 	</div>
 	<div class="series-state"><span class="state-label">{layout === 'grid' && statusLabel ? volumeLabel : label}</span></div>
-	<div class="series-release">{latest ? displayDate(latest) : 'Date to be announced'}</div>
+	<div class="series-release">{latest ? displayDate(latest) : upcoming ? 'Upcoming' : 'Date unconfirmed'}</div>
 	<button class="follow-button" class:following onclick={() => onfollow(series)} aria-label={followLabel} title={followLabel} aria-pressed={following}>
 		<Icon name={following ? 'check' : 'plus'} size={16}/>
 	</button>

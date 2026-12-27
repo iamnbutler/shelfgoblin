@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { displayDate, formatRuntime, genreLabels, tasteLabels, type CatalogBook, type Taste } from '$lib/catalog';
 	import { shelfLabels, workEntry, type SeriesLibrary, type ShelfEntry, type ShelfStatus } from '$lib/library';
-	import { mainlineWorks, workRelease, type CatalogSeries } from '$lib/series';
+	import { editionRelease, mainlineWorks, workRelease, type CatalogSeries } from '$lib/series';
 	import { explicitEditionKind } from '$lib/edition';
 	import Icon from './Icon.svelte';
 	import ReaderImpressions from './ReaderImpressions.svelte';
@@ -24,9 +24,8 @@
 	const contentLabels: Record<keyof CatalogBook['content'], string> = { sexualized: 'Sexualized cover and marketing', explicit: 'Explicit sexual content', harem: 'Harem and reverse harem', aiNarration: 'AI narration', aiWriting: 'AI writing', quality: 'Poor-quality listing' };
 	const siblings = $derived(series ? mainlineWorks(series).map((work) => ({ work, entry: workEntry(library, work), release: workRelease(series, work, now), book: books.get(work.bookId) })) : []);
 	const current = $derived(series?.works.find((w) => w.id === book.id || w.bookId === book.id || w.editionIds.includes(book.id)) ?? null);
-	// Prefer the resolved release so this dialog cannot contradict the series page about the
-	// same volume. Falls back to the edition's own catalogued date.
-	const release = $derived(series && current ? workRelease(series, current, now) : null);
+	const firstRelease = $derived(series && current ? workRelease(series, current, now) : null);
+	const release = $derived(series && current ? editionRelease(series, current, book, now) : null);
 	// A retailer Podcast type is not an audiobook, whatever the edition column says.
 	const editionKind = $derived(explicitEditionKind(book));
 </script>
@@ -45,13 +44,19 @@
 	</div>
 	<div class="detail-body">
 		<div class="detail-facts"><span><Icon name="calendar" size={16}/>{#if release && release.state === 'scheduled'}Audio {displayDate(release.date)}{:else if release && release.state === 'unknown'}Release not confirmed{:else}{displayDate(release?.date ?? book.releaseDate)}{/if}</span><span><Icon name="headphones" size={16}/>{formatRuntime(book.runtimeMinutes)}</span><span>{editionKind === 'podcast' ? 'Podcast' : book.edition === 'dramatized' ? 'Dramatized audio' : book.edition === 'collection' ? 'Audio collection' : 'Audiobook'}</span></div>
+		{#if firstRelease?.state === 'released' && firstRelease.date && release?.date && firstRelease.date !== release.date}
+			<p class="small-note">First audio release {displayDate(firstRelease.date)} · This recording {displayDate(release.date)}</p>
+		{/if}
 		<p class="narrator">Narrated by {book.narrator || 'a narrator yet to be listed'}</p>
 		<h3>About the book</h3><p class="description">{book.description || 'We’re still gathering a description for this book.'}</p>
 		<div class="detail-buttons">{#if series}<button class="primary-button" onclick={() => onseries(series)}><Icon name="arrow" size={17}/>Open series</button>{/if}<button class="secondary-button" onclick={() => onlike(book)}><Icon name="sparkles" size={17}/>Similar series</button>{#if book.url}<a class="text-link" href={book.url} target="_blank" rel="external noreferrer">View on Audible <Icon name="external" size={15}/></a>{/if}</div>
 		{#if book.assessment}<section class="taste-section"><div class="section-heading"><h3>Reading traits</h3><span class="small-badge">Estimated</span></div><div class="taste-bars">{#each Object.entries(book.assessment.taste) as [key, value] (key)}{#if value && value.confidence >= 0.45}<div><span>{tasteLabels[key as Taste]}</span><div class="taste-track"><div style:width={`${Math.round(value.value * 100)}%`}></div></div></div>{/if}{/each}</div><p class="small-note">Estimated from the publisher’s description. Uncertain traits are left out.</p></section>{/if}
 		<ReaderImpressions context={book.readerContext}/>
-		<details class="content-notes"><summary>Content notes & source information <Icon name="down" size={16}/></summary><p class="small-note">“Unknown” means there isn’t enough evidence. It does not mean a book is free of that content. AI writing is only flagged when the source discloses it.</p>{#each Object.entries(book.content) as [key, signal] (key)}<div class="signal"><div><strong>{contentLabels[key as keyof CatalogBook['content']]}</strong><span class:flagged={signal.verdict === 'present'}>{signal.verdict === 'unknown' || signal.confidence < 0.8 ? 'Unknown' : signal.verdict === 'present' ? 'Flagged' : 'Not indicated'} · {sourceLabels[signal.source] ?? 'Source unclear'}</span></div>{#if readerNote(signal.note)}<p>{readerNote(signal.note)}</p>{/if}</div>{/each}<p class="small-note">{book.sources.map((s) => `${s.name} · fetched ${displayDate(s.fetchedAt.slice(0,10))}`).join(' / ') || 'Source timestamp unavailable'}</p>{#if readerIssues(book.issues).length}<p class="small-note">Gaps in this listing: {readerIssues(book.issues).join(' · ')}</p>{/if}</details>
-		{#if series && siblings.length > 1}<section class="series-list"><h3>In {series.title}</h3><p class="small-note">{siblings.length} audiobooks in reading order</p>{#each siblings as sibling (sibling.work.id)}<button class:current={sibling.work.id === current?.id} onclick={() => sibling.book && onopen(sibling.book)} disabled={!sibling.book}><span class="series-number">{sibling.work.number ?? '—'}</span><span><strong>{sibling.book?.title ?? sibling.work.title}</strong><small>{sibling.release.state === 'released' ? displayDate(sibling.release.date) : sibling.release.state === 'scheduled' ? `Audio ${displayDate(sibling.release.date)}` : 'Date to be announced'}{sibling.entry ? ` · ${shelfLabels[sibling.entry.status]}` : ''}</small></span>{#if sibling.entry?.status === 'read'}<span class="read-tick" aria-label="Read"><Icon name="check" size={13}/></span>{/if}<Icon name="chevron" size={15}/></button>{/each}</section>{/if}
+		<details class="content-notes"><summary>Content notes & source information <Icon name="down" size={16}/></summary><p class="small-note">“Unknown” means there isn’t enough evidence. It does not mean a book is free of that content. AI writing is only flagged when the source discloses it.</p>
+			{#if book.coverAssessment?.current === false}<p class="small-note">Cover notes refer to an earlier check. The artwork may have changed.</p>{/if}
+			{#if book.descriptionSource}<p class="small-note">{book.descriptionSource.kind === 'retailer-summary' ? 'Store description' : book.descriptionSource.reviewedAt ? 'Reviewed summary' : 'Summary'} · {book.descriptionSource.name}</p>{/if}
+			{#each Object.entries(book.content) as [key, signal] (key)}<div class="signal"><div><strong>{contentLabels[key as keyof CatalogBook['content']]}</strong><span class:flagged={signal.verdict === 'present'}>{signal.verdict === 'unknown' || signal.confidence < 0.8 ? 'Unknown' : signal.verdict === 'present' ? 'Flagged' : 'Not indicated'} · {sourceLabels[signal.source] ?? 'Source unclear'}</span></div>{#if readerNote(signal.note)}<p>{readerNote(signal.note)}</p>{/if}</div>{/each}<p class="small-note">{book.sources.map((s) => `${s.name} · fetched ${displayDate(s.fetchedAt.slice(0,10))}`).join(' / ') || 'Source timestamp unavailable'}</p>{#if readerIssues(book.issues).length}<p class="small-note">Gaps in this listing: {readerIssues(book.issues).join(' · ')}</p>{/if}</details>
+		{#if series && siblings.length > 1}<section class="series-list"><h3>In {series.title}</h3><p class="small-note">{siblings.length} audiobooks in reading order</p>{#each siblings as sibling (sibling.work.id)}<button class:current={sibling.work.id === current?.id} onclick={() => sibling.book && onopen(sibling.book)} disabled={!sibling.book}><span class="series-number">{sibling.work.number ?? '—'}</span><span><strong>{sibling.book?.title ?? sibling.work.title}</strong><small>{sibling.release.state === 'released' ? displayDate(sibling.release.date) : sibling.release.state === 'scheduled' ? `Audio ${displayDate(sibling.release.date)}` : 'Release not confirmed'}{sibling.entry ? ` · ${shelfLabels[sibling.entry.status]}` : ''}</small></span>{#if sibling.entry?.status === 'read'}<span class="read-tick" aria-label="Read"><Icon name="check" size={13}/></span>{/if}<Icon name="chevron" size={15}/></button>{/each}</section>{/if}
 	</div>
 </dialog>
 

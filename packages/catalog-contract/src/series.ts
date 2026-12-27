@@ -1,5 +1,5 @@
 import { bookPopularity, collapsePlaceholderDuplicates, normalizeIdentity, searchBooks, type CatalogBook } from './catalog.js';
-import { isAudioCoverageCurrent, type AudioCoverage } from './audio-coverage.js';
+import { isAudioCoverageCurrent, recordingRelease, type AudioCoverage } from './audio-coverage.js';
 import { explicitEditionKind } from './edition.js';
 
 /** One mainline entry in a series. Editions of the same entry share a work. */
@@ -8,7 +8,10 @@ export interface CatalogWork {
 	title: string;
 	number: number | null;
 	bookId: string;
+	/** Lookup keys include retired editions and former work IDs. */
 	editionIds: string[];
+	/** Distinct display rows after collapsing placeholders. */
+	recordingIds?: string[];
 	audioReleaseDate: string | null;
 	verified: boolean;
 	/** False only for a volume that exists in print or ebook with no audiobook edition.
@@ -59,45 +62,51 @@ export interface WorkRelease {
 	/** The state came from reviewed coverage rather than a catalogued row date. */
 	verified: boolean;
 }
-/** The single answer to "is this audiobook out?", used by progress, bulk actions and labels
- * alike. They disagreed before: progress trusted coverage while marking and the row controls
- * trusted `work.audioReleaseDate`, so a stale future row date on a verified-released book left
- * a reader unable to mark it and therefore unable to ever be current.
- *
- * Coverage is authoritative and its dates are not the row's. A verified release is durable; a
- * schedule needs its own freshness; a work coverage flags or does not vouch for reads as unknown
- * rather than inheriting an old date. Only a missing or unusable manifest falls back to the
- * catalogued date — a merely stale or incomplete coverage does NOT — so an unmanifested
- * catalogue is not flattened to all-unknown while a corrected date is never resurrected. */
+/** Reviewed corrections win. When the bibliography is absent or superseded, an exact
+ * product can still establish a release. Only pre-evidence catalogs may infer from a row. */
 export function workRelease(series: CatalogSeries, work: CatalogWork, now = new Date().toISOString()): WorkRelease {
 	const coverage = series.audioCoverage;
-	const fromRow = (): WorkRelease => (!workHasAudio(work) || !work.audioReleaseDate
-		? { state: 'unknown', date: null, verified: false }
-		: { state: work.audioReleaseDate <= now.slice(0, 10) ? 'released' : 'scheduled', date: work.audioReleaseDate, verified: false });
-
-	// Only a genuinely absent or unusable manifest defers to the catalogued row date. Anything
-	// else has already corrected these rows, and falling back would resurrect what it corrected.
-	const unusable = !coverage || coverage.manifestId === null
-		|| coverage.issues.some((problem) => problem.code === 'missing-manifest' || problem.code === 'invalid-manifest');
-	if (unusable) return fromRow();
-
-	const covered = coverage!.works.find((entry) => entry.workId === work.id);
-	const flagged = coverage!.issues.some((problem) => problem.workId === work.id);
-
-	// A verified release is durable. Evidence ageing does not un-publish an audiobook, so this
-	// survives the coverage going stale or another book making the coverage incomplete.
-	if (covered?.state === 'released' || coverage!.releasedWorkIds.includes(work.id)) {
-		return { state: 'released', date: covered?.releaseDate ?? null, verified: true };
+	const unknown: WorkRelease = { state: 'unknown', date: null, verified: true };
+	const independent = coverage?.recordings?.filter(proof => proof.workId === work.id && work.editionIds.includes(proof.editionId));
+	const resolved = independent && recordingRelease(independent, now);
+	const usable = coverage && coverage.manifestId !== null
+		&& !coverage.issues.some(issue => issue.code === 'missing-manifest' || issue.code === 'invalid-manifest');
+	if (usable) {
+		const covered = coverage.works.find(row => row.workId === work.id);
+		const flagged = coverage.issues.some(issue => issue.workId === work.id && issue.code !== 'unlisted-work');
+		if (covered?.state === 'released' || coverage.releasedWorkIds.includes(work.id)) {
+			return { state: 'released', date: covered?.releaseDate ?? null, verified: true };
+		}
+		if (covered?.state === 'scheduled' || coverage.scheduledWorkIds.includes(work.id)) {
+			const date = covered?.releaseDate ?? null;
+			const confirmed = resolved?.state === 'scheduled' && resolved.date === date;
+			const fresh = !flagged && (!date || date > now.slice(0, 10)) && (isAudioCoverageCurrent(coverage, now) || confirmed);
+			return { state: fresh ? 'scheduled' : 'unknown', date, verified: true };
+		}
+		if (flagged || !resolved) return unknown;
 	}
-	// A schedule is a claim about the future. It needs its own freshness, and it must never
-	// become "released" merely because the clock passed the date with no new observation.
-	if (covered?.state === 'scheduled' || coverage!.scheduledWorkIds.includes(work.id)) {
-		const fresh = isAudioCoverageCurrent(coverage, now) && !flagged;
-		return { state: fresh ? 'scheduled' : 'unknown', date: covered?.releaseDate ?? null, verified: true };
-	}
-	// A work the reviewed list flags, or simply does not vouch for, keeps no inherited date.
-	return { state: 'unknown', date: null, verified: true };
+	if (resolved) return { ...resolved, verified: true };
+	if (!workHasAudio(work) || !work.audioReleaseDate) return { ...unknown, verified: false };
+	return { state: work.audioReleaseDate <= now.slice(0, 10) ? 'released' : 'scheduled', date: work.audioReleaseDate, verified: false };
 }
+
+/** A different recording can have a different cast, duration and release date. Never
+ * project a work's first date onto all its performances or revive a corrected row. */
+export function editionRelease(series: CatalogSeries, work: CatalogWork, book: CatalogBook, now: string): WorkRelease {
+	const release = workRelease(series, work, now);
+	const recordings = series.audioCoverage?.recordings;
+	if (recordings) {
+		const proof = recordings.filter(item => item.workId === work.id && item.editionId === book.id);
+		const result = recordingRelease(proof, now);
+		if (release.state === 'unknown') return release;
+		if (release.state === 'scheduled' && (result.state === 'released' || result.date && release.date && result.date < release.date)) return release;
+		if (result.state === 'released' && release.date && result.date < release.date) return release;
+		return { ...result, verified: true };
+	}
+	if (release.verified || !book.releaseDate) return release;
+	return { state: book.releaseDate <= now.slice(0, 10) ? 'released' : 'scheduled', date: book.releaseDate, verified: false };
+}
+
 export const workReleased = (series: CatalogSeries, work: CatalogWork, now?: string) => workRelease(series, work, now).state === 'released';
 
 /** Numbered volumes carry the story. Anthologies, shorts and side entries arrive unnumbered
@@ -114,7 +123,7 @@ const preferMainline = (series: CatalogSeries) => {
 		Number(b.verified) - Number(a.verified) ||
 		Number(COLLECTION_TITLE.test(a.title)) - Number(COLLECTION_TITLE.test(b.title)) ||
 		Number(restatesSeries(a)) - Number(restatesSeries(b)) ||
-		b.editionIds.length - a.editionIds.length ||
+		(b.recordingIds?.length ?? 1) - (a.recordingIds?.length ?? 1) ||
 		a.title.length - b.title.length ||
 		a.id.localeCompare(b.id);
 };
@@ -133,6 +142,11 @@ export function mainlineWorks(series: CatalogSeries): CatalogWork[] {
 export function sideWorks(series: CatalogSeries): CatalogWork[] {
 	const mainline = new Set(mainlineWorks(series).map((w) => w.id));
 	return series.works.filter((w) => !mainline.has(w.id));
+}
+
+/** Keep the original generated key as a lookup alias across title and ID migrations. */
+export function legacyWorkId(seriesId: string, number: string | number, title: string) {
+	return `work-legacy-${seriesId}-${number}-${normalizeIdentity(title.split(':')[0]).slice(0, 70)}`;
 }
 
 /** Group only full audiobooks. Adaptations and collections remain in the releases catalog. */
@@ -154,7 +168,7 @@ export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeri
 		const byWork = new Map<string, CatalogBook[]>();
 		for (const book of entries) {
 			// Unverified titles with conflicting volume numbers remain separate until reviewed.
-			const key = book.workId ?? `work-legacy-${id}-${book.seriesNumber ?? book.id}-${normalizeIdentity(book.title.split(':')[0]).slice(0, 70)}`;
+			const key = book.workId ?? legacyWorkId(id, book.seriesNumber ?? book.id, book.title);
 			(byWork.get(key) ?? byWork.set(key, []).get(key)!).push(book);
 		}
 		const works: CatalogWork[] = [...byWork]
@@ -164,13 +178,16 @@ export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeri
 				const pool = real.length ? real : editions;
 				const best = [...pool].sort((a, b) => bookPopularity(b) - bookPopularity(a) || Number(!a.coverUrl) - Number(!b.coverUrl) || a.id.localeCompare(b.id))[0];
 				const known = canonical.get(workId);
+				const shorten = !known && !best.workId && workId.length > 128;
+				const ids = editions.map(b => b.id).sort();
 				const date = pool.flatMap((b) => (b.releaseDate ? [b.releaseDate] : [])).sort()[0] ?? null;
 				return {
-					id: workId,
+					id: shorten ? `work-edition-${ids[0]}` : workId,
 					title: known?.title ?? best.title,
 					number: known?.number ?? best.seriesNumber,
 					bookId: best.id,
-					editionIds: [...new Set([...(known?.editionIds ?? []), ...editions.map((b) => b.id)])],
+					editionIds: [...new Set([...(known?.editionIds ?? []), ...editions.map((b) => b.id), ...(shorten ? [workId] : [])])],
+					recordingIds: pool.map(book => book.id).sort(),
 					audioReleaseDate: date,
 					verified: known?.verified ?? false,
 					hasAudio: true
@@ -224,13 +241,20 @@ export function searchSeries(series: CatalogSeries[], books: Map<string, Catalog
  * number, audiobook only — so it can never join unrelated titles that share a name. */
 export function workIndex(series: CatalogSeries[], books: CatalogBook[] = []): Map<string, { series: CatalogSeries; work: CatalogWork }> {
 	const index = new Map<string, { series: CatalogSeries; work: CatalogWork }>();
-	for (const s of series) for (const work of s.works) for (const id of [work.id, work.bookId, ...work.editionIds]) index.set(id, { series: s, work });
+	const collisions = new Set<string>();
+	for (const s of series) for (const work of s.works) {
+		for (const id of [work.id, work.bookId, ...work.editionIds]) {
+			const prior = index.get(id);
+			if (prior && (prior.series.id !== s.id || prior.work.id !== work.id)) collisions.add(id);
+			index.set(id, { series: s, work });
+		}
+	}
+	for (const id of collisions) index.delete(id);
 	if (!books.length) return index;
-	const bySeries = new Map(series.map((s) => [s.id, s]));
 	for (const book of books) {
-		if (book.edition !== 'audiobook' || book.seriesNumber == null || index.has(book.id)) continue;
-		const parent = bySeries.get(book.seriesKey);
-		const work = parent?.works.find((w) => w.number === book.seriesNumber);
+		if (book.edition !== 'audiobook' || book.seriesNumber == null || index.has(book.id) || collisions.has(book.id)) continue;
+		const parent = resolveSeriesRef(series, book.seriesKey);
+		const work = uniqueVolume(parent, book.seriesNumber);
 		if (parent && work) index.set(book.id, { series: parent, work });
 	}
 	return index;
@@ -257,6 +281,13 @@ export function matchingAudiobooks(visible: readonly CatalogBook[], query: strin
 	const pool = visible.filter((book) => book.edition === 'audiobook' && explicitEditionKind(book) !== 'podcast'
 		&& (genre === 'all' || book.subgenres.includes(genre)));
 	return searchBooks(pool, query).sort((a, b) => bookPopularity(b) - bookPopularity(a) || a.id.localeCompare(b.id)).slice(0, limit);
+}
+
+/** Duplicate volume numbers are insufficient evidence for moving saved history. */
+export function uniqueVolume(series: CatalogSeries | null, number: number | null): CatalogWork | undefined {
+	if (number === null || !series) return undefined;
+	const candidates = series.works.filter(work => work.number === number);
+	return candidates.length === 1 ? candidates[0] : undefined;
 }
 
 /** Resolve a series reference from a URL, which may be a canonical id or an alias left over

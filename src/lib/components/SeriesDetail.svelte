@@ -32,7 +32,8 @@
 		<h1>{series.title}</h1>
 		<p class="by">by {series.author}</p>
 		<p class="counts">
-			<span>{progress.total} released audiobook{progress.total === 1 ? '' : 's'}</span>
+			{#if progress.total}<span>{progress.total} released audiobook{progress.total === 1 ? '' : 's'}</span>
+			{:else if !progress.upcoming}<span>Audio releases unconfirmed</span>{/if}
 			{#if progress.upcoming}<span class="announced">{progress.upcoming} announced</span>{/if}
 			{#if extras.length}<span>{extras.length} side {extras.length === 1 ? 'entry' : 'entries'}</span>{/if}
 			<!-- Story status, never audio coverage: a finished story can still be mid-production. -->
@@ -51,7 +52,7 @@
 
 <section class="progress-panel" aria-label="Your progress">
 	<div class="progress-top">
-		<strong class:current={progress.caughtUp}>{#if progress.caughtUp}<Icon name="check" size={15}/>Up to date{:else if progress.state === 'caught-up-partial'}All known audio read{:else if progress.read}{progress.read} of {progress.total} released audiobooks read{:else}Not started{/if}</strong>
+		<strong class:current={progress.caughtUp}>{#if progress.caughtUp}<Icon name="check" size={15}/>Up to date{:else if progress.state === 'caught-up-partial'}All known audio read{:else if progress.read}{progress.read} of {progress.total} released audiobooks read{:else if progress.savedOutsideTotal}{progress.savedOutsideTotal} marked read{:else if !progress.total}No confirmed releases yet{:else}Not started{/if}</strong>
 		{#if progress.nextUnread}<span class="up-next">Up next: {progress.nextUnread.number != null ? `Book ${progress.nextUnread.number} · ` : ''}{progress.nextUnread.title}</span>{/if}
 	</div>
 	{#if progress.total}<span class="track" aria-hidden="true"><span style:width={`${percent}%`}></span></span>{/if}
@@ -65,6 +66,7 @@
 		</div>
 	{/if}
 	<ul class="progress-notes">
+		{#if progress.savedOutsideTotal}<li>Your saved reads include {progress.savedOutsideTotal} {progress.savedOutsideTotal === 1 ? 'book' : 'books'} awaiting release confirmation.</li>{/if}
 		{#each progress.unresolved as note (note)}<li>{note}.</li>{/each}
 		{#if progress.state === 'caught-up-partial'}<li>You’ve finished everything we hold, so we won’t call you behind — but we can’t confirm you’re current either.</li>{/if}
 		{#if progress.upcoming}<li>Announced volumes are not counted until the audiobook is out.</li>{/if}
@@ -76,6 +78,7 @@
 	{@const entry = workEntry(library, work)}
 	{@const read = entry?.status === 'read'}
 	{@const release = workRelease(series, work, now)}
+	{@const editionCount = work.recordingIds?.length ?? work.editionIds.filter(id => books.has(id)).length}
 	{@const released = release.state === 'released'}
 	<li class="work-row" class:is-read={read} class:pending={!released}>
 		<span class="work-number">{work.number ?? '—'}</span>
@@ -85,7 +88,7 @@
 				{#if release.state === 'unknown'}Audio release not confirmed{:else if release.state === 'scheduled'}Audio {displayDate(release.date)}{:else}{displayDate(release.date)}{/if}
 				{#if book?.runtimeMinutes} · {formatRuntime(book.runtimeMinutes)}{/if}
 				{#if book?.narrator} · {book.narrator}{/if}
-				{#if work.editionIds.length > 1} · {work.editionIds.length} editions{/if}
+				{#if editionCount > 1} · {editionCount} editions{/if}
 				{#if entry && !read} · {shelfLabels[entry.status]}{/if}
 			</p>
 		</div>

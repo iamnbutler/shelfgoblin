@@ -1,5 +1,5 @@
-import { defaultFilters, normalizeIdentity, type CatalogBook, type ReaderFilters } from './catalog.js';
-import { mainlineWorks, seriesGaps, workHasAudio, workRelease, workReleased, type CatalogSeries, type CatalogWork } from './series.js';
+import { defaultFilters, type CatalogBook, type ReaderFilters } from './catalog.js';
+import { legacyWorkId, resolveSeriesRef, uniqueVolume, mainlineWorks, seriesGaps, workHasAudio, workRelease, workReleased, type CatalogSeries, type CatalogWork } from './series.js';
 import { isAudioCoverageCurrent } from './audio-coverage.js';
 
 export const storageKeys = {
@@ -26,11 +26,16 @@ const reservedId = (id: string) => ['__proto__', 'constructor', 'prototype'].inc
  * while still refusing keys that would reach Object.prototype. */
 const safeId = (id: string) => /^[A-Za-z0-9._:-]{1,128}$/.test(id) && !reservedId(id);
 
+// Only the original synthesized work keys need extra room. Keep the ordinary
+// identifier limit (including series hints) and the Worker request size bound.
+const safeBookId = (id: string) => safeId(id) ||
+	(id.length <= 256 && /^work-legacy-[a-zA-Z0-9._:-]+-[a-zA-Z0-9.]+-[a-z0-9]{0,70}$/.test(id));
+
 export function parseLibrary(value: unknown): Library {
 	if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
 	const result: Library = {};
 	for (const [id, entry] of Object.entries(value)) {
-		if (!entry || typeof entry !== 'object' || !Object.hasOwn(shelfLabels, entry.status) || !safeId(id)) continue;
+		if (!entry || typeof entry !== 'object' || !Object.hasOwn(shelfLabels, entry.status) || !safeBookId(id)) continue;
 		const hint = entry.work;
 		// Volume numbers are not always integers — 0.5 prequels and 10.5 novellas are common.
 		const validHint = hint && typeof hint === 'object' && typeof hint.series === 'string' && safeId(hint.series)
@@ -71,11 +76,6 @@ export function parseSeriesLibrary(value: unknown): SeriesLibrary | null {
 
 const allWorkIds = (work: CatalogWork) => [work.id, work.bookId, ...work.editionIds];
 
-/** The id `groupSeries` synthesises before a series has canonical works. Generated, never
- * parsed, so a series id containing hyphens can't be misread. */
-const legacyWorkId = (seriesId: string, number: number | null, title: string) =>
-	`work-legacy-${seriesId}-${number ?? ''}-${normalizeIdentity(title.split(':')[0]).slice(0, 70)}`;
-
 /** Enriching a series re-mints its work ids, which strands progress saved under the old ones.
  * Re-home any entry that no longer resolves: first by the provenance hint on the entry, then
  * by regenerating the synthesized ids this app would have produced for the series' former
@@ -87,9 +87,15 @@ function rehomeOrphans(record: SeriesLibrary, catalog: CatalogSeries[], catalogB
 	const orphans = Object.keys(record.books).filter((id) => !resolvable.has(id));
 	if (!orphans.length) return record;
 
-	const synthesized = new Map<string, { series: CatalogSeries; work: CatalogWork }>();
+	const synthesized = new Map<string, { series: CatalogSeries; work: CatalogWork } | null>();
+	const known = new Set(catalog.map(series => series.id));
+	const aliases = new Map<string, string | null>();
+	for (const s of catalog) for (const alias of s.aliases) {
+		if (known.has(alias)) continue;
+		aliases.set(alias, !aliases.has(alias) || aliases.get(alias) === s.id ? s.id : null);
+	}
 	for (const series of catalog) {
-		const names = [series.id, ...series.aliases];
+		const names = [series.id, ...series.aliases.filter(name => aliases.get(name) === series.id)];
 		for (const work of series.works) {
 			// The id was built from the EDITION's title and number. Enrichment may since have
 			// retitled or renumbered the work, so regenerate from the editions too.
@@ -102,7 +108,10 @@ function rehomeOrphans(record: SeriesLibrary, catalog: CatalogSeries[], catalogB
 				numbers.add(book.seriesNumber);
 			}
 			for (const name of names) for (const title of titles) for (const number of numbers) {
-				if (number != null) synthesized.set(legacyWorkId(name, number, title), { series, work });
+				if (number == null) continue;
+				const key = legacyWorkId(name, number, title);
+				const previous = synthesized.get(key);
+				synthesized.set(key, previous === undefined || previous?.work.id === work.id ? { series, work } : null);
 			}
 		}
 	}
@@ -112,28 +121,29 @@ function rehomeOrphans(record: SeriesLibrary, catalog: CatalogSeries[], catalogB
 	const byCatalogBook = (id: string) => {
 		const book = catalogBooks?.get(id);
 		if (!book || book.edition !== 'audiobook' || book.seriesNumber == null) return undefined;
-		const series = catalog.find((s) => s.id === book.seriesKey || s.aliases.includes(book.seriesKey));
-		const work = series?.works.find((w) => w.number === book.seriesNumber);
+		const series = resolveSeriesRef(catalog, book.seriesKey);
+		const work = uniqueVolume(series, book.seriesNumber);
 		return series && work ? { series, work } : undefined;
 	};
 	const byHint = (hint: ShelfEntry['work']) => {
 		if (!hint) return undefined;
-		const series = catalog.find((s) => s.id === hint.series || s.aliases.includes(hint.series));
-		const work = series?.works.find((w) => w.number === hint.number);
+		const series = resolveSeriesRef(catalog, hint.series);
+		const work = uniqueVolume(series, hint.number);
 		return series && work ? { series, work } : undefined;
 	};
 
 	const books = { ...record.books };
 	for (const id of orphans) {
 		const entry = books[id];
-		const target = byHint(entry.work) ?? synthesized.get(id) ?? byCatalogBook(id);
+		const edition = id.startsWith('work-edition-') ? byCatalogBook(id.slice('work-edition-'.length)) : undefined;
+		const target = edition ?? byHint(entry.work) ?? synthesized.get(id) ?? byCatalogBook(id);
 		if (!target) continue;
 		const existing = books[target.work.id];
 		if (!existing || Date.parse(entry.updatedAt) >= Date.parse(existing.updatedAt)) {
 			books[target.work.id] = { ...entry, work: { series: target.series.id, number: target.work.number } };
 		}
 		// Only ids this app synthesised are dropped. Real source ids stay as aliases forever.
-		if (id.startsWith('work-legacy-')) delete books[id];
+		if (id.startsWith('work-legacy-') || id.startsWith('work-edition-')) delete books[id];
 	}
 	return { ...record, books };
 }
@@ -151,7 +161,7 @@ export function migrateLibrary(legacy: Library, catalog: CatalogSeries[], curren
 		return rehomeOrphans(result, catalog, books);
 	}
 	for (const [id, entry] of Object.entries(result.series)) {
-		const canonical = catalog.find((s) => s.id === id || s.aliases.includes(id));
+		const canonical = resolveSeriesRef(catalog, id);
 		if (!canonical || canonical.id === id) continue;
 		const existing = result.series[canonical.id];
 		result.series[canonical.id] = existing && existing.followedAt < entry.followedAt ? existing : entry;
@@ -223,6 +233,8 @@ export function markReadThrough(library: SeriesLibrary, series: CatalogSeries, w
 export type SeriesState = 'caught-up' | 'caught-up-partial' | 'in-progress' | 'not-started';
 export interface SeriesProgress {
 	read: number; total: number; remaining: number; undated: number; upcoming: number;
+	/** Saved reads that cannot be counted as confirmed releases. */
+	savedOutsideTotal: number;
 	gaps: number[]; caughtUp: boolean; nextUnread: CatalogWork | null; side: { read: number; total: number };
 	/** Reviewed audio coverage is present AND still current, re-checked at render time. */
 	sourceComplete: boolean;
@@ -252,6 +264,7 @@ export function seriesProgress(library: SeriesLibrary, series: CatalogSeries, no
 
 	const available = mainline.filter((w) => release(w).state === 'released');
 	const read = available.filter(isRead).length;
+	const savedOutsideTotal = mainline.filter(isRead).length - read;
 	const undated = coverageCurrent ? 0 : mainline.filter((w) => release(w).state === 'unknown' && !isRead(w)).length;
 	const upcoming = mainline.filter((w) => release(w).state === 'scheduled').length;
 	const gaps = coverageCurrent ? [] : seriesGaps(series);
@@ -274,12 +287,12 @@ export function seriesProgress(library: SeriesLibrary, series: CatalogSeries, no
 	const finished = available.length > 0 && read === available.length;
 	const caughtUp = coverageCurrent && !unresolved.length && finished;
 	return {
-		read, total: available.length, remaining: available.length - read, undated, upcoming, gaps,
+		read, savedOutsideTotal, total: available.length, remaining: available.length - read, undated, upcoming, gaps,
 		caughtUp, nextUnread: available.find((w) => !isRead(w)) ?? null,
 		side: { read: sideRead, total: side.length }, sourceComplete: coverageCurrent, unresolved,
 		state: finished
 			? caughtUp ? 'caught-up' : 'caught-up-partial'
-			: read > 0 || series.works.some((w) => workEntry(library, w)?.status === 'reading') ? 'in-progress' : 'not-started'
+			: read > 0 || savedOutsideTotal > 0 || series.works.some((w) => workEntry(library, w)?.status === 'reading') ? 'in-progress' : 'not-started'
 	};
 }
 

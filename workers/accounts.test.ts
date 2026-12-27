@@ -95,6 +95,14 @@ describe('account API', () => {
     expect((await put(emptyLibrary(), 1)).status).toBe(200);
     expect(await (await handle(req('api/library/'), env)).json()).toEqual({ userId: 'github:1', library: emptyLibrary(), revision: 2 });
   });
+  it('round-trips a historical long work id alongside other books without relaxing arbitrary ids', async () => {
+    const id = 'work-legacy-' + 'series'.repeat(14) + '-3-' + 'title'.repeat(14);
+    const entry = {status:'read' as const, rating:5, updatedAt:'2026-12-26T01:00:00Z'};
+    const library = {...emptyLibrary(), books:{ [id]:entry, B0FXHRZMCL:entry }};
+    expect((await put(library)).status).toBe(200);
+    expect(await (await handle(req('api/library/'), env)).json()).toMatchObject({library, revision:1});
+    expect((await put({...library,books:{['z'.repeat(129)]:entry}},1)).status).toBe(400);
+  });
   it('rejects malformed, oversized and prototype-polluting libraries', async () => {
     expect((await put({ version: 2, series: {}, books: { bad: { status: 'invalid' } } })).status).toBe(400);
     expect((await put(JSON.parse('{"version":2,"series":{"__proto__":{"followedAt":"2026-01-01"}},"books":{}}'))).status).toBe(400);

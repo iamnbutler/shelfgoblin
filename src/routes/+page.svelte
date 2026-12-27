@@ -10,7 +10,7 @@
 		markReadThrough, parseLibrary, parseLibraryExport, parseSeriesLibrary, seriesProgress, setWorkRating, setWorkStatus, shelfLabels,
 		storageKeys, workEntry, type Library, type SeriesLibrary, type SeriesState, type ShelfStatus
 	} from '$lib/library';
-	import { groupSeries, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
+	import { editionRelease, groupSeries, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
 	import { eligibleSeriesEntries, recommendSeries } from '$lib/recommendations';
 	import { explicitEditionKind } from '$lib/edition';
 	import { compareTitles } from '$lib/title-sort';
@@ -99,7 +99,16 @@
 	const selectedBook = $derived(books.find((b) => b.id === selectedId) ?? null);
 	const followed = $derived(allSeries.filter((s) => isFollowing(library, s.id)));
 	const followedCount = $derived(followed.length);
-	const years = $derived([...new Set(books.flatMap((b) => (b.releaseDate ? [b.releaseDate.slice(0, 4)] : [])))].sort().reverse());
+	// Keep the original record and selection ID. The release calendar uses the
+	// selected recording's verified date and expires unreconfirmed preorders.
+	const calendarBooks = $derived(catalogBooks.map(book => {
+		const hit = works.get(book.id);
+		if (!hit) return book;
+		const release = editionRelease(hit.series, hit.work, book, nowIso);
+		const releaseDate = release.state === 'unknown' ? null : release.date;
+		return releaseDate === book.releaseDate ? book : { ...book, releaseDate };
+	}));
+	const years = $derived([...new Set(calendarBooks.flatMap((b) => (b.releaseDate ? [b.releaseDate.slice(0, 4)] : [])))].sort().reverse());
 
 	/** The library view, its tab counts and the up-next queue each want progress for every
 	 * followed series, so compute it once. Index tiles fall through and compute on demand. */
@@ -140,7 +149,7 @@
 	/** Ranked over canonical starting works, each keeping the eligible edition it was scored on. */
 	const similarSeries = $derived(seed ? recommendSeries(seed, allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, seriesContent, weights, limit: similarLimit }) : []);
 
-	const releaseBooks = $derived(searchBooks(catalogBooks, query).filter((b) => {
+	const releaseBooks = $derived(searchBooks(calendarBooks, query).filter((b) => {
 		// A podcast feed is not an audiobook release. Collections and full-cast editions stay.
 		if (explicitEditionKind(b) === 'podcast') return false;
 		if (followedOnly) { const parent = seriesOf(b); if (!parent || !isFollowing(library, parent.id)) return false; }
@@ -518,7 +527,7 @@
 			{#if upNext.length}
 				<div class="book-list" role="list">{#each upNext.slice(0, visibleCount) as item (item.series.id)}<UpNextRow series={item.series} work={item.work} book={bookIndex.get(item.work.bookId)} remaining={item.remaining} now={nowIso} onopen={openSeries} onread={(s, w) => setWorkRead(s, w, true)} onopenbook={openBook}/>{/each}</div>
 				<InfiniteScroll shown={visibleCount} total={upNext.length} label="audiobooks" onload={() => showMore(upNext.length)}/>
-			{:else}<div class="empty-state"><p>{followedCount ? 'Nothing waiting. You’re current on every series you follow.' : 'Follow a series and the next audiobook to listen to shows up here.'}</p><button class="secondary-button" onclick={() => navigate('index')}>Browse series</button></div>{/if}
+			{:else}<div class="empty-state"><p>{!followedCount ? 'Follow a series and the next audiobook to listen to shows up here.' : followed.every(series => progressOf(series).caughtUp) ? 'Nothing waiting. You’re current on every series you follow.' : 'No confirmed audiobooks waiting. Some series may have more releases.'}</p><button class="secondary-button" onclick={() => navigate('index')}>Browse series</button></div>{/if}
 		{:else}
 		{#if list.length}
 			{#if bookLayout === 'list'}{@render seriesHeading()}{/if}

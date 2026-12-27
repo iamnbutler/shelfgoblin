@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { defaultFilters, passesFilters, type CatalogBook, type ContentSignal } from './catalog.js';
-import { groupSeries, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
+import { collapsePlaceholderDuplicates, defaultFilters, passesFilters, type CatalogBook, type ContentSignal } from './catalog.js';
+import { editionRelease, groupSeries, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
 import { eligibleSeriesEntries, seriesEntry } from './recommendations.js';
-import type { AudioCoverage } from './audio-coverage.js';
+import { assessAudioCoverage, type AudioCoverage, type CoverageEdition } from './audio-coverage.js';
 import {
 	emptyLibrary, followSeries, libraryExport, markReadThrough, markSeriesRead, mergeLibraries, migrateLibrary, parseLibrary,
 	parseLibraryExport, parseSeriesLibrary, seriesProgress, setWorkRating, setWorkStatus, workEntry,
@@ -961,5 +961,114 @@ describe('matching editions when a search finds no series', () => {
 	it('caps the list', () => {
 		const many = Array.from({ length: 40 }, (_, i) => makeBook({ id: `M${i}`, title: `Bastion ${i}` }));
 		expect(matchingAudiobooks(many, 'bastion')).toHaveLength(24);
+	});
+});
+
+
+describe('recording evidence independent of bibliography completeness', () => {
+	const books = [makeBook({id:'PERF1', seriesNumber:1, title:'One'}), makeBook({id:'PERF2', seriesNumber:2, title:'Two'})];
+	const base = only(groupSeries(books));
+	const products: CoverageEdition[] = base.works.map((work, i) => ({
+		id: work.bookId, workId: work.id, format: 'audiobook',
+		verification: {
+			method:'exact-retailer-product', workId:work.id, number:work.number!, seriesId:base.id,
+			format:'unabridged', language:'English', marketplace:'US', audioReleaseDate: i ? '2026-09-21' : '2025-08-01',
+			evidence: { documentId: 'doc-' + i, url:'https://example.com/' + i, sourceType:'retailer', observedAt:NOW }
+		}
+	}));
+	const evidence = (editions = products, reviewed = true) => assessAudioCoverage({
+		seriesId:base.id, now:NOW, recordingScope:{ language:'English', marketplaces:['US'] },
+		manifest: reviewed ? {
+			id:'reviewed', seriesId:base.id, scope:'numbered-mainline', language:'English', marketplaces:['US'],
+			expectedNumbers:[1,2], reviewedAt:NOW, bibliography:[], audioCatalogState:'ongoing'
+		} : null,
+		works:base.works.map(w => ({ id:w.id, number:w.number!, seriesId:base.id })), editions
+	});
+	it.each([true, false])('counts checked recordings, never infers completeness (list %s)', reviewed => {
+		const series = { ...base, audioCoverage:evidence(products, reviewed) };
+		expect(series.audioCoverage.issues[0].code).toBe(reviewed ? 'invalid-evidence' : 'missing-manifest');
+		expect(JSON.stringify(series.audioCoverage.recordings)).not.toMatch(/documentId|https:/);
+		expect(workRelease(series,series.works[0],NOW)).toEqual({ state:'released', date:'2025-08-01', verified:true });
+		expect(workRelease(series,series.works[1],NOW)).toEqual({ state:'scheduled', date:'2026-09-21', verified:true });
+		const marked = markSeriesRead(emptyLibrary(),series,NOW);
+		expect(seriesProgress(marked,series,NOW)).toMatchObject({ read:1, total:1, upcoming:1, caughtUp:false });
+		const after='2026-09-21T00:00:00Z';
+		expect(workRelease(series,series.works[1],after).state).toBe('unknown');
+		expect(workEntry(markReadThrough(marked,series,series.works[1],after),series.works[1])).toBeUndefined();
+		expect(workRelease(series,series.works[0],after).state).toBe('released');
+	});
+	it('expires preorders at the observation deadline, even before the claimed date', () => {
+		const future = structuredClone(products);
+		future[1].verification!.audioReleaseDate='2027-01-01';
+		const series={...base,audioCoverage:evidence(future)};
+		expect(workRelease(series,series.works[1],'2026-09-25T11:59:59.999Z').state).toBe('scheduled');
+		expect(workRelease(series,series.works[1],'2026-09-25T12:00:00Z').state).toBe('unknown');
+	});
+	it('keeps a trusted correction when old listings still claim release', () => {
+		const first=base.works[0], series=covered(base,{
+			releasedWorkIds:[], scheduledWorkIds:[first.id], recordings:evidence().recordings,
+			works:[{workId:first.id,number:1,state:'scheduled',releaseDate:'2027-01-01',editionIds:[first.bookId]}]
+		});
+		expect(editionRelease(series,first,books[0],NOW)).toEqual({state:'scheduled', date:'2027-01-01',verified:true});
+		expect(editionRelease(series,first,books[0],'2026-10-01T00:00:00Z').state).toBe('unknown');
+		expect(workRelease(series,first,'2027-01-01T00:00:00Z').state).toBe('unknown');
+	});
+	it('denies ambiguous, unverified and wrong-market audio while retaining a personal read', () => {
+		const mixed=structuredClone(products);
+		mixed[1].verification!.marketplace='UK';
+		const series={...base,audioCoverage:evidence([...mixed,mixed[0]],false)};
+		expect(series.audioCoverage.recordings).toEqual([]);
+		const marked=setWorkStatus(emptyLibrary(),series,series.works[0],'read');
+		expect(seriesProgress(marked,series,NOW)).toMatchObject({read:0,total:0,savedOutsideTotal:1,caughtUp:false,state:'in-progress'});
+		expect(markSeriesRead(marked,series,NOW).books).toEqual(marked.books);
+	});
+});
+
+describe('library continuity across catalog changes', () => {
+	it('shortens new long keys and keeps a historical read, backup, rating and explicit clear', () => {
+		const series=only(groupSeries([makeBook({id:'B0FXHRZMCL',seriesKey:'a'.repeat(79),title:'b'.repeat(70)})]));
+		const work=series.works[0], prior=work.editionIds.find(id=>id.startsWith('work-legacy-'))!;
+		expect(prior.length).toBeGreaterThan(128);
+		expect(work.id.length).toBeLessThanOrEqual(128);
+		const saved=emptyLibrary();
+		saved.books[prior]={status:'read',rating:5,updatedAt:NOW};
+		const imported=parseLibraryExport(libraryExport(saved),[series])!;
+		expect(workEntry(imported,work)).toMatchObject({status:'read',rating:5});
+		expect(parseSeriesLibrary(JSON.parse(JSON.stringify(imported)))).toEqual(imported);
+		expect(setWorkStatus(imported,series,work,'').books).toEqual({});
+		expect(parseLibrary({['X'.repeat(129)]:saved.books[prior],['work-legacy-'+'a'.repeat(250)+'-1-a']:saved.books[prior]})).toEqual({});
+	});
+	it('honors a canonical series over aliases regardless of order and rejects ambiguous volumes', () => {
+		const real=only(groupSeries([makeBook({seriesKey:'dinosaurdungeon--alexraizman', id:'ONE'})]));
+		const other={...real,id:'dinosaur-dungeon',aliases:[real.id,'shared'],works:[{...real.works[0],id:'other',bookId:'other-edition',editionIds:['other-edition']}]};
+		const saved=setWorkStatus(emptyLibrary(),real,real.works[0],'read');
+		for (const list of [[other,real],[real,other]]) {
+			const migrated=migrateLibrary({},list,saved);
+			expect(migrated.series).toEqual(saved.series);
+			expect(workEntry(migrated,real.works[0])?.status).toBe('read');
+		}
+		const ambiguous={...real,aliases:['shared'],works:[...real.works,{...real.works[0],id:'duplicate'}]};
+		const stale=emptyLibrary();
+		stale.series.shared={followedAt:NOW};
+		stale.books.old={status:'read',rating:null,updatedAt:NOW,work:{series:real.id,number:1}};
+		expect(migrateLibrary({},[other,ambiguous],stale)).toEqual(stale);
+		expect(workIndex([ambiguous],[makeBook({id:'omitted',seriesKey:real.id})]).has('omitted')).toBe(false);
+	});
+	it('matches a lead-only, unsourced stub to a unique cast and leaves competing performances visible',()=>{
+		const known=makeBook({id:'FULL',narrator:'Lead, Guest'});
+		const stub=makeBook({id:'OLD',narrator:'Lead',ratingCount:0,runtimeMinutes:null,sources:[]});
+		const second={...known,id:'OTHER',narrator:'Lead, Someone Else'};
+		expect(collapsePlaceholderDuplicates([known,stub])).toEqual([known]);
+		expect(collapsePlaceholderDuplicates([known,stub,second])).toHaveLength(3);
+	});
+	it('collapses only matching thin listings and preserves legitimate alternate performances and IDs',()=>{
+		const rich=makeBook({id:'RICH',workId:'work-1'});
+		const thin=makeBook({...rich,id:'THIN',sources:[{name:'Publisher',fetchedAt:NOW}],runtimeMinutes:null,ratingCount:0,rating:null});
+		const other={...thin,id:'CAST',narrator:'Jeff Hays, Second Voice'};
+		const later={...rich,id:'LATER',releaseDate:'2026-04-01',runtimeMinutes:810};
+		const series=only(groupSeries([rich,thin,other,later]));
+		expect(series.works[0].recordingIds).toEqual(['CAST','LATER','RICH']);
+		expect(series.works[0].editionIds).toContain('THIN');
+		expect(editionRelease(series,series.works[0],later,NOW).date).toBe('2026-04-01');
 	});
 });

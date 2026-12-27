@@ -55,7 +55,19 @@ export interface CoverageEdition {
   verification: AudioEditionVerification | null;
 }
 
+export type RecordingScope = Pick<ReviewedAudioManifest, 'language' | 'marketplaces'>;
+
+/** Public projection of an identity-checked full recording. No documents or raw claims. */
+export interface RecordingEvidence {
+  workId: string;
+  editionId: string;
+  releaseDate: string | null;
+  observedAt: string;
+}
+
 export interface AudioCoverageInput {
+  /** Independent of the reviewed list. Absence preserves the legacy snapshot contract. */
+  recordingScope?: RecordingScope;
   seriesId: string;
   /** Explicit UTC timestamp keeps the assessor deterministic and safe for archived exports. */
   now: string;
@@ -87,6 +99,9 @@ export interface CoveredAudioWork {
 }
 
 export interface AudioCoverage {
+  /** When supplied, only these recordings can establish a date outside a reviewed list.
+   * An empty array means the producer checked and found no usable recording proof. */
+  recordings?: RecordingEvidence[];
   status: 'verified' | 'incomplete' | 'unknown' | 'stale';
   /** Convenience at assessedAt only; clients must also check validUntil at runtime. */
   current: boolean;
@@ -136,7 +151,7 @@ function validEvidence(evidence: CoverageEvidence, now: number, primary = false)
   } catch { return false; }
 }
 
-function verifiedEdition(edition: CoverageEdition, work: CoverageWork, manifest: ReviewedAudioManifest, now: number): boolean {
+function verifiedEdition(edition: CoverageEdition, work: CoverageWork, manifest: RecordingScope, now: number): boolean {
   const proof = edition.verification;
   if (!edition.id.trim() || edition.format !== 'audiobook' || edition.workId !== work.id || !proof
     || proof.workId !== work.id || proof.seriesId !== work.seriesId || proof.number !== work.number
@@ -145,6 +160,50 @@ function verifiedEdition(edition: CoverageEdition, work: CoverageWork, manifest:
     || !validEvidence(proof.evidence, now)) return false;
   return proof.method === 'exact-retailer-product' && proof.evidence.sourceType === 'retailer'
     || proof.method === 'primary-audio-product' && proof.evidence.sourceType !== 'retailer';
+}
+
+/** A recording can establish availability without proving that a list is exhaustive.
+ * Release requires a successful observation on or after the claimed day. Unreleased
+ * alternatives all need exact, current dates. The clock alone cannot release a preorder. */
+export function recordingRelease(proofs: readonly RecordingEvidence[], now: string) {
+  const at = instant(now);
+  const today = at !== null ? iso(at).slice(0, 10) : exactDate(now);
+  const unknown = { state: 'unknown' as const, date: null };
+  if (!today || !proofs.length) return unknown;
+  const valid = proofs.filter(proof => {
+    const seen = instant(proof.observedAt);
+    return seen !== null && (at === null ? proof.observedAt.slice(0, 10) <= today : seen <= at);
+  });
+  const released = valid.flatMap(proof => {
+    const date = exactDate(proof.releaseDate);
+    return date && date <= proof.observedAt.slice(0, 10) ? [date] : [];
+  });
+  if (released.length) return { state: 'released' as const, date: released.sort()[0] };
+  if (at === null || valid.length !== proofs.length || valid.some(proof => {
+    const date = exactDate(proof.releaseDate);
+    return !date || date <= today || instant(proof.observedAt)! + AUDIO_COVERAGE_FRESHNESS_DAYS.ongoing * DAY <= at;
+  })) return unknown;
+  return { state: 'scheduled' as const, date: valid.map(proof => proof.releaseDate!).sort()[0] };
+}
+
+function independentRecordings(input: AudioCoverageInput, scope: RecordingScope, at: number): RecordingEvidence[] {
+  const seen = new Set<string>(), repeated = new Set<string>();
+  for (const edition of input.editions) {
+    if (seen.has(edition.id)) repeated.add(edition.id);
+    seen.add(edition.id);
+  }
+  const proofs: RecordingEvidence[] = [];
+  for (const work of input.works) {
+    if (!work.id.trim() || work.seriesId !== input.seriesId || !numberIsValid(work.number)
+        || input.works.filter(row => row.id === work.id).length !== 1) continue;
+    for (const edition of input.editions) {
+      if (repeated.has(edition.id) || !verifiedEdition(edition, work, scope, at)) continue;
+      const proof = edition.verification!;
+      proofs.push({ workId: work.id, editionId: edition.id, releaseDate: exactDate(proof.audioReleaseDate),
+        observedAt: proof.evidence.observedAt });
+    }
+  }
+  return proofs.sort((a, b) => a.workId.localeCompare(b.workId) || a.editionId.localeCompare(b.editionId));
 }
 
 /** Check this again in the browser: a shipped `current: true` is not timeless. */
@@ -161,6 +220,7 @@ export function assessAudioCoverage(input: AudioCoverageInput): AudioCoverage {
   if (at === null) throw new RangeError('Audio coverage requires an exact UTC assessment timestamp.');
   const today = iso(at).slice(0, 10), manifest = input.manifest;
   const result: AudioCoverage = {
+    ...(input.recordingScope ? { recordings: independentRecordings(input, input.recordingScope, at) } : {}),
     status: 'unknown', current: false, assessedAt: iso(at), manifestId: manifest?.id ?? null,
     scope: 'numbered-mainline', language: manifest?.language ?? null, marketplaces: [...(manifest?.marketplaces ?? [])],
     verifiedAt: null, validUntil: null, expectedNumbers: [], releasedWorkIds: [], scheduledWorkIds: [],

@@ -416,3 +416,40 @@ describe('podcasts are not audiobooks', () => {
 		expect(grouped.flatMap((s) => s.works).some((w) => w.editionIds.includes('POD2'))).toBe(false);
 	});
 });
+
+
+describe('incomplete release lists and multiple recordings', () => {
+	it('keeps a saved read visible when there is no confirmed total', () => {
+		const books=[vol(1,'One','2025-01-01')];
+		const series=whole(books);
+		const partial={...series,audioCoverage:{...series.audioCoverage,recordings:[],current:false,status:'unknown' as const,releasedWorkIds:[]}};
+		const library=setWorkStatus(emptyLibrary(),partial,partial.works[0],'read');
+		expect(tile(partial,books)).toContain('Audio unconfirmed');
+		expect(tile(partial,books,library,true)).toContain('1 marked read');
+		const html=render(SeriesDetail,{props:{
+			series:partial,books:bookMap(books),library,progress:seriesProgress(library,partial,NOW),today:TODAY,now:NOW,following:true,
+			onback:()=>{},onfollow:()=>{},onmarkall:()=>{},onwork:()=>{},onthrough:()=>{},onopenbook:()=>{},onlike:()=>{}
+		}}).body;
+		expect(html).toContain('Audio releases unconfirmed');
+		expect(html).toContain('1 marked read');
+		expect(html).not.toMatch(/0 released|Not started|Up to date/);
+	});
+	it('shows the selected performance date separately and counts only display editions', () => {
+		const earlier=makeBook({id:'FIRST',releaseDate:'2019-08-13',runtimeMinutes:543});
+		const selected=makeBook({id:'SECOND',releaseDate:'2026-08-25',runtimeMinutes:482});
+		const books=[earlier,selected], series=build(books);
+		series.works[0].editionIds.push('old-key','work-legacy-alias');
+		const html=render(BookDetail,{props:{
+			book:selected,series,books:bookMap(books),library:emptyLibrary(),today:TODAY,now:NOW,
+			onclose:()=>{},onshelf:()=>{},onrating:()=>{},onlike:()=>{},onopen:()=>{},onseries:()=>{}
+		}}).body;
+		expect(html).toContain('This recording Aug 25, 2026');
+		expect(html).toContain('First audio release Aug 13, 2019');
+		const detail=render(SeriesDetail,{props:{
+			series,books:bookMap(books),library:emptyLibrary(),progress:seriesProgress(emptyLibrary(),series,NOW),today:TODAY,now:NOW,following:true,
+			onback:()=>{},onfollow:()=>{},onmarkall:()=>{},onwork:()=>{},onthrough:()=>{},onopenbook:()=>{},onlike:()=>{}
+		}}).body;
+		expect(detail).toContain('2 editions');
+		expect(detail).not.toContain('4 editions');
+	});
+});

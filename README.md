@@ -45,8 +45,9 @@ explicitly enabled for readers.
 
 Full source pages, review bodies, reviewer identifiers, model receipts, private
 reports, and cached assets stay in the private producer and its archive. Public
-exports carry bibliographic facts, cover links, reviewed descriptions,
-classifications, and derived reader context. Keep acquisition and model
+exports carry bibliographic facts, cover links, classifications and derived
+reader context. Descriptions distinguish cleaned legacy store copy from
+summaries based on publisher material. A review date marks an editorial review. Keep acquisition and model
 credentials out of browser code and committed files. Pipeline commands and
 restore instructions now live in the
 [producer documentation](https://github.com/iamnbutler/shelfgoblin-data).

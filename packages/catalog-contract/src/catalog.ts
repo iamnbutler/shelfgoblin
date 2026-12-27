@@ -24,6 +24,9 @@ export interface Assessment {
 }
 /** Cover evidence is separate from claims about the book's contents. */
 export interface CoverAssessment {
+    /** A historical observation can still warrant a conservative filter. */
+    current?: boolean;
+    checkedAt?: string | null;
     model: string;
     evaluatedAt: string;
     imageHash: string;
@@ -40,7 +43,9 @@ export interface FeatureEvidence { sourceUrl: string; additionalSourceUrls?: str
 export interface CatalogBook {
 	id: string;
 	workId?: string;
-	descriptionSource?: { name:string; url:string; checkedAt:string; kind:'editorial-summary'; reviewedAt?:string };
+	descriptionSource?:
+		| { name: string; url: string; checkedAt: string; kind: 'editorial-summary'; reviewedAt?: string }
+		| { name: string; url: string | null; checkedAt: string | null; kind: 'retailer-summary'; reviewedAt?: never };
 	/** Positive, source-reviewed features. A missing tag does not establish absence. */
 	features?: string[];
 	featureEvidence?: FeatureEvidence;
@@ -133,11 +138,29 @@ export function bookPopularity(book: CatalogBook): number {
  * Raw records stay in the catalog so saved IDs and source history still resolve.
  */
 export function collapsePlaceholderDuplicates(books: CatalogBook[]): CatalogBook[] {
-	const key = (b: CatalogBook) => [b.seriesKey, b.seriesNumber ?? '', normalizeIdentity(b.title), b.edition,
-		b.releaseDate ?? '', normalizeIdentity((b.narrator ?? '').split(',')[0])].join('|');
-	const placeholder = (b: CatalogBook) => !b.sources.length && !b.runtimeMinutes && !b.ratingCount;
-	const richer = new Set(books.filter(b => !placeholder(b)).map(key));
-	return books.filter(b => !placeholder(b) || !richer.has(key(b)));
+	const cast = (b: CatalogBook) => (b.narrator ?? '').split(',').map(normalizeIdentity).filter(Boolean);
+	const key = (b: CatalogBook) => [b.workId ?? '', b.seriesKey, b.seriesNumber ?? '', normalizeIdentity(b.title),
+		normalizeIdentity(b.author), b.edition, b.releaseDate ?? ''].join('|');
+	const castKey = (b: CatalogBook) => cast(b).sort().join(',');
+	// Adding a work's bibliography to an old stub doesn't verify a recording. Require
+	// a canonical work, matching date and full cast before hiding a sourced stub.
+	const placeholder = (b: CatalogBook) => !b.runtimeMinutes && !b.ratingCount && !b.coverUrl
+		&& (!b.sources.length || (!!b.workId && !!b.releaseDate && !!b.narrator?.trim()
+			&& b.sources.every(source => !/^audible$/i.test(source.name))));
+	const richer = new Map<string, CatalogBook[]>();
+	for (const b of books) if (!placeholder(b)) {
+		const id = key(b);
+		(richer.get(id) ?? richer.set(id, []).get(id)!).push(b);
+	}
+	return books.filter(b => {
+		if (!placeholder(b)) return true;
+		const candidates = richer.get(key(b)) ?? [];
+		if (candidates.some(other => castKey(other) === castKey(b))) return false;
+		// An unsourced legacy stub sometimes credits only the lead. Preserve it
+		// if the lead could refer to multiple performances or the stub has a cast.
+		return b.sources.length > 0 || cast(b).length !== 1 ||
+			candidates.filter(other => cast(other)[0] === cast(b)[0]).length !== 1;
+	});
 }
 /** One entry point per series + author. Preserve editions in the full catalog. */
 export function seriesStarters(books: CatalogBook[]): CatalogBook[] {
