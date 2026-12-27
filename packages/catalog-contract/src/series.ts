@@ -1,5 +1,5 @@
 import { bookPopularity, collapsePlaceholderDuplicates, normalizeIdentity, searchBooks, type CatalogBook } from './catalog.js';
-import { isAudioCoverageCurrent, recordingRelease, type AudioCoverage } from './audio-coverage.js';
+import { isAudioCoverageCurrent, recordingRelease, type AudioCoverage, type RecordingEvidence } from './audio-coverage.js';
 import { explicitEditionKind } from './edition.js';
 
 /** One mainline entry in a series. Editions of the same entry share a work. */
@@ -12,6 +12,10 @@ export interface CatalogWork {
 	editionIds: string[];
 	/** Distinct display rows after collapsing placeholders. */
 	recordingIds?: string[];
+	/** Dated observations of individual retailer listings outside reviewed series.
+	 * These can establish a release, never a verified identity or complete bibliography.
+	 * An empty array means no eligible listing. Older snapshots omit this property. */
+	listingEvidence?: Pick<RecordingEvidence, 'editionId' | 'releaseDate' | 'observedAt'>[];
 	audioReleaseDate: string | null;
 	verified: boolean;
 	/** False only for a volume that exists in print or ebook with no audiobook edition.
@@ -44,15 +48,18 @@ export interface CatalogSeries {
 export function workHasAudio(work: CatalogWork): boolean {
 	return work.hasAudio !== false;
 }
-export function audioAvailable(work: CatalogWork, today = new Date().toISOString().slice(0, 10)): boolean {
-	return workHasAudio(work) && !!work.audioReleaseDate && work.audioReleaseDate <= today;
+export function audioAvailable(work: CatalogWork, today = new Date().toISOString()): boolean {
+	if (work.listingEvidence) return listedRelease(work, today).state === 'released';
+	return workHasAudio(work) && !!work.audioReleaseDate && work.audioReleaseDate <= today.slice(0, 10);
 }
 /** Audio is coming but has not landed yet. */
-export function audioUpcoming(work: CatalogWork, today = new Date().toISOString().slice(0, 10)): boolean {
-	return workHasAudio(work) && !!work.audioReleaseDate && work.audioReleaseDate > today;
+export function audioUpcoming(work: CatalogWork, today = new Date().toISOString()): boolean {
+	if (work.listingEvidence) return listedRelease(work, today).state === 'scheduled';
+	return workHasAudio(work) && !!work.audioReleaseDate && work.audioReleaseDate > today.slice(0, 10);
 }
 /** An audiobook exists but we have no date, so we cannot claim a listener is current. */
-export function audioUndated(work: CatalogWork): boolean {
+export function audioUndated(work: CatalogWork, now = new Date().toISOString()): boolean {
+	if (work.listingEvidence) return workHasAudio(work) && listedRelease(work, now).state === 'unknown';
 	return workHasAudio(work) && !work.audioReleaseDate;
 }
 
@@ -62,6 +69,18 @@ export interface WorkRelease {
 	/** The state came from reviewed coverage rather than a catalogued row date. */
 	verified: boolean;
 }
+function listedRelease(work: CatalogWork, now: string, editionId?: string): WorkRelease {
+	const keys = new Set(work.recordingIds ?? work.editionIds);
+	const proofs = (work.listingEvidence ?? []).filter(item => keys.has(item.editionId)
+		&& work.editionIds.includes(item.editionId) && (editionId === undefined || editionId === item.editionId));
+	const unique = new Set(proofs.map(item => item.editionId));
+	const unknown: WorkRelease = { state: 'unknown', date: null, verified: false };
+	if (unique.size !== proofs.length || work.verified || !workHasAudio(work)) return unknown;
+	const result = recordingRelease(proofs, now);
+	if (!editionId && result.state === 'scheduled' && unique.size < keys.size) return unknown;
+	return { ...result, verified: false };
+}
+
 /** Reviewed corrections win. When the bibliography is absent or superseded, an exact
  * product can still establish a release. Only pre-evidence catalogs may infer from a row. */
 export function workRelease(series: CatalogSeries, work: CatalogWork, now = new Date().toISOString()): WorkRelease {
@@ -86,6 +105,7 @@ export function workRelease(series: CatalogSeries, work: CatalogWork, now = new 
 		if (flagged || !resolved) return unknown;
 	}
 	if (resolved) return { ...resolved, verified: true };
+	if (!coverage && work.listingEvidence) return listedRelease(work, now);
 	if (!workHasAudio(work) || !work.audioReleaseDate) return { ...unknown, verified: false };
 	return { state: work.audioReleaseDate <= now.slice(0, 10) ? 'released' : 'scheduled', date: work.audioReleaseDate, verified: false };
 }
@@ -103,7 +123,9 @@ export function editionRelease(series: CatalogSeries, work: CatalogWork, book: C
 		if (result.state === 'released' && release.date && result.date < release.date) return release;
 		return { ...result, verified: true };
 	}
-	if (release.verified || !book.releaseDate) return release;
+	if (release.verified) return release;
+	if (!series.audioCoverage && work.listingEvidence) return listedRelease(work, now, book.id);
+	if (!book.releaseDate) return release;
 	return { state: book.releaseDate <= now.slice(0, 10) ? 'released' : 'scheduled', date: book.releaseDate, verified: false };
 }
 

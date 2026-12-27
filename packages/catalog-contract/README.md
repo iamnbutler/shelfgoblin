@@ -23,6 +23,17 @@ bibliography supports a claim that a reader is up to date.
 `recordingIds` enumerates visible performances. `editionIds` also includes
 lookup aliases that keep old saves working. Keep these uses separate.
 
+Version 1.2 adds optional `listingEvidence` on works outside reviewed coverage.
+An individual listing can show a release only after an observation on or after
+the listed day. A preorder expires after seven days or when its release day
+arrives, whichever happens first. An empty observation list means unconfirmed.
+Listing evidence leaves `verified` false. A reviewed series uses its own
+recording proof and corrections. A saved read survives an unconfirmed date.
+
+Use `workRelease` for progress and `editionRelease` for a particular performance.
+Source dates in the catalog are listing claims. They may differ from the
+dates eligible for the public release calendar.
+
 ## Build and release
 
 From the application checkout:

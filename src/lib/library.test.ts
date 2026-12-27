@@ -1072,3 +1072,47 @@ describe('library continuity across catalog changes', () => {
 		expect(editionRelease(series,series.works[0],later,NOW).date).toBe('2026-04-01');
 	});
 });
+
+describe('retailer listings outside reviewed coverage', () => {
+	const when = '2026-12-27T10:00:00.000Z';
+	const observedAt = '2026-04-07T10:00:00.000Z';
+	const book = makeBook({ id: 'DEMO000001', releaseDate: '2026-10-06' });
+	const listing = { editionId: book.id, releaseDate: book.releaseDate, observedAt };
+	const [s] = groupSeries([book]);
+	const w = { ...s.works[0], listingEvidence: [listing] };
+	const series = { ...s, works: [w] };
+
+	it('prevents a passed preorder from entering the calendar or bulk reads while retaining a manual read', () => {
+		expect(workRelease(series, w, when)).toEqual({ state: 'unknown', verified: false, date: null });
+		expect(editionRelease(series, w, book, when).state).toBe('unknown');
+		expect(latestAudioRelease(series, when)).toBeNull();
+		expect(markSeriesRead(emptyLibrary(), series, when, when).books).toEqual({});
+		const saved = setWorkStatus(emptyLibrary(), series, w, 'read', when);
+		expect(seriesProgress(saved, series, when)).toMatchObject({ read: 0, total: 0, savedOutsideTotal: 1, state: 'in-progress', caughtUp: false });
+		const verifiedListing = { ...w, listingEvidence: [{ ...listing, observedAt: when }] };
+		expect(workRelease(series, verifiedListing, when)).toEqual({ state: 'released', date: '2026-10-06', verified: false });
+		expect(seriesProgress(saved, { ...series, works: [verifiedListing] }, when)).toMatchObject({ read: 1, total: 1, savedOutsideTotal: 0, caughtUp: false });
+	});
+	it('expires listing schedules after seven days or on their release day', () => {
+		expect(workRelease(series, w, observedAt).state).toBe('scheduled');
+		expect(workRelease(series, w, '2026-04-14T10:00:00.000Z').state).toBe('unknown');
+		const dayBefore = { ...w, listingEvidence: [{ ...listing, observedAt: '2026-10-05T22:00:00.000Z' }] };
+		expect(workRelease(series, dayBefore, '2026-10-06T00:00:00.000Z').state).toBe('unknown');
+	});
+	it('requires a real recording and does not transfer a release to a different edition', () => {
+		const second = makeBook({id: 'DEMO000002'});
+		const published = { ...listing, editionId: second.id, observedAt: when };
+		const two = { ...w, recordingIds: [book.id, second.id], editionIds: [book.id, second.id, 'retired'], listingEvidence: [listing, published] };
+		expect(workRelease(series, two, when).state).toBe('released');
+		expect(editionRelease(series, two, book, when).state).toBe('unknown');
+		expect(editionRelease(series, two, second, when).state).toBe('released');
+		for (const listingEvidence of [[], [published, published], [{ ...published, editionId:'retired' }]]) {
+			expect(workRelease(series, { ...two, listingEvidence }, when).state).toBe('unknown');
+		}
+		expect(workRelease(series, { ...two, listingEvidence: [listing] }, observedAt).state).toBe('unknown');
+	});
+	it('keeps the old shape readable and never promotes an unverified listing to a reviewed correction', () => {
+		expect(workRelease(s, s.works[0], when)).toMatchObject({ state: 'released', verified: false });
+		expect(workRelease(series, { ...w, verified: true, listingEvidence: [{ ...listing, observedAt: when }] }, when).state).toBe('unknown');
+	});
+});

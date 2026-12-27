@@ -138,7 +138,7 @@
 	 * every content, genre and review preference still applies. Editions, never starters. */
 	const searchFallback = $derived.by(() => {
 		if (view !== 'index' || !query.trim() || indexSeries.length) return [];
-		return matchingAudiobooks(catalogBooks, query, genre);
+		return matchingAudiobooks(calendarBooks, query, genre);
 	});
 	const libraryCounts = $derived(followed.reduce((acc, s) => { const key = progressOf(s).state; acc[key] = (acc[key] ?? 0) + 1; return acc; }, {} as Record<string, number>));
 

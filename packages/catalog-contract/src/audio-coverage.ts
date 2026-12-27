@@ -165,7 +165,7 @@ function verifiedEdition(edition: CoverageEdition, work: CoverageWork, manifest:
 /** A recording can establish availability without proving that a list is exhaustive.
  * Release requires a successful observation on or after the claimed day. Unreleased
  * alternatives all need exact, current dates. The clock alone cannot release a preorder. */
-export function recordingRelease(proofs: readonly RecordingEvidence[], now: string) {
+export function recordingRelease(proofs: readonly Pick<RecordingEvidence, 'observedAt' | 'releaseDate'>[], now: string) {
   const at = instant(now);
   const today = at !== null ? iso(at).slice(0, 10) : exactDate(now);
   const unknown = { state: 'unknown' as const, date: null };
