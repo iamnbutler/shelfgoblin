@@ -122,9 +122,13 @@
 					<div class="detail-heading">
 						<h4>Checks for {work.title}</h4>
 						<span>Data {work.completeness.earned}/{work.completeness.possible} · Evidence {work.evidenceQuality.earned}/{work.evidenceQuality.possible}</span>
-						{#if hasListing(work)}
+						{#if work.audio.retainedEditionCount > 0}
 							<span>{work.audio.confirmedEditionCount} of {work.audio.retainedEditionCount} audio editions verified</span>
-							<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(work.id)}`)}>Work listings <Icon name="arrow" size={14} /></a>
+							{#if hasListing(work)}
+								<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(work.id)}`)}>Work listings <Icon name="arrow" size={14} /></a>
+							{:else}
+								<span>No reader listing</span>
+							{/if}
 						{:else}
 							<span>No audio retained</span>
 						{/if}

@@ -45,6 +45,10 @@ export interface HealthCover {
 	checkedAt: string | null;
 }
 export interface HealthAudio {
+	/** True only when this work has an audiobook listing in the matching
+	 * reader snapshot. Legacy snapshots omitted this when all retained
+	 * recordings had listings. This flag says nothing about release dates. */
+	listed?: boolean;
 	retainedEditionCount: number;
 	confirmedEditionCount: number;
 	state: 'released' | 'scheduled' | 'undated' | 'unverified' | 'none';

@@ -34,6 +34,14 @@ Use `workRelease` for progress and `editionRelease` for a particular performance
 Source dates in the catalog are listing claims. They may differ from the
 dates eligible for the public release calendar.
 
+## Inspector audio
+
+`audio.listed` means the same series and work have a recording row in the
+corresponding public reader snapshot. A publisher can identify a retained
+audiobook before the reader has a listing. That work is unverified and has no
+audio release date. Older snapshots with no `listed` flag had a listing for
+every retained audio work. Neither presence nor a link establishes a release.
+
 ## Build and release
 
 From the application checkout:

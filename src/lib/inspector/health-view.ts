@@ -107,10 +107,9 @@ export function safeSourceUrl(value: string | null): string | null {
 
 export function sourceHost(value: string): string { return new URL(value).hostname.replace(/^www\./, ''); }
 export function percent(score: HealthScore): number { return Math.max(0, Math.min(100, Math.round(score.percent))); }
-/** The handoff validates retained audio against a reader work and its
- * series. A listing may exist before its release or cast are verified. */
+// Before contract 1.3, every retained recording had a reader listing.
 export function hasListing(work: WorkHealth): boolean {
-	return work.flags.audiobook && work.audio.retainedEditionCount > 0;
+	return work.audio.listed !== false && work.flags.audiobook && work.audio.retainedEditionCount > 0;
 }
 
 export function audioLabel(work: WorkHealth): string {
@@ -139,7 +138,9 @@ export function parseHealthSnapshot(value: unknown): CatalogHealth {
 		list(item.missingVolumes, (gap) => record(gap) && finite(gap.number) && ['reviewed-bibliography', 'observed-numbering'].includes(String(gap.evidence)) && ['missing', 'unknown', 'stale'].includes(String(gap.status)) && text(gap.explanation) && list(gap.sourceUrls, text)) &&
 		record(item.bibliography) && isStatus(item.bibliography.status) && ['verified', 'incomplete', 'unknown', 'stale'].includes(String(item.bibliography.audioCoverageStatus)) && list(item.bibliography.expectedNumbers, finite) && list(item.bibliography.missingWorkNumbers, finite) && nullableText(item.bibliography.reviewedAt) && nullableText(item.bibliography.validUntil) && list(item.bibliography.sourceUrls, text) && text(item.bibliography.explanation))) return invalid();
 	if (!list(value.works, (item) => common(item) && text(item.seriesId) && (item.number === null || finite(item.number)) && list(item.formats, text) &&
-		record(item.audio) && finite(item.audio.retainedEditionCount) && finite(item.audio.confirmedEditionCount) && ['released', 'scheduled', 'undated', 'unverified', 'none'].includes(String(item.audio.state)) && nullableText(item.audio.releaseDate) &&
+		record(item.flags) && typeof item.flags.audiobook === 'boolean' &&
+		record(item.audio) && (item.audio.listed === undefined || typeof item.audio.listed === 'boolean') &&
+		finite(item.audio.retainedEditionCount) && finite(item.audio.confirmedEditionCount) && ['released', 'scheduled', 'undated', 'unverified', 'none'].includes(String(item.audio.state)) && nullableText(item.audio.releaseDate) &&
 		record(item.reader) && finite(item.reader.selectedCount) && finite(item.reader.minimum) && typeof item.reader.eligible === 'boolean' && typeof item.reader.currentTraits === 'boolean' && ['published', 'corrected', 'withheld', 'missing'].includes(String(item.reader.observation)) && list(item.reader.sourceUrls, text) &&
 		record(item.cover) && nullableText(item.cover.url) && typeof item.cover.cached === 'boolean' && typeof item.cover.hashVerified === 'boolean' && typeof item.cover.observationCurrent === 'boolean' && (item.cover.bytes === null || finite(item.cover.bytes)) && nullableText(item.cover.checkedAt))) return invalid();
 	const report = value as unknown as CatalogHealth;

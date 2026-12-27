@@ -120,6 +120,8 @@ describe('public snapshot read boundary', () => {
 		{ ...report(), generatedAt: 'not a timestamp' },
 		{ ...report(), definitions: {} },
 		{ ...report(), works: [{ ...work(), reader: null }] },
+		{ ...report(), works: [{ ...work(), flags: null }] },
+		{ ...report(), works: [{ ...work(), audio: { ...work().audio, listed: 'false' } }] },
 		{ ...report(), works: [work({ seriesId: 'not-in-snapshot' })] },
 		{ ...report(), works: [work(), work()] },
 		{ ...report(), series: [series(), series()] }
@@ -173,9 +175,16 @@ describe('inspector rendering', () => {
 		const markup = (works: WorkHealth[]) => render(SeriesInspector, { props: {
 			series: series({ workIds: works.map(w => w.id), knownWorks: works.length, confirmedAudioWorks: 0 }), works
 		} }).body;
+		const held = work({ ...pending, id: 'held', audio: { ...pending.audio, listed: false } });
+		const retained = markup([held]);
+		expect(retained).toContain('0 of 1 audio editions verified');
+		expect(retained).toContain('No reader listing');
+		expect(retained).not.toMatch(/Series listings|Work listings|Open in reader|No audio retained/);
 		const empty = markup([noAudio]);
 		expect(empty).not.toMatch(/Series listings|Work listings|Open in reader|0 of 0 audio/);
-		const mixed = markup([noAudio, pending]);
+		expect(markup([pending])).toContain('Work listings');
+		const mixed = markup([noAudio, held, { ...pending, audio: { ...pending.audio, listed: true } }]);
+		expect(mixed).not.toContain('listings&amp;q=held');
 		expect(mixed).toContain('Series listings');
 		expect(mixed).toContain('Open in reader');
 		expect(mixed).toContain('listings&amp;q=unverified');
