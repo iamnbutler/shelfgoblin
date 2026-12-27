@@ -25,7 +25,7 @@ const featureDefinitions: Readonly<Record<string, { label: string; dimension?: T
 
 /** The exporter binds reviewed features to the current source. Legacy tags without
  * that provenance, or tags from another taxonomy, are not ranking evidence. */
-function reviewedFeatures(book: CatalogBook): Set<string> | null {
+export function reviewedFeatures(book: CatalogBook): Set<string> | null {
 	const evidence = book.featureEvidence;
 	if (!evidence || evidence.taxonomyVersion !== FEATURE_TAXONOMY_VERSION ||
 		!Number.isFinite(Date.parse(evidence.reviewedAt))) return null;

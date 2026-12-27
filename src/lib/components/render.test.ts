@@ -533,3 +533,16 @@ it('shows a retained pack under Collections, with its own read control and ratin
 	expect(details).toContain('Your rating');
 	expect(details).not.toContain('Book 1');
 });
+
+it.each([['adult','The store marks this edition for adults.'],['erotica','The store lists this edition under Erotica.']] as const)(
+	'shows the source of a retailer %s label on the selected edition', (retailerAudience,note) => {
+		const book = makeBook({id:'store',title:'An Example',author:'Test Author',series:'',retailerAudience});
+		const html = render(BookDetail, { props: {
+			book, series:null, books:bookMap([book]), library:emptyLibrary(), today:TODAY, now:NOW,
+			onclose:()=>{}, onshelf:()=>{}, onrating:()=>{}, onlike:()=>{}, onopen:()=>{}, onseries:()=>{}
+		} }).body;
+		expect(html).toContain(note);
+		expect(book.content.harem.verdict).toBe('unknown');
+		expect(book.content.explicit.verdict).toBe('unknown');
+	}
+);

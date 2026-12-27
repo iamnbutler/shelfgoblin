@@ -589,7 +589,7 @@
 					{#if view === 'index' || view === 'similar'}
 						<label class="checkbox-label"><input type="checkbox" bind:checked={includeUnscreened} onchange={() => (visibleCount = 24)}/>Include unscreened series</label>
 					{/if}
-					<label class="checkbox-label"><input type="checkbox" bind:checked={includeUnclassified} onchange={() => (visibleCount = 24)}/>Include books without a genre</label>
+					<label class="checkbox-label"><input type="checkbox" bind:checked={includeUnclassified} onchange={() => (visibleCount = 24)}/>Include books with uncertain genres</label>
 				</div>
 				<div class="preference-foot"><span>{view === 'index' ? 'Search includes unscreened series. Your content filters still apply.' : 'Your library and reading progress stay complete.'}</span><button class="subtle-button" onclick={resetFilters}>Reset</button></div>
 			{:else}<div class="preference-foot"><button class="subtle-button" onclick={() => { genre = 'all'; visibleCount = 24; }}>Reset</button></div>{/if}

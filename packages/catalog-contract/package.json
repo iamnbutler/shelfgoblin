@@ -1,6 +1,6 @@
 {
   "name": "@shelfgoblin/catalog-contract",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Public catalog types and pure catalog behavior shared by Shelf Goblin and its data producer.",
   "type": "module",
   "sideEffects": false,
@@ -38,6 +38,11 @@
       "types": "./dist/catalog-health.d.ts",
       "import": "./dist/catalog-health.js",
       "default": "./dist/catalog-health.js"
+    },
+    "./discovery": {
+      "types": "./dist/discovery.d.ts",
+      "import": "./dist/discovery.js",
+      "default": "./dist/discovery.js"
     },
     "./recommend": {
       "types": "./dist/recommend.d.ts",

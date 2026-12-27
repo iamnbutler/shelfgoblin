@@ -63,6 +63,19 @@ audiobook before the reader has a listing. That work is unverified and has no
 audio release date. Older snapshots with no `listed` flag had a listing for
 every retained audio work. Neither presence nor a link establishes a release.
 
+## Discovery
+
+The `discovery` entry point selects the canonical opening work and eligible
+edition before ranking. Catalog mode allows broader browsing and direct search.
+Feed mode requires positive evidence for promotion. Recommendations default to
+feed mode. Both respect content preferences. Use the selected book for display
+and the original series for the library and reading progress.
+
+`retailerAudience` reports an explicit adult product marker or Erotica category
+for this edition. Missing or negative store flags carry no assurance. Neither
+observation establishes harem structure, explicit scenes or cover content.
+These listings stay outside discovery unless both adult filters are off.
+
 ## Build and release
 
 From the application checkout:
@@ -80,7 +93,7 @@ in place. Bump the package version whenever a published contract or behavior
 changes; breaking consumers requires a major version.
 
 The exported subpaths are `catalog`, `series`, `edition`, `audio-coverage`,
-`reader-context`, `catalog-health`, and `recommend`. Existing app tests exercise
+`reader-context`, `catalog-health`, `discovery`, and `recommend`. Existing app tests exercise
 these through the compatibility re-exports, and producer tests exercise the same
 compiled implementation through the installed package.
 

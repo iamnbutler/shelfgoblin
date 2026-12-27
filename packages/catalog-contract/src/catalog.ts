@@ -70,6 +70,9 @@ export interface CatalogBook {
 	content: { sexualized: ContentSignal; explicit: ContentSignal; harem: ContentSignal; aiNarration: ContentSignal; aiWriting: ContentSignal; quality: ContentSignal };
 	assessment: Assessment | null;
 	coverAssessment?: CoverAssessment | null;
+	/** A store's audience restriction or explicit catalog category. It makes
+	 * no claim about any scenes, relationships or literary merit. */
+	retailerAudience?: 'adult' | 'erotica';
 	sources: { name: string; fetchedAt: string; url?:string }[];
 	issues: string[];
 }
@@ -121,6 +124,9 @@ export function signalIsPresent(signal: ContentSignal | undefined): boolean {
 	return signal?.verdict === 'present' && signal.confidence >= (['jev', 'vision'].includes(signal.source) ? 0.8 : 0.9);
 }
 export function passesFilters(book: CatalogBook, filters: ReaderFilters): boolean {
+	// Separate from story and cover judgments. Both age-gated preferences
+	// stay enabled until the reader has explicitly unlocked them.
+	if (book.retailerAudience && (filters.hideSexualized || filters.hideExplicit)) return false;
 	const checks: [boolean, ContentSignal][] = [
 		[filters.hideSexualized, book.content.sexualized], [filters.hideExplicit, book.content.explicit], [filters.hideHarem, book.content.harem],
 		[filters.hideAiNarration, book.content.aiNarration], [filters.hideAiWriting, book.content.aiWriting],

@@ -375,3 +375,26 @@ describe('default discovery and the broader catalog', () => {
 		expect(b.content.harem.confidence).toBe(0.64);
 	});
 });
+
+describe('retailer audience restrictions', () => {
+	it.each(['adult','erotica'] as const)('keeps an explicit %s label separate from the story and cover', retailerAudience => {
+		const b = book({ retailerAudience });
+		const s = series([b]), books = index(b);
+		for (const opts of [{}, { hideExplicit:false }, { hideSexualized:false }]) {
+			const filters = { ...defaultFilters,...opts };
+			expect(passesFilters(b,filters)).toBe(false);
+			expect(seriesEntry(s,books,{ filters,surface:'catalog',includeUnclassified:true })).toBeNull();
+			expect(recommendSeries(seed(),[s],books,{filters})).toHaveLength(0);
+		}
+		expect(seriesEntry(s,books,{filters:{...defaultFilters,hideExplicit:false,hideSexualized:false}})?.book).toBe(b);
+		expect(b.content).toEqual(content());
+		expect(buildSeriesContentIndex([s],books).size).toBe(0);
+	});
+	it('keeps an independently eligible edition and does not suppress unmarked sibling books', () => {
+		const first = book({retailerAudience:'adult'}), alt = book({id:'AUDIO2'}), later = book({id:'SECOND',seriesNumber:2});
+		const s = series([first,later],{works:[work(first,{editionIds:[first.id,alt.id]}),work(later)]});
+		expect(seriesEntry(s,index(first,alt,later),{surface:'feed'})?.book).toBe(alt);
+		expect(seriesEntry(s,index(first,later),{surface:'feed'})).toBeNull();
+		expect(passesFilters(later,defaultFilters)).toBe(true);
+	});
+});
