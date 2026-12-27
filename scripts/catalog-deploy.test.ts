@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { deploymentAllowed, isPublicCatalogPath, parseWorkerResult, validatePublication } from './catalog-deploy.mjs';
@@ -35,6 +35,45 @@ describe('catalog publication handoff', () => {
     expect(validatePublication({ ...publication, publicCommit: false, headSha: baseSha })).toEqual({ published: false, sha: '' });
     expect(() => validatePublication({ ...publication, publicCommit: false })).toThrow('disagree');
   });
+  it.each([true, false])('hands off a provider pause for a later alert with changed output=%s', changed => {
+    const root = directory(), app = join(root, 'app'), remote = join(root, 'remote.git');
+    const git = (...args: string[]) => execFileSync('git', ['-C', app, ...args], { encoding: 'utf8' }).trim();
+    mkdirSync(app);
+    git('init', '-q', '-b', 'main');
+    git('remote', 'add', 'origin', 'https://github.com/iamnbutler/shelfgoblin.git');
+    const commit = (message: string) =>
+      git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.org', 'commit', '--allow-empty', '-qm', message);
+    commit('Baseline');
+    const base = git('rev-parse', 'HEAD');
+    if (changed) {
+      mkdirSync(join(app, 'static/data'), { recursive: true });
+      writeFileSync(join(app, 'static/data/catalog.json'), '{}');
+      git('add', 'static/data/catalog.json');
+      commit('Synthetic catalog');
+    }
+    git('clone', '--bare', '--quiet', '--local', '.', remote);
+    // Check the real checkout and redirect just the remote query to the local bare repo.
+    writeFileSync(join(root, 'git'), `#!/bin/sh
+export PATH="$ORIGINAL_PATH"
+if [ "$3" = ls-remote ]; then exec git ls-remote --exit-code "$LOCAL_REPO" refs/heads/main; fi
+exec git "$@"
+`, { mode: 0o700 });
+    const stages = Object.fromEntries(['discovery','sources','audio','extract','assess','cover','readerAcquire','readerEnrich']
+      .map(stage => [stage, { attempted: 0, completed: 0, errors: 0, review: 0 }]));
+    stages.sources = { attempted: 1, completed: 1, errors: 0, review: 0 };
+    stages.extract = stages.assess = { attempted: 2, completed: 0, errors: 2, review: 2 };
+    const log = join(root, 'result'), output = join(root, 'output'), summary = join(root, 'summary');
+    writeFileSync(log, JSON.stringify({ ok: true, privateCheckpoint: true, publicCommit: changed, noEnrich: false,
+      pendingPurchases: 4, deferredProviders: 'both', stages, detail: 'PRIVATE' }));
+    const result = spawnSync(process.execPath, [resolve('scripts/catalog-deploy.mjs'), 'receipt'], { encoding: 'utf8', env: {
+      PATH: root + ':' + process.env.PATH, ORIGINAL_PATH: process.env.PATH, LOCAL_REPO: remote, GIT_ALLOW_PROTOCOL: 'file',
+      CATALOG_APP_ROOT: app, CATALOG_REFRESH_LOG: log, CATALOG_BASE_SHA: base, GITHUB_OUTPUT: output, GITHUB_STEP_SUMMARY: summary
+    } });
+    expect(result.status).toBe(0);
+    expect(readFileSync(output, 'utf8')).toBe(`published=${changed}\nsha=${changed ? git('rev-parse', 'HEAD') : ''}\ndegraded=true\n`);
+    expect(result.stdout).toContain('::warning::OpenAI and Jev calls paused');
+    expect(result.stdout + result.stderr + readFileSync(summary, 'utf8')).not.toContain('PRIVATE');
+  });
   it.each(['static/data/catalog.json', 'static/data/2026.json', 'static/data/health.json'])('accepts a public snapshot path %s', path => {
     expect(isPublicCatalogPath(path)).toBe(true);
   });
@@ -62,6 +101,8 @@ describe('fresh deployment window', () => {
   it('keeps Cloudflare credentials out of refresh/install/build and checks out the handoff commit', () => {
     const workflow = readFileSync('.github/workflows/catalog-refresh.yml', 'utf8');
     const [producer, deploy] = workflow.split('\n  deploy:\n');
+    expect(producer).toContain("if: steps.publication.outputs.published == 'false' && steps.publication.outputs.degraded == 'true'");
+    expect(deploy).toMatch(/catalog-live\.mjs snapshot[\s\S]+if: needs\.refresh\.outputs\.degraded == 'true'[\s\S]+exit 1/);
     expect(producer).not.toContain('CLOUDFLARE_API_TOKEN');
     expect(deploy).toContain("if: needs.refresh.outputs.published == 'true'");
     expect(deploy).toContain('ref: ${{ needs.refresh.outputs.sha }}');

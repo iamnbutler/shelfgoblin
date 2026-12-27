@@ -16,7 +16,14 @@ describe('safe processing summaries',()=>{
   });
   it('distinguishes intentional free operation and a single held review from an outage',()=>{
     expect(stageSummary(receipt({},true)).degraded).toBe(false);
-    expect(stageSummary(receipt({attempted:1,errors:1,review:1})).degraded).toBe(false);
+    const single=stageSummary(receipt({attempted:1,errors:1,review:1}));
+    expect(single.degraded).toBe(false);
+    expect(single.markdown).toContain('| Description extraction | 1 | 0 | 1 | 1 | All attempts held for review |');
+    expect(stageSummary(receipt({attempted:2,errors:2,review:2})).degraded).toBe(false);
+    const unfinished=stageSummary(receipt({attempted:2,errors:1,review:1}));
+    expect(unfinished.markdown).toContain('| Description extraction | 2 | 0 | 1 | 1 | No successful attempts |');
+    expect(unfinished.degraded).toBe(false);
+    expect(stageSummary(receipt({attempted:2,completed:2})).degraded).toBe(false);
     expect(stageSummary(receipt({attempted:1,errors:1})).degraded).toBe(true);
     expect(stageSummary(receipt({stopped:'configuration'})).degraded).toBe(true);
     expect(stageSummary(receipt({stopped:'rate-limit'})).degraded).toBe(true);
@@ -87,7 +94,8 @@ describe('checkpoint diagnostics', () => {
       const out = summary(value);
       expect(out.warnings).toHaveLength(2);
       expect(out.markdown).toContain('| Cover checks | 2 | 0 | 0 | 0 | Deferred |');
-      expect(out.degraded).toBe(false);
+      expect(out.markdown).toContain('| Description extraction | 2 | 0 | 2 | 2 | All attempts held for review |');
+      expect(out.degraded).toBe(true);
       for (const text of [out.markdown, notice(value)]) {
         expect(text).toContain(label + ' calls paused for this run');
         expect(text).toContain('2 paid requests pending private reconciliation');
@@ -100,6 +108,16 @@ describe('checkpoint diagnostics', () => {
     }
     const free = JSON.parse(receipt({}, true).split('\n').at(-1)!);
     expect(() => stageSummary(JSON.stringify({ ...free, deferredProviders: 'both' }))).toThrow(/stage report/);
+  });
+  it('alerts on a new pause split across otherwise productive stages even with historical holds', () => {
+    const run = JSON.parse(receipt({attempted:3,completed:2,errors:1,review:1}).split('\n').at(-1)!);
+    run.stages.cover = { attempted: 2, completed: 1, errors: 1, review: 1 };
+    run.pendingPurchases = 22;
+    expect(stageSummary(JSON.stringify(run)).degraded).toBe(false);
+    const summary = stageSummary(JSON.stringify({ ...run, deferredProviders: 'openai' }));
+    expect(summary.degraded).toBe(true);
+    expect(summary.markdown).toContain('| Cover checks | 2 | 1 | 1 | 1 | Partial |');
+    expect(summary.warnings).toContainEqual(expect.stringContaining('OpenAI calls paused'));
   });
   it('reports only bounded purchase counts on saved failures, free days and otherwise healthy runs', () => {
     const normal = JSON.parse(receipt().split('\n').at(-1)!);

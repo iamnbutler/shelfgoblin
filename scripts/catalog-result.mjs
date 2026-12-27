@@ -91,7 +91,9 @@ export function stageSummary(tail, expectReplay = false) {
   const warnings = hold ? [hold] : [];
   if (pending) warnings.push(pending + '.');
   if (deferral) warnings.push(deferral + '.');
-  let degraded = false;
+  // The per-provider pause can span several productive stages. It applies
+  // only to this run, independently of the retained count awaiting review.
+  let degraded = !!deferral;
   for (const [key, label, limit] of stages) {
     const stage = result.stages?.[key];
     // Older checkpoints predate one or both optional stages.
@@ -108,10 +110,15 @@ export function stageSummary(tail, expectReplay = false) {
     const paused = result.stages.bibliography !== undefined && (key === 'readerAcquire' || key === 'readerEnrich');
     if (paused && (attempted !== 0 || stopped !== undefined)) throw invalid();
     const outage = attempted > 0 && !completed && errors > review;
-    const heldBatch = attempted >= 5 && !completed && review === attempted;
+    const allHeld = attempted > 0 && review === attempted;
+    const heldBatch = allHeld && attempted >= 5;
     const deferredCover = deferral && key === 'cover' && completed + errors < attempted;
-    const status = signals.get(stopped) ?? (heldBatch ? 'All attempts held for review' : outage ? 'No successful attempts' : deferredCover ? 'Deferred' : paused || (paid && result.noEnrich) ? 'Disabled'
-      : !attempted ? 'No attempts' : review || errors ? 'Partial' : 'OK');
+    const status = signals.get(stopped) ?? (paused || (paid && result.noEnrich) ? 'Disabled'
+      : !attempted ? 'No attempts'
+      : allHeld ? 'All attempts held for review'
+      : deferredCover && !outage ? 'Deferred'
+      : !completed ? 'No successful attempts'
+      : review || errors ? 'Partial' : 'OK');
     lines.push(`| ${label} | ${attempted} | ${completed} | ${errors} | ${review} | ${status} |`);
     if (stopped || outage || heldBatch) warnings.push(`${label} — ${status}`);
     if (heldBatch || ['authentication', 'configuration', 'interrupted'].includes(stopped)

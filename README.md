@@ -160,10 +160,19 @@ This is independent of the hold for an unconfirmed checkpoint.
 
 After two new uncertain outcomes for one provider in a scheduled run,
 the summary names that provider and new calls to it pause for the rest
-of the run. Other providers can continue. The next healthy run can pick
+of the run. This includes a successful HTTP status followed by a lost
+response body. Other providers can continue. The next healthy run can pick
 up unsent work automatically, including a cover with a saved vision result.
 The pause resets each run. Individual requests awaiting review stay blocked.
 Explicit rate limits keep their existing retry and backoff rules.
+
+A new provider pause marks the run degraded, even when the two failures
+occur in different stages. If the catalog changed, the workflow deploys
+the validated commit and checks the live snapshot before failing the run
+to flag the pause. With unchanged output, the workflow flags the failure
+after checking the publication result and skips deployment. Historical
+holds, one uncertain purchase and intentionally free runs do not trigger
+this alert.
 
 A scheduled run may check up to three registered first books for text editions.
 The summary counts completed lookups, including searches without a match.
@@ -178,8 +187,10 @@ deadline. They do not increase any paid budget. Only an accepted recording
 check advances its freshness. Manual refresh and recovery skip this stage.
 
 The run summary reports bounded stage counts and fixed stop reasons.
-A full batch of at least five review holds triggers an alert after deployment. A blocked
-source preserves the last accepted data. When a provider cannot authenticate,
+The table says `All attempts held for review` whenever every attempt in a
+stage needs review. That status alone triggers an alert at five or more
+attempts, independently of a provider pause. A blocked source preserves
+the last accepted data. When a provider cannot authenticate,
 the worker stops paid processing and can still checkpoint and publish validated
 changes. The final stage check fails the run after deployment in this case.
 Check the stage summary and live verification before retrying. A stage alert
