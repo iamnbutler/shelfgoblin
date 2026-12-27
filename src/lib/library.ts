@@ -148,6 +148,44 @@ function rehomeOrphans(record: SeriesLibrary, catalog: CatalogSeries[], catalogB
 	return { ...record, books };
 }
 
+/** Before a series was split, its generated work keys and follow shared
+ * the same series ID. An exact ID still wins on its own. Only a retained
+ * former work key and its saved hint can demonstrate a moved subscription.
+ * Updating the hint consumes that evidence so unfollowing stays permanent. */
+function repairSplitFollows(record: SeriesLibrary, catalog: CatalogSeries[]): SeriesLibrary {
+	const subscribed = Object.keys(record.series);
+	if (!subscribed.length) return record;
+	const byId = new Map(catalog.map(series => [series.id, series]));
+	const candidates = new Map<string, CatalogSeries | null>();
+	for (const target of catalog) for (const alias of target.aliases) {
+		if (alias === target.id || !byId.has(alias) || !Object.hasOwn(record.series, alias)) continue;
+		candidates.set(alias, candidates.has(alias) && candidates.get(alias) !== target ? null : target);
+	}
+	if (!candidates.size) return record;
+	const books = { ...record.books };
+	for (const [oldId, target] of candidates) {
+		if (!target) continue;
+		const prior = byId.get(oldId)!;
+		const followed = record.series[oldId];
+		let moved = false;
+		for (const work of target.works) {
+			if (work.number == null || uniqueVolume(target, work.number)?.id !== work.id) continue;
+			const key = legacyWorkId(oldId, work.number, work.title);
+			const saved = books[key];
+			if (!saved || saved.work?.series !== oldId || saved.work.number !== work.number ||
+				!work.editionIds.includes(key) || Date.parse(saved.updatedAt) < Date.parse(followed.followedAt)) continue;
+			books[key] = { ...saved, work: { series: target.id, number: work.number } };
+			moved = true;
+		}
+		if (!moved || Object.hasOwn(record.series, target.id)) continue;
+		record.series[target.id] = followed;
+		// A split may leave real progress on both branches. Keep both in
+		// that case, and never move the entries themselves between works.
+		if (!prior.works.some(work => workEntry(record, work))) delete record.series[oldId];
+	}
+	return { ...record, books };
+}
+
 /** Keep edition-keyed history intact; new actions are saved against stable work IDs.
  * The v1 record is never written to again, so it stays a usable backup. */
 export function migrateLibrary(legacy: Library, catalog: CatalogSeries[], current: SeriesLibrary | null = null, books?: ReadonlyMap<string, CatalogBook>): SeriesLibrary {
@@ -167,7 +205,7 @@ export function migrateLibrary(legacy: Library, catalog: CatalogSeries[], curren
 		result.series[canonical.id] = existing && existing.followedAt < entry.followedAt ? existing : entry;
 		delete result.series[id];
 	}
-	return rehomeOrphans(result, catalog, books);
+	return repairSplitFollows(rehomeOrphans(result, catalog, books), catalog);
 }
 
 /** Progress recorded against any edition of a work counts for the work. The most recent entry

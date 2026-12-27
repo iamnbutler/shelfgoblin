@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collapsePlaceholderDuplicates, defaultFilters, passesFilters, type CatalogBook, type ContentSignal } from './catalog.js';
-import { editionRelease, groupSeries, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
+import { editionRelease, groupSeries, legacyWorkId, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
 import { eligibleSeriesEntries, seriesEntry } from './recommendations.js';
 import { assessAudioCoverage, type AudioCoverage, type CoverageEdition } from './audio-coverage.js';
 import {
@@ -1037,6 +1037,41 @@ describe('library continuity across catalog changes', () => {
 		expect(parseSeriesLibrary(JSON.parse(JSON.stringify(imported)))).toEqual(imported);
 		expect(setWorkStatus(imported,series,work,'').books).toEqual({});
 		expect(parseLibrary({['X'.repeat(129)]:saved.books[prior],['work-legacy-'+'a'.repeat(250)+'-1-a']:saved.books[prior]})).toEqual({});
+	});
+	it('migrates a split follow only on the former work key and matching saved hint', () => {
+		const old = only(groupSeries([makeBook({ id: 'ONE', seriesKey: 'older', title: 'First', seriesNumber: 1 })]));
+		const key = legacyWorkId(old.id, 1, 'First');
+		const original = { ...old.works[0], id: key, title: 'First', number: 1 };
+		const owner = { ...old, id: 'owner', aliases: [old.id], works: [
+			{ ...original, id: 'now', editionIds: [key, 'ONE'] }
+		] };
+		const exact = { ...old, works: [
+			{ ...original, id: 'other', bookId: 'TWO', number: 2, editionIds: ['TWO'] }
+		] };
+		const before = setWorkRating(emptyLibrary(), old, original, 4, NOW);
+		for (const list of [[owner, exact], [exact, owner]]) {
+			const migrate = (saved: SeriesLibrary) => parseLibraryExport(libraryExport(saved, NOW), list)!;
+			const result = migrate(before);
+			expect(result.series).toEqual({ owner: { followedAt: NOW } });
+			expect(workEntry(result, owner.works[0])).toMatchObject({ rating: 4, work: { series: 'owner', number: 1 } });
+			expect(workEntry(result, exact.works[0])).toBeUndefined();
+			expect(before.books[key].work?.series).toBe(old.id);
+			expect(migrate(result)).toEqual(result);
+			const both = migrate(setWorkStatus(before, exact, exact.works[0], 'read', NOW));
+			expect(Object.keys(both.series).sort()).toEqual([old.id, owner.id].sort());
+			const unfollowed = followSeries(both, owner.id, false, NOW);
+			expect(migrate(unfollowed)).toEqual(unfollowed);
+			const refollow = followSeries(followSeries(before, old.id, false), old.id, true, '2026-10-20T00:00:00Z');
+			expect(migrate(refollow)).toEqual(refollow);
+			for (const hint of [undefined, { series: old.id, number: 2 }, { series: 'different', number: 1 }]) {
+				const saved = { ...before, books: { [key]: { ...before.books[key], work: hint } } };
+				expect(migrate(saved).series).toEqual(before.series);
+			}
+			const ambiguous = { ...owner, id: 'second-owner', works: [] };
+			expect(migrateLibrary({}, [...list, ambiguous], before)).toEqual(before);
+			const actual = setWorkRating(emptyLibrary(), exact, exact.works[0], 5, NOW);
+			expect(migrate(actual)).toEqual(actual);
+		}
 	});
 	it('honors a canonical series over aliases regardless of order and rejects ambiguous volumes', () => {
 		const real=only(groupSeries([makeBook({seriesKey:'dinosaurdungeon--alexraizman', id:'ONE'})]));
