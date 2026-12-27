@@ -3,7 +3,8 @@ const stages = /** @type {const} */ ([
   ['discovery', 'Publisher indexes', 2], ['sources', 'Publisher and author pages', 25],
   ['audio', 'Recording checks', 25], ['extract', 'Description extraction', 10],
   ['assess', 'Metadata assessment', 10], ['cover', 'Cover checks', 6],
-  ['readerAcquire', 'Review samples', 3], ['readerEnrich', 'Reader analysis', 6]
+  ['readerAcquire', 'Review samples', 3], ['readerEnrich', 'Reader analysis', 6],
+  ['maintenance', 'Additional recording checks', 150]
 ]);
 const signals = new Map([
   ['authentication', 'Authentication failed'], ['configuration', 'Configuration missing or unavailable'],
@@ -43,6 +44,8 @@ export function stageSummary(tail, expectReplay = false) {
   let degraded = false;
   for (const [key, label, limit] of stages) {
     const stage = result.stages?.[key];
+    // Earlier verified producer versions had no scheduled maintenance stage.
+    if (key === 'maintenance' && stage === undefined) continue;
     if (!stage) throw invalid();
     const { attempted, completed, errors, review, stopped } = stage;
     if (expectReplay && (attempted !== 0 || stopped !== undefined)) throw invalid();
@@ -50,12 +53,14 @@ export function stageSummary(tail, expectReplay = false) {
     if (![attempted, completed, errors, review].every(n => Number.isSafeInteger(n) && n >= 0 && n <= limit)
       || completed + errors > attempted || (key === 'discovery' ? completed + errors + review > attempted : review > errors)
       || (stopped !== undefined && !signals.has(stopped)) || (paid && result.noEnrich && attempted > 0)) throw invalid();
+    if (key === 'maintenance' && completed + errors !== attempted) throw invalid();
     const outage = attempted > 0 && !completed && errors > review;
-    const status = signals.get(stopped) ?? (outage ? 'No successful attempts' : paid && result.noEnrich ? 'Disabled'
+    const heldBatch = attempted >= 5 && !completed && review === attempted;
+    const status = signals.get(stopped) ?? (heldBatch ? 'All attempts held for review' : outage ? 'No successful attempts' : paid && result.noEnrich ? 'Disabled'
       : !attempted ? 'No attempts' : review || errors ? 'Partial' : 'OK');
     lines.push(`| ${label} | ${attempted} | ${completed} | ${errors} | ${review} | ${status} |`);
-    if (stopped || outage) warnings.push(`${label} — ${status}`);
-    if (['authentication', 'configuration', 'interrupted'].includes(stopped)
+    if (stopped || outage || heldBatch) warnings.push(`${label} — ${status}`);
+    if (heldBatch || ['authentication', 'configuration', 'interrupted'].includes(stopped)
       || (paid && (stopped === 'rate-limit' || outage)) || ((key === 'audio' || key === 'sources') && outage)) degraded = true;
   }
   if (degraded) lines.push('', 'A required stage needs attention. Validated data may still be deployed safely.');

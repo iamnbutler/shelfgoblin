@@ -122,7 +122,14 @@ retrying paid work. Publication also requires consistent generation timestamps,
 catalog totals, recording and library keys, and matching year, series, review
 and health projections.
 
-The run summary reports bounded stage counts and fixed stop reasons. A blocked
+After primary work, a scheduled run may recheck overdue recordings already
+in the catalog. These optional checks require a healthy source and spare time.
+They start at eight checks a day and stop at 150, within the existing work
+deadline. They do not increase any paid budget. Only an accepted recording
+check advances its freshness. Manual refresh and recovery skip this stage.
+
+The run summary reports bounded stage counts and fixed stop reasons.
+A full batch of at least five review holds triggers an alert after deployment. A blocked
 source preserves the last accepted data. When a provider cannot authenticate,
 the worker stops paid processing and can still checkpoint and publish validated
 changes. The final stage check fails the run after deployment in this case.

@@ -37,6 +37,21 @@ describe('safe processing summaries',()=>{
     result.stages.audio.attempted=1;
     expect(()=>stageSummary(JSON.stringify({...result,replay:true}),true)).toThrow(/stage report/);
   });
+  it('reports optional upkeep with bounded numerics, including on paid-disabled schedules',()=>{
+    const normal=JSON.parse(receipt({},true).split('\n').at(-1)!);
+    const input=(attempted:number,completed=attempted)=>JSON.stringify({...normal,stages:{...normal.stages,
+      maintenance:{attempted,completed,errors:0,review:0,detail:'PRIVATE'}}});
+    expect(stageSummary(input(150)).markdown).toContain('Additional recording checks | 150 | 150');
+    expect(stageSummary(input(8)).markdown).not.toContain('PRIVATE');
+    expect(()=>stageSummary(input(151))).toThrow(/stage report/);
+    expect(()=>stageSummary(input(8,5))).toThrow(/stage report/);
+  });
+  it('escalates a complete batch of review holds but tolerates a single ambiguous record',()=>{
+    expect(stageSummary(receipt({attempted:1,completed:0,errors:1,review:1})).degraded).toBe(false);
+    const summary=stageSummary(receipt({attempted:10,completed:0,errors:10,review:10}));
+    expect(summary.degraded).toBe(true);
+    expect(summary.warnings).toContain('Description extraction — All attempts held for review');
+  });
   it('prints only a fixed stage message on a failed checkout, checkpoint or export',()=>{
     expect(failureNotice('PRIVATE\n{"ok":false,"phase":"export","text":"PRIVATE"}')).toMatch(/Export/);
     for(const input of ['PRIVATE','{"ok":false,"phase":"PRIVATE"}','{"ok":true,"phase":"PRIVATE"}'])
