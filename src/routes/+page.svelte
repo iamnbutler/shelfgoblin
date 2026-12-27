@@ -39,7 +39,7 @@
 	let view: View = $state('index');
 	let query = $state(''), genre = $state('all');
 	let bookLayout: 'grid' | 'list' = $state('grid');
-	let sort = $state('popular'), includeUnclassified = $state(false), visibleCount = $state(24);
+	let sort = $state('popular'), includeUnclassified = $state(false), includeUnscreened = $state(false), visibleCount = $state(24);
 	let filters: ReaderFilters = $state({ ...defaultFilters });
 	let library = $state<SeriesLibrary>(emptyLibrary()), storageWarning = $state('');
 	let account = $state<AccountState>({ user: null, status: 'Checking sign-in…', ready: false, needsLogin: false, canImport: false, consent: noConsent() });
@@ -91,7 +91,10 @@
 	/** Discovery eligibility resolves volume 1 BEFORE applying preferences, so a later unflagged
 	 * volume can never pull a series with a blocked first book into the grid. Each entry carries
 	 * the exact book that passed, and that is the book rendered. */
-	const entries = $derived(eligibleSeriesEntries(allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, seriesContent }));
+	const searching = $derived.by(() => (view === 'index' && !!query.trim()) || (view === 'similar' && !!seedQuery.trim()));
+	const entries = $derived(eligibleSeriesEntries(allSeries, bookIndex, {
+		filters: effectiveFilters, includeUnclassified, surface: includeUnscreened || searching ? 'catalog' : 'feed', seriesContent
+	}));
 	const entryBySeries = $derived(new Map(entries.map((e) => [e.series.id, e])));
 	const browsable = $derived(entries.map((e) => e.series));
 	const seriesById = $derived(new Map(allSeries.map((s) => [s.id, s])));
@@ -148,7 +151,7 @@
 	const seed = $derived(books.find((b) => b.id === seedId) ?? (defaultSeedSeries ? coverOf(defaultSeedSeries) : null) ?? entries[0]?.book ?? null);
 	const similarLimit = 12;
 	/** Ranked over canonical starting works, each keeping the eligible edition it was scored on. */
-	const similarSeries = $derived(seed ? recommendSeries(seed, allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, seriesContent, weights, limit: similarLimit }) : []);
+	const similarSeries = $derived(seed ? recommendSeries(seed, allSeries, bookIndex, { filters: effectiveFilters, includeUnclassified, surface: includeUnscreened ? 'catalog' : 'feed', seriesContent, weights, limit: similarLimit }) : []);
 
 	const releaseBooks = $derived(searchBooks(calendarBooks, query).filter((b) => {
 		if (followedOnly) { const parent = seriesOf(b); if (!parent || !isFollowing(library, parent.id)) return false; }
@@ -298,7 +301,7 @@
 	function forgetBirthDate() {
 		void runConsent(noConsent(), () => { editingBirthDate = false; birthInput = ''; announce('Date of birth removed'); });
 	}
-	function resetFilters() { filters = { ...defaultFilters }; genre = 'all'; includeUnclassified = false; visibleCount = 24; persist(storageKeys.filters, filters); }
+	function resetFilters() { filters = { ...defaultFilters }; genre = 'all'; includeUnclassified = false; includeUnscreened = false; visibleCount = 24; persist(storageKeys.filters, filters); }
 	function showMore(total: number) { visibleCount = Math.min(visibleCount + 24, total); }
 	/** The empty state's own action: resetFilters never touched the query, so offering only
 	 * "Reset filters" after a fruitless search did nothing visible. */
@@ -573,7 +576,7 @@
 	</Popover>
 {/snippet}
 {#snippet filterButton()}
-	{@const count = (view === 'library' ? 0 : activePreferenceCount + Number(includeUnclassified)) + Number((view === 'index' || view === 'library') && genre !== 'all')}
+	{@const count = (view === 'library' ? 0 : activePreferenceCount + Number(includeUnclassified) + Number((view === 'index' || view === 'similar') && includeUnscreened)) + Number((view === 'index' || view === 'library') && genre !== 'all')}
 	<Popover label="Filters" title={`Filters · ${count} active`} width={320} active={(view === 'index' || view === 'library') && genre !== 'all'}>
 		{#snippet trigger()}<Icon name="filter" size={18}/>{#if count}<span class="control-count">{count}</span>{/if}{/snippet}
 		{#snippet children(close)}
@@ -583,9 +586,12 @@
 				<div class="preference-grid">
 					{#each filterOptions as option (option.key)}<label class="checkbox-label"><input type="checkbox" checked={effectiveFilters[option.key]} onchange={(e) => setFilter(option.key, e.currentTarget.checked)}/>Hide {option.label.toLowerCase()}</label>{/each}
 					<label class="checkbox-label"><input type="checkbox" checked={effectiveFilters.hideUnknown} onchange={(e) => setFilter('hideUnknown', e.currentTarget.checked)}/>Also hide books we’re unsure about</label>
+					{#if view === 'index' || view === 'similar'}
+						<label class="checkbox-label"><input type="checkbox" bind:checked={includeUnscreened} onchange={() => (visibleCount = 24)}/>Include unscreened series</label>
+					{/if}
 					<label class="checkbox-label"><input type="checkbox" bind:checked={includeUnclassified} onchange={() => (visibleCount = 24)}/>Include books without a genre</label>
 				</div>
-				<div class="preference-foot"><span>Your library and reading progress stay complete.</span><button class="subtle-button" onclick={resetFilters}>Reset</button></div>
+				<div class="preference-foot"><span>{view === 'index' ? 'Search includes unscreened series. Your content filters still apply.' : 'Your library and reading progress stay complete.'}</span><button class="subtle-button" onclick={resetFilters}>Reset</button></div>
 			{:else}<div class="preference-foot"><button class="subtle-button" onclick={() => { genre = 'all'; visibleCount = 24; }}>Reset</button></div>{/if}
 		{/snippet}
 	</Popover>

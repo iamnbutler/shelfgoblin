@@ -29,6 +29,21 @@ with edition aliases preserving older saved IDs. Future releases and unresolved
 audio dates are not silently marked read. GitHub sign-in synchronizes a library
 across devices; browsing and a guest library also work without an account.
 
+### Browsing and search
+
+The default grid and Similar promote series with a verified opening and
+catalog curation or reviewed features. Other openings need matching cover
+evidence and a positive genre and listing assessment, or a current cover
+check and an explicit genre label on a substantial listing. A historical
+cover check cannot establish the absence of adult content. Strong listing
+warnings keep a book out of the default grid. Popularity only orders the
+eligible results.
+
+Search includes the wider catalog. **Filters → Include unscreened series**
+also opens it for browsing during this visit. Both paths still respect
+content preferences, including age restrictions, and require a valid
+starting volume. Library membership and progress use the complete series.
+
 ## App and catalog ownership
 
 | Repository | Owns |

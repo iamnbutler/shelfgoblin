@@ -304,3 +304,74 @@ describe('legacy listings with missing or incorrect edition identity', () => {
 		expect(seriesEntry(series([first]), index(first))?.book).toBe(first);
 	});
 });
+
+describe('default discovery and the broader catalog', () => {
+	const feedEntry = (s: CatalogSeries, books: Map<string, CatalogBook>) => seriesEntry(s, books, { surface:'feed' });
+	const entry = (b: CatalogBook) => series([b], { curated: false, works: [work(b, { verified: false })] });
+	const checked = (b: CatalogBook, current = true): CatalogBook => ({
+		...b, coverAssessment: {
+			coverUrl: b.coverUrl!, evaluatedAt: '2026-12-27', imageHash: 'abc', rubricVersion: '1', model: 'test',
+			level: 'none', current, confidence: 0.9, observations: [],
+			signal: { verdict: 'absent', confidence: 0.9, source: 'vision', note: '' }
+		}
+	});
+	const assessed = (b: CatalogBook, confidence = 0.95): CatalogBook => {
+		const quality = { verdict: 'absent', confidence: 0.9, source: 'jev', note: '' } as const;
+		return { ...b, content: { ...b.content, quality }, assessment: {
+			model: 'test', evaluatedAt: '2026-12-27', inputHash: 'test', genre: { value: 'progression', confidence },
+			taste: {}, explicit: unknown(), harem: unknown(), quality
+		} };
+	};
+	it('requires more than tags and popularity before promoting unchecked listings at any depth', () => {
+		const list = Array.from({ length: 360 }, (_, i) => book({
+			id: 'B' + i, title: 'A LitRPG Adventure', seriesKey: 's' + i, ratingCount: 10000, rating: 5
+		}));
+		const all = list.map(entry), books = index(...list);
+		expect(eligibleSeriesEntries(all, books, {surface:'feed'})).toHaveLength(0);
+		expect(recommendSeries(seed(), all, books)).toHaveLength(0);
+		expect(eligibleSeriesEntries(all, books, { surface: 'catalog' })).toHaveLength(list.length);
+		expect(list[359].content.harem.verdict).toBe('unknown');
+	});
+	it('honors the same content and genre restrictions for search and wider browsing', () => {
+		for (const field of ['harem', 'explicit', 'sexualized', 'aiNarration', 'aiWriting'] as const) {
+			const b = flagged(book(), field);
+			expect(seriesEntry(entry(b), index(b), { surface: 'catalog' })).toBeNull();
+		}
+		const b = book({scope:'review'});
+		expect(seriesEntry(entry(b), index(b), {surface:'catalog'})).toBeNull();
+		expect(seriesEntry(entry(b), index(b), {surface:'catalog',includeUnclassified:true})?.book).toBe(b);
+	});
+	it('admits a verified opening on its own merits and never via a tagged sequel', () => {
+		const b = book(), later = checked(book({ id:'SECOND', seriesNumber:2, subtitle:'A LitRPG Adventure' }));
+		expect(feedEntry(series([b]), index(b))?.book).toBe(b);
+		const mixed = series([b, later], { works:[work(b, {verified:false}), work(later)] });
+		expect(feedEntry(mixed, index(b,later))).toBeNull();
+	});
+	it('uses an assessment of the actual opening cover alongside independent genre evidence', () => {
+		const b = checked(assessed(book()));
+		expect(feedEntry(entry(b),index(b))?.book).toBe(b);
+		for (const held of [assessed(book()),checked(book()),checked(assessed(book(),0.7)),
+			{...b,coverUrl:'https://example.com/replacement.jpg'},flagged(b,'quality')]) {
+			expect(feedEntry(entry(held),index(held))).toBeNull();
+		}
+	});
+	it('requires a current exact cover for a title-only genre declaration and never clears a warning', () => {
+		const b = book({subtitle:'A LitRPG adventure',description:'A traveler heads into the mountains to recover a lost relic and finds the last survivors of a legendary guild.'});
+		const ok = checked(b);
+		expect(feedEntry(entry(ok), index(ok))?.book).toBe(ok);
+		for (const held of [checked(b,false),checked(book({title:'Marketcrafters',subgenres:['crafting']})),
+			flagged(ok,'harem'),flagged(ok,'sexualized')]) {
+			expect(feedEntry(entry(held),index(held))).toBeNull();
+		}
+	});
+	it('keeps low-confidence warnings out of recommendations without mislabelling the work', () => {
+		const b = flagged(book(),'harem');
+		b.content.harem.confidence = 0.64;
+		const s = series([b]), books = index(b);
+		expect(passesFilters(b,defaultFilters)).toBe(true);
+		expect(feedEntry(s,books)).toBeNull();
+		expect(seriesEntry(s,books,{surface:'catalog'})?.book).toBe(b);
+		expect(seriesEntry(s,books,{surface:'feed',filters:{...defaultFilters,hideHarem:false}})?.book).toBe(b);
+		expect(b.content.harem.confidence).toBe(0.64);
+	});
+});

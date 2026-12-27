@@ -1,3 +1,4 @@
+import { fitsFeed } from './feed.js';
 import {
 	bookPopularity, collapsePlaceholderDuplicates, defaultFilters, recommend,
 	type CatalogBook, type ReaderFilters, type Recommendation, type TasteWeights
@@ -16,6 +17,8 @@ export interface SeriesEntry {
 export interface SeriesEntryOptions {
 	filters?: ReaderFilters;
 	includeUnclassified?: boolean;
+	/** The feed needs positive evidence in addition to normal catalog eligibility. */
+	surface?: 'catalog' | 'feed';
 	seriesContent?: SeriesContentIndex;
 }
 export interface SeriesRecommendation extends SeriesEntry {
@@ -50,8 +53,10 @@ export function seriesEntry(series: CatalogSeries, books: ReadonlyMap<string, Ca
 		});
 	// A thin backfill alias must not bypass a flag on its substantive counterpart.
 	const context = options.seriesContent ?? buildSeriesContentIndex([series], books);
+	const filters = options.filters ?? defaultFilters;
 	const eligible = collapsePlaceholderDuplicates(editions).filter(book =>
-		(options.includeUnclassified || book.scope === 'indexed') && passesDiscoveryFilters(book, options.filters ?? defaultFilters, context));
+		(options.includeUnclassified || book.scope === 'indexed') && passesDiscoveryFilters(book, filters, context) &&
+		(options.surface !== 'feed' || fitsFeed(series, work, book, filters)));
 	const book = eligible.find(book => book.id === work.bookId) ?? eligible.sort((a, b) =>
 		bookPopularity(b) - bookPopularity(a) || Number(!a.coverUrl) - Number(!b.coverUrl) || a.id.localeCompare(b.id))[0];
 	return book ? { series, work, book } : null;
@@ -72,7 +77,7 @@ export function eligibleSeriesEntries(series: readonly CatalogSeries[], books: R
 /** Reuse the existing scoring, but rank canonical starting works and retain their
  * eligible representative instead of remapping a filtered book to an unfiltered cover. */
 export function recommendSeries(seed: CatalogBook, series: readonly CatalogSeries[], books: ReadonlyMap<string, CatalogBook>, options: SeriesRecommendationOptions = {}): SeriesRecommendation[] {
-	const entries = eligibleSeriesEntries(series, books, options);
+	const entries = eligibleSeriesEntries(series, books, { ...options, surface: options.surface ?? 'feed' });
 	const bySeries = new Map(entries.map(entry => [entry.series.id, entry]));
 	const index = workIndex([...series], [seed]);
 	const seedSeriesId = index.get(seed.id)?.series.id ?? (seed.workId ? index.get(seed.workId)?.series.id : undefined) ?? seed.seriesKey;
