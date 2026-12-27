@@ -241,9 +241,16 @@
 			<div class="result-bar" bind:this={resultBar} tabindex="-1">
 				<strong role="status">{count ? `${start + 1}–${Math.min(start + pageSize, count)} of ` : ''}{count.toLocaleString('en')} {listings ? (count === 1 ? 'listing' : 'listings') : 'series'}{#if count < total}<span> ({total.toLocaleString('en')} total)</span>{/if}</strong>
 				{#if listings && catalog}
-					<span>Median source check {formatDate(catalog.sourceSnapshotAt)} · {catalog.rows.filter(row => row.tags.old || row.tags.unseen).length.toLocaleString('en')} due for a check</span>
+					<span class="summary">
+						<span>Median source check {formatDate(catalog.sourceSnapshotAt)}</span>
+						<span>{catalog.rows.filter(row => row.tags.old || row.tags.unseen).length.toLocaleString('en')} due for a check</span>
+					</span>
 				{:else if report}
-					<span>{report.totals.confirmedAudioWorks} of {report.totals.works} works with verified audio · Mean completeness {Math.round(report.totals.meanCompleteness)}% · Evidence {Math.round(report.totals.meanEvidenceQuality)}%</span>
+					<span class="summary">
+						<span>{report.totals.confirmedAudioWorks} of {report.totals.works} works with verified audio</span>
+						<span>Mean completeness {Math.round(report.totals.meanCompleteness)}%</span>
+						<span>Mean evidence {Math.round(report.totals.meanEvidenceQuality)}%</span>
+					</span>
 				{/if}
 				{@render pagination('above')}
 			</div>

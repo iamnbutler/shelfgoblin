@@ -39,7 +39,7 @@
 .inspector summary { cursor: pointer; padding: 7px 0; }
 .inspector svg { flex: none; }
 .inspector :is(button, select):hover:not([aria-disabled="true"]) { background: var(--raised); border-color: var(--accent); }
-.inspector button[aria-disabled="true"] { color: var(--secondary); cursor: default; border-style: dashed; }
+.inspector button[aria-disabled="true"] { color: var(--secondary); cursor: default; background: transparent; border-color: transparent; }
 .inspector .skip-link { transform: translateY(-120%); top: 4px; background: var(--ground); color: var(--accent); z-index: 5; }
 .inspector .skip-link:focus { transform: none; }
 .inspector .good { color: var(--good); }
@@ -86,6 +86,7 @@
 .inspector .find input[type="search"] { padding: 4px 0; border: 0; color: var(--ink); background: transparent; width: 100%; outline: none; }
 .inspector .find input::placeholder { color: var(--secondary); opacity: 1; }
 .inspector .result-bar { color: var(--secondary); margin-bottom: 6px; font-size: .857rem; min-height: 32px; }
+.inspector .result-bar .summary { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .inspector .result-bar strong { color: var(--ink); font-weight: 550; }
 .inspector .result-bar strong span { margin-inline-start: 4px; color: var(--secondary); font-weight: 400; }
 .inspector .result-bar nav { margin-left: auto; gap: 10px; }

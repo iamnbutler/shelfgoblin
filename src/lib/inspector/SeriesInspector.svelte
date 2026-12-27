@@ -12,6 +12,8 @@
 	let openWork = $state<string | null>(null);
 	const visibleWorks = $derived(works.filter(work => !gapsOnly || work.checks.some(check => check.status !== 'present')));
 	const missingWorks = $derived(works.filter(work => work.checks.some(check => check.status === 'missing')).length);
+	const formats: Record<string, string> = { audiobook: 'Audiobook', ebook: 'Ebook', print: 'Print' };
+	const audioOnly = $derived(works.every(work => work.formats.length === 1 && work.formats[0] === 'audiobook'));
 	const bibliography = $derived(series.bibliography);
 </script>
 
@@ -50,12 +52,18 @@
 	</section>
 	<section>
 		<h3>Audio bibliography <CheckStatus status={bibliography.status} /></h3>
-		<p>{bibliography.explanation}</p>
-		<dl class="facts">
-			<dt>Volumes</dt><dd>{bibliography.expectedNumbers.join(', ') || 'No reviewed list'}</dd>
-			<dt>Reviewed</dt><dd>{formatDate(bibliography.reviewedAt)}</dd>
-			<dt>Valid through</dt><dd>{formatDate(bibliography.validUntil, true)}</dd>
-		</dl>
+		{#if bibliography.status === 'unknown' && !bibliography.expectedNumbers.length}
+			<p>The catalog needs a reviewed list of the expected audio volumes.</p>
+		{:else}
+			<p>{bibliography.explanation}</p>
+		{/if}
+		{#if bibliography.expectedNumbers.length || bibliography.reviewedAt || bibliography.validUntil}
+			<dl class="facts">
+				{#if bibliography.expectedNumbers.length}<dt>Volumes</dt><dd>{bibliography.expectedNumbers.join(', ')}</dd>{/if}
+				{#if bibliography.reviewedAt}<dt>Reviewed</dt><dd>{formatDate(bibliography.reviewedAt)}</dd>{/if}
+				{#if bibliography.validUntil}<dt>Valid through</dt><dd>{formatDate(bibliography.validUntil, true)}</dd>{/if}
+			</dl>
+		{/if}
 		{#each bibliography.sourceUrls as source, i (source)}
 			{@const url = safeSourceUrl(source)}
 			{#if url}
@@ -71,7 +79,7 @@
 </details>
 
 <div class="detail-heading">
-	<h3>Books <span role="status">{visibleWorks.length} of {works.length}</span></h3>
+	<h3>{audioOnly && works.length ? 'Audiobooks' : 'Books'} <span role="status">{gapsOnly ? `${visibleWorks.length} of ${works.length}` : works.length}</span></h3>
 	<label><input type="checkbox" bind:checked={gapsOnly} /> Gaps and review only</label>
 </div>
 <table class="records">
@@ -91,7 +99,7 @@
 					<button class="record" aria-expanded={expanded} aria-controls={id} onclick={() => openWork = expanded ? null : work.id}>
 						<Icon name={expanded ? 'down' : 'chevron'} size={15} />
 						<span><strong>{work.number == null ? '' : `#${work.number} · `}{work.title}</strong>
-							<small>{work.formats.join(' · ') || 'Format unknown'}</small>
+							{#if !audioOnly}<small>{work.formats.map(format => formats[format] ?? format).join(' · ') || 'Format unknown'}</small>{/if}
 						</span>
 					</button>
 				</th>

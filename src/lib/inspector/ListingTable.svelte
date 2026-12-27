@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { genreLabels } from '../catalog';
+	import { genreLabels, type CatalogBook } from '../catalog';
 	import { resolve } from '$app/paths';
 	import Icon from '../components/Icon.svelte';
 	import { formatDate, safeSourceUrl, sourceHost } from './health-view';
@@ -7,6 +7,13 @@
 
 	let { rows }: { rows: ListingRow[] } = $props();
 	let openId = $state<string | null>(null);
+	function sourceChecks(sources: CatalogBook['sources']) {
+		const entries = sources.map(source => {
+			const name = source.name.toLowerCase() === 'audible' ? 'Audible' : source.name;
+			return `${name} · ${formatDate(source.fetchedAt, true)}`;
+		});
+		return [...new Set(entries)];
+	}
 	function duration(minutes: number | null) {
 		return minutes ? `${Math.floor(minutes / 60)}h ${minutes % 60}m` : 'Runtime unknown';
 	}
@@ -57,14 +64,17 @@
 				<td colspan="7">
 					{#if expanded}
 						<div class="detail-heading">
-							<h2>{book.title}{book.subtitle ? ` · ${book.subtitle}` : ''}</h2>
+							<h2>{book.subtitle || 'Listing evidence'}</h2>
+							{#if row.work}
+								<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(row.work.id)}`)}>Work listings <Icon name="arrow" size={14} /></a>
+							{/if}
 							{#if row.series?.curated}
 								<a href={resolve(`/inspector/?series=${encodeURIComponent(row.series.id)}`)}>Series checks <Icon name="arrow" size={14} /></a>
 							{/if}
 							{#if url}<a href={url} target="_blank" rel="external noreferrer">{sourceHost(url)} <Icon name="external" size={13} /><span class="visually-hidden"> (opens in a new tab)</span></a>{/if}
 						</div>
 						<dl class="facts">
-							{#if row.work}<dt>Work ID</dt><dd><a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(row.work.id)}`)}>{row.work.id} · Work listings</a></dd>{/if}
+							{#if row.work}<dt>Work ID</dt><dd><code>{row.work.id}</code></dd>{/if}
 							{#if row.audio}
 								<dt>Work status</dt><dd>{row.audio.workState}</dd>
 								{#if row.audio.observed}<dt>Date observed</dt><dd>{formatDate(row.audio.observed, true)}</dd>{/if}
@@ -72,7 +82,10 @@
 							{/if}
 							{#if book.subgenres.length}<dt>Genres</dt><dd>{book.subgenres.map(genre => genreLabels[genre] ?? genre).join(', ')}</dd>{/if}
 							<dt>Cover</dt><dd>{book.coverUrl ? 'Listed' : 'Missing'}</dd>
-							<dt>Source checks</dt><dd>{Array.from(new Set(book.sources.map(s => `${s.name} · ${formatDate(s.fetchedAt, true)}`))).join(' / ') || 'None'}</dd>
+							<dt>Source checks</dt>
+							<dd>
+								{#each sourceChecks(book.sources) as entry}<p>{entry}</p>{:else}None{/each}
+							</dd>
 							{#if book.issues.length}<dt>Review notes</dt><dd>{book.issues.join(' · ')}</dd>{/if}
 							<dt>Description</dt><dd>{#if book.descriptionSource}{book.descriptionSource.name} · {formatDate(book.descriptionSource.checkedAt)}{/if}
 								<p>{book.description || 'Missing'}</p>
