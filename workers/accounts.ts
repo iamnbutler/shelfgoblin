@@ -1,3 +1,4 @@
+import { catalogAsset } from './catalog-assets';
 import { emptyLibrary, parseSeriesLibrary } from '../src/lib/library';
 import { noConsent, parseAdultConsent, type AdultConsent } from '../src/lib/adult';
 
@@ -177,7 +178,7 @@ export async function handle(request: Request, env: Env, fetcher: typeof fetch =
   if (request.method === 'GET' && route === 'auth/login') return login(request, env, site);
   if (request.method === 'GET' && route === 'auth/callback') return callback(request, env, fetcher);
   if (!['api/session', 'api/library', 'api/adult', 'auth/logout'].includes(route)) {
-    if (!route.startsWith('api/') && !route.startsWith('auth/') && env.ASSETS) return env.ASSETS.fetch(request);
+    if (!route.startsWith('api/') && !route.startsWith('auth/') && env.ASSETS) return catalogAsset(request, site, env.ASSETS);
     return json({ error: 'Not found.' }, 404);
   }
   if (request.method !== 'GET' && request.method !== 'POST' && request.method !== 'PUT') return json({ error: 'Method not allowed.' }, 405);

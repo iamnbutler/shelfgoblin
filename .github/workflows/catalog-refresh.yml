@@ -275,7 +275,7 @@ jobs:
           npm run check
           npm run check:worker
           npm test
-          npm run build
+          npm run build:cloudflare
           npx wrangler deploy --dry-run --env=""
         env:
           BASE_PATH: ''

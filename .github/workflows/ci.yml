@@ -30,7 +30,7 @@ jobs:
         run: npm test
 
       - name: Build canonical Cloudflare site
-        run: npm run build
+        run: npm run build:cloudflare
         env:
           BASE_PATH: ''
 

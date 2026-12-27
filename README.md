@@ -177,6 +177,21 @@ assuming whether the request reached it.
 The legacy GitHub Pages workflow remains manual. Account D1 migrations must
 still be reviewed and applied separately before deploying code that needs them.
 
+## Large public snapshots
+
+`npm run build:cloudflare` builds the canonical site and checks the published JSON
+against [Cloudflare's per-asset limit](https://developers.cloudflare.com/workers/platform/limits/).
+Files up to 24 MiB use ordinary static delivery. For a larger file, the build
+verifies it against `static/data`, writes parts up to 24 MiB each and checks
+their combined digest before removing the oversized deployment copy. A maximum
+of five parts keeps every request within one set of concurrent fetches.
+
+The [Worker](workers/catalog-assets.ts) serves the same JSON URL from the
+[same deployment's assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/).
+A missing part fails the request before streaming. The catalog snapshot in Git,
+local `npm run build` and historical Pages builds keep the original single files.
+The producer's public file list and reader data contract are unchanged.
+
 ## Accounts and deployment
 
 Cloudflare serves `https://shelfgobl.in/`. The account Worker exchanges GitHub
