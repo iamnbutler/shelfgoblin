@@ -74,6 +74,33 @@ describe('safe processing summaries',()=>{
 });
 
 describe('checkpoint diagnostics', () => {
+  it('reports per-run provider deferral separately from durable holds, using only known labels', () => {
+    const result = JSON.parse(receipt({ attempted: 2, errors: 2, review: 2 }).split('\n').at(-1)!);
+    result.stages.cover.attempted = 2;
+    const summary = (deferredProviders: unknown, noEnrich = false) => stageSummary(JSON.stringify({
+      ...result, noEnrich, pendingPurchases: 2, deferredProviders, error: 'PRIVATE'
+    }));
+    const notice = (deferredProviders: unknown) => failureNotice(JSON.stringify({
+      ok: false, phase: 'export', pendingPurchases: 2, deferredProviders, detail: 'PRIVATE'
+    }));
+    for (const [value, label] of [['openai','OpenAI'],['jev','Jev'],['both','OpenAI and Jev']]) {
+      const out = summary(value);
+      expect(out.warnings).toHaveLength(2);
+      expect(out.markdown).toContain('| Cover checks | 2 | 0 | 0 | 0 | Deferred |');
+      expect(out.degraded).toBe(false);
+      for (const text of [out.markdown, notice(value)]) {
+        expect(text).toContain(label + ' calls paused for this run');
+        expect(text).toContain('2 paid requests pending private reconciliation');
+        expect(text).not.toContain('PRIVATE');
+      }
+    }
+    for (const value of [null, 1, true, 'other', 'openai\n::error::PRIVATE', {}, ['openai']]) {
+      expect(() => summary(value)).toThrow(/stage report/);
+      expect(notice(value)).toBe(notice(undefined));
+    }
+    const free = JSON.parse(receipt({}, true).split('\n').at(-1)!);
+    expect(() => stageSummary(JSON.stringify({ ...free, deferredProviders: 'both' }))).toThrow(/stage report/);
+  });
   it('reports only bounded purchase counts on saved failures, free days and otherwise healthy runs', () => {
     const normal = JSON.parse(receipt().split('\n').at(-1)!);
     const summary = (pendingPurchases: unknown, noEnrich = false) => stageSummary(JSON.stringify({

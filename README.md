@@ -145,7 +145,11 @@ unresolved attempts that could have incurred charges. If it finds one or
 cannot confirm review status, the run warns that paid enrichment is held.
 Free source work, checkpointing and publication can still proceed under the
 usual checks. Review each affected attempt in the private producer before
-resuming payments. To test a new save without paying for inference, dispatch
+resuming payments. Mark a checkpoint reconciled only with proof that no
+purchase can repeat or after restoring and verifying the missing receipts
+in the checkpoint the next run will use. A lost upload can leave an older
+backup with no record of a charge. Keep the hold if uncertain.
+To test a new save without paying for inference, dispatch
 `task=refresh` with `no_enrich=true` during the normal run window.
 
 A verified checkpoint can also contain individual provider requests whose
@@ -153,6 +157,13 @@ outcome is unknown. The summary reports their count, capped at `100+`.
 Automatic retries for those requests stay blocked across refreshes while
 unrelated work can proceed. Reconcile each one in the private producer.
 This is independent of the hold for an unconfirmed checkpoint.
+
+After two new uncertain outcomes for one provider in a scheduled run,
+the summary names that provider and new calls to it pause for the rest
+of the run. Other providers can continue. The next healthy run can pick
+up unsent work automatically, including a cover with a saved vision result.
+The pause resets each run. Individual requests awaiting review stay blocked.
+Explicit rate limits keep their existing retry and backoff rules.
 
 A scheduled run may check up to three registered first books for text editions.
 The summary counts completed lookups, including searches without a match.

@@ -34,6 +34,13 @@ const paidHolds = new Map([
   ['unconfirmed', 'Paid enrichment held pending review of an earlier checkpoint. Free work continued.'],
   ['unavailable', 'Paid enrichment held because the checkpoint review status was unavailable. Free work continued.']
 ]);
+const providerNames = new Map([['openai', 'OpenAI'], ['jev', 'Jev'], ['both', 'OpenAI and Jev']]);
+
+/** @param {unknown} value */
+function deferralWarning(value) {
+  const name = typeof value === 'string' && providerNames.get(value);
+  if (name) return name + ' calls paused for this run after two uncertain outcomes per provider. Unsent work remains eligible next run';
+}
 
 /** A saved checkpoint can contain unresolved requests even on a free run.
  * @param {unknown} count */
@@ -55,8 +62,9 @@ export function failureNotice(tail) {
     }
     if (result?.ok === false && failures.has(result.phase)) {
       const warning = purchaseWarning(result.pendingPurchases);
+      const paused = deferralWarning(result.deferredProviders);
       const saved = ['work', 'export', 'publication'].includes(result.phase);
-      return failures.get(result.phase) + (saved && warning ? '. ' + warning : '');
+      return failures.get(result.phase) + (saved && warning ? '. ' + warning : '') + (saved && paused ? '. ' + paused : '');
     }
   } catch { /* Never interpolate the exception or the captured log. */ }
   return 'Catalog processing failed. Check the private checkpoint before retrying paid work';
@@ -74,11 +82,15 @@ export function stageSummary(tail, expectReplay = false) {
   if (result.paidHold !== undefined && (!hold || !result.noEnrich || expectReplay)) throw invalid();
   const pending = purchaseWarning(result.pendingPurchases);
   if (result.pendingPurchases !== undefined && (!pending || expectReplay)) throw invalid();
+  const deferral = deferralWarning(result.deferredProviders);
+  if (result.deferredProviders !== undefined && (!deferral || result.noEnrich)) throw invalid();
   const lines = [hold ?? (expectReplay ? 'Republished the verified checkpoint without acquisition or enrichment.' : result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.'),
     ...(pending ? ['', pending + '.'] : []),
+    ...(deferral ? ['', deferral + '.'] : []),
     '', '| Stage | Attempts | Completed | Errors | Review | Status |', '|---|---:|---:|---:|---:|---|'];
   const warnings = hold ? [hold] : [];
   if (pending) warnings.push(pending + '.');
+  if (deferral) warnings.push(deferral + '.');
   let degraded = false;
   for (const [key, label, limit] of stages) {
     const stage = result.stages?.[key];
@@ -97,7 +109,8 @@ export function stageSummary(tail, expectReplay = false) {
     if (paused && (attempted !== 0 || stopped !== undefined)) throw invalid();
     const outage = attempted > 0 && !completed && errors > review;
     const heldBatch = attempted >= 5 && !completed && review === attempted;
-    const status = signals.get(stopped) ?? (heldBatch ? 'All attempts held for review' : outage ? 'No successful attempts' : paused || (paid && result.noEnrich) ? 'Disabled'
+    const deferredCover = deferral && key === 'cover' && completed + errors < attempted;
+    const status = signals.get(stopped) ?? (heldBatch ? 'All attempts held for review' : outage ? 'No successful attempts' : deferredCover ? 'Deferred' : paused || (paid && result.noEnrich) ? 'Disabled'
       : !attempted ? 'No attempts' : review || errors ? 'Partial' : 'OK');
     lines.push(`| ${label} | ${attempted} | ${completed} | ${errors} | ${review} | ${status} |`);
     if (stopped || outage || heldBatch) warnings.push(`${label} — ${status}`);
