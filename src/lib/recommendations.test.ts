@@ -355,6 +355,17 @@ describe('default discovery and the broader catalog', () => {
 			expect(feedEntry(entry(held),index(held))).toBeNull();
 		}
 	});
+	it('holds an interrupted marketing check out of the feed without losing the opening or its observations', () => {
+		const partial = checked(assessed(book({ marketingChecked: false })));
+		const s = entry(partial);
+		expect(feedEntry(s,index(partial))).toBeNull();
+		expect(seriesEntry(s,index(partial),{surface:'catalog'})?.book).toBe(partial);
+		expect(partial.coverAssessment?.level).toBe('none');
+		const complete = {...partial, marketingChecked:true};
+		expect(feedEntry(s,index(complete))?.book).toBe(complete);
+		const warning = flagged(complete,'harem');
+		expect(feedEntry(s,index(warning))).toBeNull();
+	});
 	it('never promotes a genre label alone, including after a completed cover check', () => {
 		const b = book({subtitle:'A LitRPG adventure',description:'A traveler heads into the mountains to recover a lost relic and finds the last survivors of a legendary guild.'});
 		const ok = checked(assessed(b));

@@ -23,6 +23,9 @@ export function fitsFeed(series: CatalogSeries, work: CatalogWork, book: Catalog
 
 	// Broader listings need independent genre evidence and an assessment of
 	// this artwork. A historical observation cannot clear a content warning.
+	// Older snapshots did not provide a completion flag. An explicit partial
+	// result cannot qualify while a separate marketing check is outstanding.
+	if (book.marketingChecked === false) return false;
 	if (!book.narrator?.trim() || !book.description.trim() || !cover ||
 		cover.level !== 'none' || !(cover.confidence >= 0.8) || cover.signal.verdict !== 'absent') return false;
 	return hasFeedAssessment(book);

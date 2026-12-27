@@ -70,6 +70,9 @@ export interface CatalogBook {
 	content: { sexualized: ContentSignal; explicit: ContentSignal; harem: ContentSignal; aiNarration: ContentSignal; aiWriting: ContentSignal; quality: ContentSignal };
 	assessment: Assessment | null;
 	coverAssessment?: CoverAssessment | null;
+	/** Whether the exact listing and artwork have been evaluated together.
+	 * A completed check can still be inconclusive or report a warning. */
+	marketingChecked?: boolean;
 	/** A store's audience restriction or explicit catalog category. It makes
 	 * no claim about any scenes, relationships or literary merit. */
 	retailerAudience?: 'adult' | 'erotica';

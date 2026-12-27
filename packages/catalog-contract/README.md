@@ -73,6 +73,11 @@ labels can help prioritize a check. They do not qualify an opening on their own.
 Recommendations default to feed mode. Both respect content preferences. Use the selected book for display
 and the original series for the library and reading progress.
 
+`marketingChecked` distinguishes an assessment of the artwork alone from a
+completed check of the artwork and its listing together. A false value keeps an
+unreviewed opening outside promotion. True indicates completion only. Older
+exports omit the property. Checks apply to one edition and its exact image.
+
 `retailerAudience` reports an explicit adult product marker or Erotica category
 for this edition. Missing or negative store flags carry no assurance. Neither
 observation establishes harem structure, explicit scenes or cover content.

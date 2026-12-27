@@ -546,3 +546,13 @@ it.each([['adult','The store marks this edition for adults.'],['erotica','The st
 		expect(book.content.explicit.verdict).toBe('unknown');
 	}
 );
+
+it.each([false,true,undefined])('distinguishes interrupted marketing checks from older data and completed checks (%s)',marketingChecked=>{
+	const book=makeBook({id:'observation',title:'An Example',author:'Test Author',series:'',marketingChecked});
+	const html=render(BookDetail,{props:{
+		book,series:null,books:bookMap([book]),library:emptyLibrary(),today:TODAY,now:NOW,
+		onclose:()=>{},onshelf:()=>{},onrating:()=>{},onlike:()=>{},onopen:()=>{},onseries:()=>{}
+	}}).body;
+	expect(html.includes('The cover and listing have yet to be checked together.')).toBe(marketingChecked===false);
+	expect(book.content.sexualized.verdict).toBe('unknown');
+});
