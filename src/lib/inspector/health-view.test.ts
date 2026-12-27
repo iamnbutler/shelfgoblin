@@ -10,7 +10,7 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('$app/state', () => ({ page: { url: new URL('https://example.test/litrpg-hub/inspector/') } }));
 
 const NOW = '2026-09-19T15:04:00.000Z';
-const score = (percent = 100): HealthScore => ({ percent, earned: percent, possible: 100, explanation: 'A catalog evidence measure, not a book rating.' });
+const score = (percent = 100): HealthScore => ({ percent, earned: percent, possible: 100, explanation: 'Measures catalog evidence.' });
 function check(id: string, status: HealthCheck['status'] = 'present'): HealthCheck {
 	return { id, label: id, status, available: status !== 'missing', explanation: `Evidence for ${id}.`, sourceUrl: null, observedAt: NOW, dueAt: null };
 }
@@ -40,7 +40,7 @@ function report(works = [work()], allSeries = [series()]): CatalogHealth {
 	};
 }
 
-describe('inspector membership and honest missing states', () => {
+describe('inspector membership and evidence gaps', () => {
 	it('keeps a source-only later work in its series, even when no audiobook exists in the retained data', () => {
 		const sourceOnly = work({ id: 'work-series-2', number: 2, title: 'The Later Source Title', formats: ['ebook'], audio: { retainedEditionCount: 0, confirmedEditionCount: 0, state: 'none', releaseDate: null } });
 		const rows = seriesRows(report([sourceOnly, work()]));
@@ -111,7 +111,7 @@ describe('inspector membership and honest missing states', () => {
 });
 
 describe('public snapshot read boundary', () => {
-	it('accepts the contract, including a genuinely empty catalog', () => {
+	it('accepts the contract, including an empty catalog', () => {
 		expect(parseHealthSnapshot(report()).works).toHaveLength(1);
 		expect(parseHealthSnapshot(report([], [])).series).toEqual([]);
 	});
@@ -123,7 +123,7 @@ describe('public snapshot read boundary', () => {
 		{ ...report(), works: [work({ seriesId: 'not-in-snapshot' })] },
 		{ ...report(), works: [work(), work()] },
 		{ ...report(), series: [series(), series()] }
-	])('rejects incomplete or mismatched exports instead of silently dropping records', (value) => {
+	])('rejects incomplete or mismatched exports', (value) => {
 		expect(() => parseHealthSnapshot(value)).toThrow('unsupported or incomplete format');
 	});
 	it('only fetches the snapshot with GET, no cache and no credentials', async () => {
@@ -171,5 +171,36 @@ describe('inspector rendering', () => {
 		expect(html).toContain('Scheduled');
 		expect(html).toContain('Apr 1, 2027');
 		expect(html).not.toContain('Volume 2');
+	});
+});
+
+describe('catalog workspace', () => {
+	it('emits a single set of canonical metadata in the prerendered inspector', () => {
+		const { head } = render(InspectorPage);
+		expect(head).toContain('<title>Catalog inspector · Shelf Goblin</title>');
+		for (const tag of ['name="description"', 'name="robots"', 'rel="canonical"', 'property="og:title"',
+			'property="og:description"', 'property="og:type"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"']) {
+			expect(head.split(tag)).toHaveLength(2);
+		}
+		expect(head).toContain('rel="canonical" href="https://shelfgobl.in/inspector/"');
+		expect(head).toContain('property="og:url" content="https://shelfgobl.in/inspector/"');
+		expect(head).toContain('property="og:image" content="https://shelfgobl.in/inspector.png"');
+	});
+	it('keeps the panel referenced by each book button in the document while collapsed', () => {
+		const html = render(SeriesInspector, { props: { series: series(), works: [work({ id: 'a / b' }), work()] } }).body;
+		const targets = Array.from(html.matchAll(/aria-controls="([^"]+)"/g), match => match[1]);
+		expect(targets).toEqual(['checks-a%20%2F%20b', 'checks-work-series-1']);
+		for (const target of targets) expect(html.split(`id="${target}"`)).toHaveLength(2);
+		expect(html).toContain('/litrpg-hub/inspector/?view=listings&amp;q=series');
+	});
+	it('filters a specific check independently of unrelated missing fields and matches IDs', () => {
+		const rows = seriesRows(report([work({ checks: checks().map(c => c.id === 'cover-url' ? check(c.id, 'missing') : c) })]));
+		expect(visibleSeries(rows, 'missing', 'work-series-1', 'title', checkGroups[2])).toHaveLength(1);
+		expect(visibleSeries(rows, 'missing', '', 'title', checkGroups[0])).toHaveLength(0);
+		expect(visibleSeries(rows, 'review', '', 'title', checkGroups[2])).toHaveLength(0);
+		rows[0].works[0].checks.push(check('extra', 'stale'));
+		expect(visibleSeries(rows, 'review', '', 'title', checkGroups[2])).toHaveLength(0);
+		const mixed = seriesRows(report([work({ checks: [check('cover-url', 'missing'), check('cover-asset', 'stale'), check('cover-observation')] })]));
+		expect(visibleSeries(mixed, 'review', '', 'title', checkGroups[2])).toHaveLength(1);
 	});
 });

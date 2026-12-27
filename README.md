@@ -36,10 +36,12 @@ across devices; browsing and a guest library also work without an account.
 | [shelfgoblin](https://github.com/iamnbutler/shelfgoblin) — public | UI, reader accounts and libraries, account Worker, public JSON, shared catalog contract |
 | [shelfgoblin-data](https://github.com/iamnbutler/shelfgoblin-data) — private | Acquisition, SQLite and migrations, source evidence, OpenAI/Jev enrichment, quality research, benchmarks, exports, backups |
 
-The app reads `static/data/catalog.json`; the inspector reads
-`static/data/health.json`. These are replaceable public snapshots, not the durable
-catalog. Builds and page loads never scrape sources or call models. The inspector
-scores data completeness and evidence quality, not literary quality. Experimental
+The reader and the inspector’s All listings view read `static/data/catalog.json`.
+The Core series view reads `static/data/health.json`. Both views share the catalog inspector
+at `/inspector/`. The `/listings/` shortcut opens All listings and accepts a
+`?q=` search. Both files are replaceable public snapshots.
+Builds and page loads never scrape sources or call models. The inspector
+scores data completeness and the evidence behind each record. Experimental
 book, series, and author rankings remain in the producer until calibrated and
 explicitly enabled for readers.
 

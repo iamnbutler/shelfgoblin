@@ -1,3 +1,4 @@
+import { searchText } from './search';
 import type { CatalogHealth, HealthCheck, HealthScore, HealthStatus, SeriesHealth, WorkHealth } from '../catalog-health';
 import { compareTitles } from '../title-sort';
 
@@ -27,8 +28,12 @@ export function groupedCheck(checks: HealthCheck[], group: { id: string; label: 
 		sourceUrl: null, observedAt: null, dueAt: null };
 }
 
+function seriesCheckIds(group: CheckGroup) {
+	return group.id === 'metadata' ? [...group.checks, 'series-summary', 'series-extracted-metadata', 'series-reviewed-metadata'] : group.checks;
+}
+
 export function seriesGroupedCheck(series: SeriesHealth, group: CheckGroup): HealthCheck {
-	return groupedCheck(series.checks, group.id === 'metadata' ? { ...group, checks: [...group.checks, 'series-summary', 'series-extracted-metadata', 'series-reviewed-metadata'] } : group);
+	return groupedCheck(series.checks, { ...group, checks: seriesCheckIds(group) });
 }
 
 export function groupCoverage(works: WorkHealth[], group: CheckGroup): { current: number; total: number } {
@@ -45,7 +50,7 @@ export interface SeriesRow {
 	oldestSource: string | null;
 }
 
-/** Start from all canonical works, not the audiobook-only public discovery list. */
+/** Include every canonical work, even when the reader has no audiobook to display. */
 export function seriesRows(report: CatalogHealth): SeriesRow[] {
 	const workGroups = new Map<string, WorkHealth[]>();
 	for (const work of report.works) workGroups.set(work.seriesId, [...(workGroups.get(work.seriesId) ?? []), work]);
@@ -61,11 +66,23 @@ export function seriesRows(report: CatalogHealth): SeriesRow[] {
 	});
 }
 
-export function visibleSeries(rows: SeriesRow[], filter: InspectorFilter, query: string, sort: InspectorSort): SeriesRow[] {
-	const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+export function visibleSeries(rows: SeriesRow[], filter: InspectorFilter, query: string, sort: InspectorSort, group?: CheckGroup): SeriesRow[] {
+	const terms = searchText(query).split(' ');
 	return rows.filter((row) => {
-		if (filter === 'missing' && !row.missing || filter === 'review' && !row.review) return false;
-		const text = `${row.series.title} ${row.series.author} ${row.works.map((work) => `${work.title} ${work.author}`).join(' ')}`.toLocaleLowerCase();
+		if (group) {
+			// A missing check can coexist with a stale one in the same column.
+			const states = (checks: HealthCheck[], ids: readonly string[]) =>
+				ids.map(id => checks.find(check => check.id === id)?.status ?? 'unknown');
+			const statuses = [
+				...states(row.series.checks, seriesCheckIds(group)),
+				...row.works.flatMap(work => states(work.checks, group.checks))
+			];
+			if (filter === 'missing' && !statuses.includes('missing')) return false;
+			if (filter === 'review' && !statuses.some(state => state === 'stale' || state === 'unknown')) return false;
+			if (filter === 'all' && statuses.every(state => state === 'present')) return false;
+		} else if (filter === 'missing' && !row.missing || filter === 'review' && !row.review) return false;
+		const text = searchText([row.series.id, row.series.title, row.series.author,
+			...row.works.flatMap(work => [work.id, work.title, work.author])].join(' '));
 		return terms.every((term) => text.includes(term));
 	}).sort((a, b) => {
 		const order = sort === 'attention' ? b.attention - a.attention :
@@ -106,7 +123,7 @@ const source = (value: unknown) => record(value) && text(value.url) && isStatus(
 const issue = (value: unknown) => record(value) && text(value.code) && text(value.message) && isStatus(value.status) && value.status !== 'present';
 const common = (value: unknown): value is Record<string, unknown> => record(value) && text(value.id) && text(value.title) && text(value.author) && score(value.completeness) && score(value.evidenceQuality) && list(value.checks, check) && list(value.issues, issue) && list(value.sources, source);
 
-/** Reject a mismatched export explicitly instead of rendering misleading zeroes or partial rows. */
+/** Reject a mismatched export before it can produce misleading zeroes or partial rows. */
 export function parseHealthSnapshot(value: unknown): CatalogHealth {
 	const invalid = () => { throw new Error('This snapshot has an unsupported or incomplete format. Refresh after the next catalog export.'); };
 	if (!record(value) || value.schemaVersion !== 1 || !text(value.generatedAt) || !Number.isFinite(Date.parse(value.generatedAt)) || !record(value.definitions) || !record(value.totals) || !record(value.thresholds)) return invalid();
