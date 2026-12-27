@@ -434,6 +434,25 @@ describe('incomplete release lists and multiple recordings', () => {
 		expect(html).toContain('1 marked read');
 		expect(html).not.toMatch(/0 released|Not started|Up to date/);
 	});
+	it('distinguishes a confirmed performance from its unconfirmed alternate and lookup keys', () => {
+		const books = [makeBook({id:'FIRST',releaseDate:'2020-01-02'}),makeBook({id:'ALT',releaseDate:'2025-01-02'})];
+		const original = whole(books);
+		const work = original.works[0];
+		work.editionIds.push('old','another-alias');
+		const display = (observedAt: string) => {
+			const series = {...original,audioCoverage:{...original.audioCoverage,recordings:books.map((b,i)=>({
+				workId:work.id,editionId:b.id,releaseDate:b.releaseDate,observedAt:i ? observedAt : NOW
+			}))}};
+			return render(SeriesDetail,{props:{
+				series,books:bookMap(books),library:emptyLibrary(),progress:seriesProgress(emptyLibrary(),series,NOW),today:TODAY,now:NOW,following:true,
+				onback:()=>{},onfollow:()=>{},onmarkall:()=>{},onwork:()=>{},onthrough:()=>{},onopenbook:()=>{},onlike:()=>{}
+			}}).body;
+		};
+		const stale = display('2024-11-01T12:00:00.000Z');
+		expect(stale).toContain('1 confirmed recording · 1 unconfirmed listing');
+		expect(stale).not.toContain('2 editions');
+		expect(display(NOW)).toContain('2 editions');
+	});
 	it('shows the selected performance date separately and counts only display editions', () => {
 		const earlier=makeBook({id:'FIRST',releaseDate:'2019-08-13',runtimeMinutes:543});
 		const selected=makeBook({id:'SECOND',releaseDate:'2026-08-25',runtimeMinutes:482});

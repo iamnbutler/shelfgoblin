@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { displayDate, formatRuntime, genreLabels, type CatalogBook } from '$lib/catalog';
 	import { shelfLabels, workEntry, type SeriesLibrary, type SeriesProgress } from '$lib/library';
-	import { mainlineWorks, sideWorks, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
+	import { editionRelease, mainlineWorks, sideWorks, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
 	import Icon from './Icon.svelte';
 	import ReaderImpressions from './ReaderImpressions.svelte';
 	let { series, books, library, progress, today, now = today, following, starter, onback, onfollow, onmarkall, onwork, onthrough, onopenbook, onlike }: {
@@ -11,6 +11,18 @@
 		onthrough: (series: CatalogSeries, work: CatalogWork) => void;
 		onopenbook: (book: CatalogBook) => void; onlike: (book: CatalogBook) => void;
 	} = $props();
+	// Separate confirmed performances from listings awaiting a fresh observation.
+	// Historic lookup keys are still accepted by the library.
+	function editionNote(work: CatalogWork) {
+		const ids = [...new Set(work.recordingIds ?? work.editionIds)].filter(id => books.has(id));
+		if (ids.length < 2) return '';
+		if (!series.audioCoverage?.recordings && !work.listingEvidence) return `${ids.length} editions`;
+		const confirmed = ids.filter(id => editionRelease(series, work, books.get(id)!, now).state !== 'unknown').length;
+		const pending = ids.length - confirmed;
+		if (!pending) return `${confirmed} editions`;
+		const unconfirmed = `${pending} unconfirmed ${pending === 1 ? 'listing' : 'listings'}`;
+		return confirmed ? `${confirmed} confirmed ${confirmed === 1 ? 'recording' : 'recordings'} · ${unconfirmed}` : unconfirmed;
+	}
 	let coverFailed = $state(false);
 	// The same book the grid card showed, so cover and description stay consistent.
 	const cover = $derived(starter ?? books.get(series.coverBookId));
@@ -78,7 +90,7 @@
 	{@const entry = workEntry(library, work)}
 	{@const read = entry?.status === 'read'}
 	{@const release = workRelease(series, work, now)}
-	{@const editionCount = work.recordingIds?.length ?? work.editionIds.filter(id => books.has(id)).length}
+	{@const editions = editionNote(work)}
 	{@const released = release.state === 'released'}
 	<li class="work-row" class:is-read={read} class:pending={!released}>
 		<span class="work-number">{work.number ?? '—'}</span>
@@ -88,7 +100,7 @@
 				{#if release.state === 'unknown'}Audio release not confirmed{:else if release.state === 'scheduled'}Audio {displayDate(release.date)}{:else}{displayDate(release.date)}{/if}
 				{#if book?.runtimeMinutes} · {formatRuntime(book.runtimeMinutes)}{/if}
 				{#if book?.narrator} · {book.narrator}{/if}
-				{#if editionCount > 1} · {editionCount} editions{/if}
+				{#if editions} · {editions}{/if}
 				{#if entry && !read} · {shelfLabels[entry.status]}{/if}
 			</p>
 		</div>
