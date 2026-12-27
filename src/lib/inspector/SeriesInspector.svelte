@@ -5,7 +5,7 @@
 	import CheckStatus from './CheckStatus.svelte';
 	import Checks from './Checks.svelte';
 	import DataScore from './DataScore.svelte';
-	import { audioLabel, checkGroups, formatDate, groupedCheck, percent, safeSourceUrl, sourceHost } from './health-view';
+	import { audioLabel, checkGroups, formatDate, groupedCheck, hasListing, percent, safeSourceUrl, sourceHost } from './health-view';
 
 	let { series, works }: { series: SeriesHealth; works: WorkHealth[] } = $props();
 	let gapsOnly = $state(false);
@@ -19,8 +19,10 @@
 
 <div class="detail-heading">
 	<h2>{series.title} <span>{series.author}</span></h2>
-	<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(series.id)}`)}>Series listings <Icon name="arrow" size={14} /></a>
-	<a href={resolve(`/?view=series&series=${encodeURIComponent(series.id)}`)}>Open in reader <Icon name="arrow" size={14} /></a>
+	{#if works.some(hasListing)}
+		<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(series.id)}`)}>Series listings <Icon name="arrow" size={14} /></a>
+		<a href={resolve(`/?view=series&series=${encodeURIComponent(series.id)}`)}>Open in reader <Icon name="arrow" size={14} /></a>
+	{/if}
 </div>
 <p class="totals">
 	{series.confirmedAudioWorks} of {works.length} works with verified audio · {missingWorks} with missing data ·
@@ -117,15 +119,17 @@
 			</tr>
 			<tr class="detail" hidden={!expanded} id={id}>
 				<td colspan={3 + checkGroups.length}>
-					{#if expanded}
-						<div class="detail-heading">
-							<h4>Checks for {work.title}</h4>
-							<span>Data {work.completeness.earned}/{work.completeness.possible} · Evidence {work.evidenceQuality.earned}/{work.evidenceQuality.possible}</span>
+					<div class="detail-heading">
+						<h4>Checks for {work.title}</h4>
+						<span>Data {work.completeness.earned}/{work.completeness.possible} · Evidence {work.evidenceQuality.earned}/{work.evidenceQuality.possible}</span>
+						{#if hasListing(work)}
 							<span>{work.audio.confirmedEditionCount} of {work.audio.retainedEditionCount} audio editions verified</span>
 							<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(work.id)}`)}>Work listings <Icon name="arrow" size={14} /></a>
-						</div>
-						<Checks checks={work.checks} />
-					{/if}
+						{:else}
+							<span>No audio retained</span>
+						{/if}
+					</div>
+					{#if expanded}<Checks checks={work.checks} />{/if}
 				</td>
 			</tr>
 		{:else}

@@ -107,6 +107,12 @@ export function safeSourceUrl(value: string | null): string | null {
 
 export function sourceHost(value: string): string { return new URL(value).hostname.replace(/^www\./, ''); }
 export function percent(score: HealthScore): number { return Math.max(0, Math.min(100, Math.round(score.percent))); }
+/** The handoff validates retained audio against a reader work and its
+ * series. A listing may exist before its release or cast are verified. */
+export function hasListing(work: WorkHealth): boolean {
+	return work.flags.audiobook && work.audio.retainedEditionCount > 0;
+}
+
 export function audioLabel(work: WorkHealth): string {
 	return { released: 'Released', scheduled: 'Scheduled', undated: 'Date unknown', unverified: 'Unverified', none: 'No audio retained' }[work.audio.state];
 }

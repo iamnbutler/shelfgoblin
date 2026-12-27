@@ -165,6 +165,24 @@ describe('inspector rendering', () => {
 		expect(html).toContain('Evidence quality');
 		expect(html).toContain('/litrpg-hub/?view=series&amp;series=series');
 	});
+	it('shows links only for series and individual works with a listing', () => {
+		const noAudio = work({ id: 'no-audio', formats: ['print'], flags: { ...work().flags, audiobook: false },
+			audio: { state: 'none', releaseDate: null, retainedEditionCount: 0, confirmedEditionCount: 0 } });
+		const pending = work({ id: 'unverified', flags: { ...work().flags, audioVerified: false },
+			audio: { state: 'unverified', releaseDate: null, retainedEditionCount: 1, confirmedEditionCount: 0 } });
+		const markup = (works: WorkHealth[]) => render(SeriesInspector, { props: {
+			series: series({ workIds: works.map(w => w.id), knownWorks: works.length, confirmedAudioWorks: 0 }), works
+		} }).body;
+		const empty = markup([noAudio]);
+		expect(empty).not.toMatch(/Series listings|Work listings|Open in reader|0 of 0 audio/);
+		const mixed = markup([noAudio, pending]);
+		expect(mixed).toContain('Series listings');
+		expect(mixed).toContain('Open in reader');
+		expect(mixed).toContain('listings&amp;q=unverified');
+		expect(mixed).not.toContain('listings&amp;q=no-audio');
+		expect(mixed.match(/Work listings/g)).toHaveLength(1);
+	});
+
 	it('shows scheduled audio as scheduled and does not insert a fake missing work', () => {
 		const scheduled = work({ audio: { retainedEditionCount: 1, confirmedEditionCount: 1, state: 'scheduled', releaseDate: '2027-04-01' } });
 		const html = render(SeriesInspector, { props: { series: series(), works: [scheduled] } }).body;
