@@ -14,6 +14,7 @@
 	import { eligibleSeriesEntries, recommendSeries } from '$lib/recommendations';
 	import { isCalendarEdition } from '$lib/edition';
 	import { compareTitles } from '$lib/title-sort';
+	import CatalogFreshness from '$lib/components/CatalogFreshness.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import Popover from '$lib/components/Popover.svelte';
 	import InfiniteScroll from '$lib/components/InfiniteScroll.svelte';
@@ -339,7 +340,7 @@
 	async function loadCatalog(signal?: AbortSignal) {
 		loading = true; error = '';
 		try {
-			const response = await fetch(`${base}/data/catalog.json`, { signal });
+			const response = await fetch(`${base}/data/catalog.json`, { signal, cache: 'no-cache', credentials: 'omit' });
 			if (!response.ok) throw new Error('Catalog request failed');
 			const data = await response.json();
 			// Accept the current shape and the next one: `series` is feature-detected, not version-gated,
@@ -538,7 +539,10 @@
 		{:else}<div class="empty-state"><p>{view === 'library' ? (followedCount ? 'No series with these filters.' : 'You aren’t following any series yet. Use the + on a series to start.') : query ? `Nothing matches “${query}” with your current filters.` : 'No series match your filters.'}</p><button class="secondary-button" onclick={() => (view === 'library' ? navigate('index') : query ? clearSearch() : resetFilters())}>{view === 'library' ? 'Browse series' : query ? 'Clear search' : 'Reset filters'}</button></div>{/if}
 		{/if}
 	{/if}
-	<footer>{@render freshness()}<a href="https://github.com/iamnbutler/litrpg-hub" target="_blank" rel="noreferrer">Source</a></footer>
+	<footer>
+		{#if catalog}<CatalogFreshness {catalog}/>{/if}
+		<a href="https://github.com/iamnbutler/shelfgoblin" target="_blank" rel="noreferrer">Source</a>
+	</footer>
 </main>
 {#snippet seriesTile(series: CatalogSeries, reason = '', cover: CatalogBook | undefined = undefined)}
 	<SeriesTile layout={bookLayout} {series} cover={cover ?? coverOf(series)} progress={progressOf(series)} {reason}
@@ -633,6 +637,5 @@
 		{/if}
 	</div>
 {/snippet}
-{#snippet freshness()}{#if catalog?.sourceSnapshotAt}<span class="freshness">Source snapshot: {displayDate(catalog.sourceSnapshotAt.slice(0, 10))}</span>{/if}{/snippet}
 {#if selectedBook}{#key selectedBook.id}<BookDetail book={selectedBook} series={seriesOf(selectedBook)} books={bookIndex} {library} {today} now={nowIso} entry={entryOf(selectedBook)} rateable={!!works.get(selectedBook.id)} onclose={closeBook} onshelf={setShelf} onrating={rateBook} onlike={findSimilar} onopen={openBook} onseries={openSeries}/>{/key}{/if}
 <div class="toast" class:visible={toast} role="status" aria-live="polite">{toast}</div>

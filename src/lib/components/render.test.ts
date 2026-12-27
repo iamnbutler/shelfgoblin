@@ -7,6 +7,7 @@ import UpNextRow from './UpNextRow.svelte';
 import SeriesTile from './SeriesTile.svelte';
 import SeriesDetail from './SeriesDetail.svelte';
 import ReaderImpressions from './ReaderImpressions.svelte';
+import CatalogFreshness from './CatalogFreshness.svelte';
 import BookDetail from './BookDetail.svelte';
 
 const TODAY = '2026-09-18';
@@ -482,5 +483,21 @@ describe('incomplete release lists and multiple recordings', () => {
 		}}).body;
 		expect(detail).toContain('2 editions');
 		expect(detail).not.toContain('4 editions');
+	});
+});
+
+describe('catalog age', () => {
+	const footer = (generatedAt: string, sourceSnapshotAt: string | null) =>
+		render(CatalogFreshness, { props: { catalog: { generatedAt, sourceSnapshotAt } } }).body
+			.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+	it('separates an export timestamp from the age of the underlying data', () => {
+		expect(footer('2026-12-27T04:04:42.004Z', '2026-04-07T17:15:37Z'))
+			.toBe('Catalog built Dec 27, 2026 at 04:04 UTC · Median source check Apr 7, 2026');
+	});
+	it('does not use publication as evidence of source freshness', () => {
+		expect(footer('2026-09-20T20:06:00-04:00', null))
+			.toBe('Catalog built Sep 21, 2026 at 00:06 UTC · Median source check unknown');
+		expect(footer('', '2026-02-30T10:00:00Z')).toBe('Median source check unknown');
 	});
 });
