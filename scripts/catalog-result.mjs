@@ -20,11 +20,31 @@ const failures = new Map([
   ['checkpoint', 'Private checkpoint could not be confirmed. Review it before retrying paid work'],
   ['publication', 'Publication could not be confirmed. Check public main before retrying']
 ]);
+// Only these locally defined labels can reach a public annotation or summary.
+const checkpointSteps = new Map([
+  ['database', 'opening the restored database'], ['history', 'retaining source history'],
+  ['backup', 'SQLite backup and asset copy'], ['verify', 'snapshot verification'],
+  ['credentials', 'credential check'], ['pack', 'archive creation and checksum'],
+  ['roundtrip', 'archive restore and verification'], ['privacy', 'repository visibility check'],
+  ['upload', 'asset upload'], ['draft', 'draft verification'],
+  ['base', 'confirming the previous checkpoint'], ['promote', 'release promotion'],
+  ['published', 'published release verification']
+]);
+const paidHolds = new Map([
+  ['unconfirmed', 'Paid enrichment held pending review of an earlier checkpoint. Free work continued.'],
+  ['unavailable', 'Paid enrichment held because the checkpoint review status was unavailable. Free work continued.']
+]);
 
 /** @param {string} tail */
 export function failureNotice(tail) {
   try {
     const result = JSON.parse(tail.trimEnd().split('\n').at(-1) ?? '');
+    if (result?.ok === false && result.phase === 'checkpoint' && checkpointSteps.has(result.step)) {
+      const earlier = result.earlier === 'work' ? ' Processing also failed.' :
+        result.earlier === 'export' ? ' Export also failed.' : '';
+      return 'Private checkpoint failed during ' + checkpointSteps.get(result.step) + '.' + earlier +
+        ' Review the checkpoint before retrying paid work';
+    }
     if (result?.ok === false && failures.has(result.phase)) return failures.get(result.phase);
   } catch { /* Never interpolate the exception or the captured log. */ }
   return 'Catalog processing failed. Check the private checkpoint before retrying paid work';
@@ -38,9 +58,11 @@ export function stageSummary(tail, expectReplay = false) {
   try { result = JSON.parse(tail.trimEnd().split('\n').at(-1) ?? ''); } catch { throw invalid(); }
   if (result?.ok !== true || result.privateCheckpoint !== true || typeof result.noEnrich !== 'boolean') throw invalid();
   if ((result.replay ?? false) !== expectReplay || (expectReplay && !result.noEnrich)) throw invalid();
-  const lines = [expectReplay ? 'Republished the verified checkpoint without acquisition or enrichment.' : result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.',
+  const hold = paidHolds.get(result.paidHold);
+  if (result.paidHold !== undefined && (!hold || !result.noEnrich || expectReplay)) throw invalid();
+  const lines = [hold ?? (expectReplay ? 'Republished the verified checkpoint without acquisition or enrichment.' : result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.'),
     '', '| Stage | Attempts | Completed | Errors | Review | Status |', '|---|---:|---:|---:|---:|---|'];
-  const warnings = [];
+  const warnings = hold ? [hold] : [];
   let degraded = false;
   for (const [key, label, limit] of stages) {
     const stage = result.stages?.[key];

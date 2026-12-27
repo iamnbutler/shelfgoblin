@@ -72,3 +72,48 @@ describe('safe processing summaries',()=>{
       expect(failureNotice(input)).not.toContain('PRIVATE');
   });
 });
+
+describe('checkpoint diagnostics', () => {
+  const notice = (step: unknown, earlier?: unknown) =>
+    failureNotice('private child log\n' + JSON.stringify({ ok: false, phase: 'checkpoint', step, earlier, detail: 'PRIVATE BODY' }));
+  it.each([
+    ['database', 'restored database'], ['history', 'source history'], ['backup', 'SQLite backup'],
+    ['verify', 'snapshot verification'], ['credentials', 'credential check'], ['pack', 'archive creation'],
+    ['roundtrip', 'archive restore'], ['privacy', 'repository visibility'], ['upload', 'asset upload'],
+    ['draft', 'draft verification'], ['base', 'previous checkpoint'], ['promote', 'release promotion'],
+    ['published', 'published release verification']
+  ])('names the fixed checkpoint step %s without private details', (step, label) => {
+    expect(notice(step)).toContain(label);
+    expect(notice(step)).not.toContain('PRIVATE');
+    expect(notice(step)).toContain('paid work');
+  });
+  it('preserves a preceding processing or export failure, only from the fixed list', () => {
+    expect(notice('upload', 'export')).toContain('Export also failed');
+    expect(notice('draft', 'work')).toContain('Processing also failed');
+    const generic = notice(undefined);
+    for (const value of ['PRIVATE', ['upload'], null, {}, 'constructor', 'upload\n::error::PRIVATE']) {
+      expect(notice(value, value)).toBe(generic);
+      expect(notice('draft', value)).toBe(notice('draft'));
+    }
+  });
+  it('reports holds separately from deliberate no-enrichment runs and rejects inconsistent receipts', () => {
+    const data = JSON.parse(receipt({}, true).split('\n').at(-1)!);
+    const held = (paidHold: unknown, noEnrich = true) => stageSummary(JSON.stringify({ ...data, noEnrich, paidHold }));
+    for (const reason of ['unconfirmed', 'unavailable']) {
+      const result = held(reason);
+      expect(result.markdown).toContain('Paid enrichment held');
+      expect(result.warnings).toHaveLength(1);
+      expect(() => held(reason, false)).toThrow(/stage report/);
+    }
+    expect(() => held('PRIVATE')).toThrow(/stage report/);
+    expect(stageSummary(receipt({}, true)).warnings).toEqual([]);
+  });
+});
+
+it('treats an unconfirmed paid attempt as a visible hold on free processing only', () => {
+  const normal = JSON.parse(receipt({}, true).split('\n').at(-1)!);
+  const held = { ...normal, paidHold: 'unconfirmed' };
+  expect(() => stageSummary(JSON.stringify({ ...held, replay: true }), true)).toThrow(/stage report/);
+  held.stages.cover.attempted = 1;
+  expect(() => stageSummary(JSON.stringify(held))).toThrow(/stage report/);
+});

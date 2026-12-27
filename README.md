@@ -138,6 +138,16 @@ retrying paid work. Publication also requires consistent generation timestamps,
 catalog totals, recording and library keys, and matching year, series, review
 and health projections.
 
+The producer restores each newly packed archive before upload. A failed save
+reports a fixed checkpoint step and whether processing or export also failed.
+Keep the prior release and any draft intact. The next paid run checks for
+unresolved attempts that could have incurred charges. If it finds one or
+cannot confirm review status, the run warns that paid enrichment is held.
+Free source work, checkpointing and publication can still proceed under the
+usual checks. Review each affected attempt in the private producer before
+resuming payments. To test a new save without paying for inference, dispatch
+`task=refresh` with `no_enrich=true` during the normal run window.
+
 A scheduled run may check up to three registered first books for text editions.
 The summary counts completed lookups, including searches without a match.
 A lookup cannot confirm a recording or change a reader's progress. Automatic
