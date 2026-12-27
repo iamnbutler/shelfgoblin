@@ -2,7 +2,7 @@ import { bookPopularity, collapsePlaceholderDuplicates, normalizeIdentity, searc
 import { isAudioCoverageCurrent, recordingRelease, type AudioCoverage, type RecordingEvidence } from './audio-coverage.js';
 import { explicitEditionKind } from './edition.js';
 
-/** One mainline entry in a series. Editions of the same entry share a work. */
+/** One reading identity. Editions of the same entry share a work. */
 export interface CatalogWork {
 	id: string;
 	title: string;
@@ -18,6 +18,8 @@ export interface CatalogWork {
 	listingEvidence?: Pick<RecordingEvidence, 'editionId' | 'releaseDate' | 'observedAt'>[];
 	audioReleaseDate: string | null;
 	verified: boolean;
+	/** Historical saves can point at a whole set. Never assign it a single book's position. */
+	collection?: true;
 	/** False only for a volume that exists in print or ebook with no audiobook edition.
 	 * Omitted means audio exists, which is what `groupSeries` produces. */
 	hasAudio?: boolean;
@@ -150,9 +152,15 @@ const preferMainline = (series: CatalogSeries) => {
 		a.id.localeCompare(b.id);
 };
 
+/** Single works, including side stories. Saved collections keep a separate reading identity. */
+export function individualWorks(series: CatalogSeries): CatalogWork[] {
+	return series.works.filter((w) => !w.collection);
+}
+
 export function mainlineWorks(series: CatalogSeries): CatalogWork[] {
-	const numbered = series.works.filter((w) => w.number != null);
-	if (!numbered.length) return series.works;
+	const individual = individualWorks(series);
+	const numbered = individual.filter((w) => w.number != null);
+	if (!numbered.length) return individual;
 	// A compilation listed as volume 1 alongside the real volume 1 would otherwise add a second
 	// mainline book, inflating the denominator so the series can never read as fully read.
 	const byNumber = new Map<number, CatalogWork[]>();
@@ -163,7 +171,7 @@ export function mainlineWorks(series: CatalogSeries): CatalogWork[] {
 }
 export function sideWorks(series: CatalogSeries): CatalogWork[] {
 	const mainline = new Set(mainlineWorks(series).map((w) => w.id));
-	return series.works.filter((w) => !mainline.has(w.id));
+	return series.works.filter((w) => !w.collection && !mainline.has(w.id));
 }
 
 /** Keep the original generated key as a lookup alias across title and ID migrations. */
@@ -171,12 +179,25 @@ export function legacyWorkId(seriesId: string, number: string | number, title: s
 	return `work-legacy-${seriesId}-${number}-${normalizeIdentity(title.split(':')[0]).slice(0, 70)}`;
 }
 
-/** Group only full audiobooks. Adaptations and collections remain in the releases catalog. */
-export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeries>[] = [], canonical: Map<string, CatalogWork> = new Map()): CatalogSeries[] {
+/**
+ * Group full audiobooks. A collection can keep an exact historical save key
+ * as a separate, unnumbered entry. New sets stay in the releases catalog.
+ */
+export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeries>[] = [], canonical: Map<string, CatalogWork> = new Map(),
+	retainedCollections: ReadonlyMap<string, string> = new Map()): CatalogSeries[] {
 	const groups = new Map<string, CatalogBook[]>();
 	// An explicit retailer Podcast type is not a full audiobook, whatever the edition column
 	// says, so it can never become a mainline volume.
-	const audio = books.filter((b) => b.edition === 'audiobook' && explicitEditionKind(b) !== 'podcast');
+	const retained = (book: CatalogBook) => book.edition === 'collection' && book.seriesNumber == null &&
+		!book.workId && explicitEditionKind(book) !== 'podcast' ? retainedCollections.get(book.id) : undefined;
+	const reserved = new Set<string>();
+	if (retainedCollections.size) for (const book of books) {
+		const key = retained(book);
+		if (!key) continue;
+		if (reserved.has(key)) throw new Error('Duplicate collection key.');
+		reserved.add(key);
+	}
+	const audio = books.filter((b) => (b.edition === 'audiobook' && explicitEditionKind(b) !== 'podcast') || retained(b));
 	// Collapse duplicates per work rather than up front. A hidden placeholder must still
 	// contribute its id as an edition alias, or a read saved against that id disappears.
 	// It is only ever an alias: it can never become the work's representative edition.
@@ -190,25 +211,34 @@ export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeri
 		const byWork = new Map<string, CatalogBook[]>();
 		for (const book of entries) {
 			// Unverified titles with conflicting volume numbers remain separate until reviewed.
-			const key = book.workId ?? legacyWorkId(id, book.seriesNumber ?? book.id, book.title);
+			// A newly listed individual volume can derive the same old key as a set.
+			// Keep the two groups separate before choosing a representative.
+			const key = retained(book) ? `collection/${book.id}` : book.workId ?? legacyWorkId(id, book.seriesNumber ?? book.id, book.title);
 			(byWork.get(key) ?? byWork.set(key, []).get(key)!).push(book);
 		}
 		const works: CatalogWork[] = [...byWork]
-			.map(([workId, editions]) => {
+			.map(([groupKey, editions]) => {
 				// Facts come from real editions; ids come from every edition, hidden ones included.
 				const real = editions.filter((b) => substantive.has(b.id));
 				const pool = real.length ? real : editions;
 				const best = [...pool].sort((a, b) => bookPopularity(b) - bookPopularity(a) || Number(!a.coverUrl) - Number(!b.coverUrl) || a.id.localeCompare(b.id))[0];
+				const workId = retained(best) ?? groupKey;
 				const known = canonical.get(workId);
-				const shorten = !known && !best.workId && workId.length > 128;
+				const collection = retained(best) !== undefined;
+				if ((collection && (editions.length !== 1 || known)) || (best.workId && reserved.has(best.workId)) || known?.editionIds.some(key => reserved.has(key))) {
+					throw new Error('Collection key collides with another recording.');
+				}
+				const displaced = !collection && reserved.has(workId);
+				const shorten = !collection && !known && !best.workId && (workId.length > 128 || displaced);
 				const ids = editions.map(b => b.id).sort();
 				const date = pool.flatMap((b) => (b.releaseDate ? [b.releaseDate] : [])).sort()[0] ?? null;
 				return {
 					id: shorten ? `work-edition-${ids[0]}` : workId,
 					title: known?.title ?? best.title,
-					number: known?.number ?? best.seriesNumber,
+					number: collection ? null : known?.number ?? best.seriesNumber,
+					...(collection ? { collection: true as const } : {}),
 					bookId: best.id,
-					editionIds: [...new Set([...(known?.editionIds ?? []), ...editions.map((b) => b.id), ...(shorten ? [workId] : [])])],
+					editionIds: [...new Set([...(known?.editionIds ?? []), ...editions.map((b) => b.id), ...(shorten && !displaced ? [workId] : [])])],
 					recordingIds: pool.map(book => book.id).sort(),
 					audioReleaseDate: date,
 					verified: known?.verified ?? false,
@@ -240,7 +270,7 @@ export function groupSeries(books: CatalogBook[], overrides: Partial<CatalogSeri
 /** Volume numbers the catalog is missing outright. A gap means we cannot assert a listener
  * is current, because the missing volume may already be out. Never fill these in. */
 export function seriesGaps(series: CatalogSeries): number[] {
-	const nums = series.works.map((w) => w.number).filter((n): n is number => n != null && Number.isInteger(n) && n > 0 && n < 200);
+	const nums = individualWorks(series).map((w) => w.number).filter((n): n is number => n != null && Number.isInteger(n) && n > 0 && n < 200);
 	if (!nums.length) return [];
 	const known = new Set(nums);
 	return Array.from({ length: Math.max(...nums) }, (_, i) => i + 1).filter((n) => !known.has(n));
@@ -308,7 +338,7 @@ export function matchingAudiobooks(visible: readonly CatalogBook[], query: strin
 /** Duplicate volume numbers are insufficient evidence for moving saved history. */
 export function uniqueVolume(series: CatalogSeries | null, number: number | null): CatalogWork | undefined {
 	if (number === null || !series) return undefined;
-	const candidates = series.works.filter(work => work.number === number);
+	const candidates = series.works.filter(work => !work.collection && work.number === number);
 	return candidates.length === 1 ? candidates[0] : undefined;
 }
 
@@ -335,17 +365,17 @@ export function resolveSeriesRef(series: readonly CatalogSeries[], ref: string):
 
 /** Rank a series by its strongest book so the cover grid leads with what people actually read. */
 export function seriesPopularity(series: CatalogSeries, books: Map<string, CatalogBook>): number {
-	return Math.max(0, ...series.works.flatMap((w) => {
+	return Math.max(0, ...individualWorks(series).flatMap((w) => {
 		const book = books.get(w.bookId);
 		return book ? [bookPopularity(book)] : [];
 	}));
 }
 /** Most recent audiobook that has actually landed, for "last release" on a card. */
 export function latestAudioRelease(series: CatalogSeries, now = new Date().toISOString()): string | null {
-	return series.works.flatMap((w) => { const r = workRelease(series, w, now); return r.state === 'released' && r.date ? [r.date] : []; }).sort().pop() ?? null;
+	return individualWorks(series).flatMap((w) => { const r = workRelease(series, w, now); return r.state === 'released' && r.date ? [r.date] : []; }).sort().pop() ?? null;
 }
 export function nextAudioRelease(series: CatalogSeries, now = new Date().toISOString()): CatalogWork | null {
-	return series.works
+	return individualWorks(series)
 		.flatMap((w) => { const r = workRelease(series, w, now); return r.state === 'scheduled' && r.date ? [{ work: w, date: r.date }] : []; })
 		.sort((a, b) => a.date.localeCompare(b.date))[0]?.work ?? null;
 }

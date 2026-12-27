@@ -37,7 +37,12 @@ describe('explicit edition labels', () => {
 		['The Collected Stories', ''],
 		['2026 LitRPG Anthology', ''],
 		['Series Name', 'Boxed Set'],
-		['Series Name', 'Omnibus Edition']
+		['Series Name', 'Omnibus Edition'],
+		['A Publisher’s Pack 5', ''],
+		["One: Publisher's Pack", 'LitRPG'],
+		['The Journey', 'The Journey, Book 9, 10'],
+		['An Adventure Vol 5, 6, 7', ''],
+		['An Adventure', 'Books 8, 9, and 10']
 	])('identifies the collection %s / %s', (title, subtitle) => {
 		expect(explicitEditionKind({ title, subtitle })).toBe('collection');
 	});
@@ -49,6 +54,13 @@ describe('explicit edition labels', () => {
 		expect(explicitEditionKind({ title })).toBe('podcast');
 	});
 
+	it('requires the matching number of volumes before treating a trilogy or duology title as a collection', () => {
+		expect(explicitEditionKind({ title: 'Open Seas Trilogy', seriesSequence: '1-3' })).toBe('collection');
+		expect(explicitEditionKind({ title: 'Song Duology', seriesSequence: '8–9' })).toBe('collection');
+		for (const seriesSequence of ['1-2', '1', '3-1', 'part 1-3', undefined])
+			expect(explicitEditionKind({ title: 'Open Seas Trilogy', seriesSequence })).toBeNull();
+		expect(explicitEditionKind({ title: 'A Story', seriesSequence: '1-3' })).toBeNull();
+	});
 	it('uses retained retailer type for an otherwise ambiguous radio title', () => {
 		expect(explicitEditionKind({ title: 'Dungeon Crawlers Radio' })).toBeNull();
 		expect(explicitEditionKind({ title: 'Dungeon Crawlers Radio', contentType: 'Podcast' })).toBe('podcast');
@@ -70,7 +82,13 @@ describe('explicit edition labels', () => {
 		['A Collection of Debts', ''],
 		['A Bundle of Trouble', ''],
 		['The Podcast Murders', 'A Mystery Novel'],
-		['Radio Silence', 'A Novel']
+		['Radio Silence', 'A Novel'],
+		['The Publisher’s Pack Horse', 'Book 1, 2nd Edition'],
+		['A Trilogy', 'Book 1, 3'],
+		['Chapter', 'Book 1,000'],
+		['A Story', 'Parts 1, 2'],
+		['A Story', 'Book 1, 2026'],
+		['Season', 'Book 1, 2 installments']
 	])('does not infer a format from ordinary title words in %s / %s', (title, subtitle) => {
 		expect(explicitEditionKind({ title, subtitle })).toBeNull();
 	});

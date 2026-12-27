@@ -28,6 +28,7 @@
 	const cover = $derived(starter ?? books.get(series.coverBookId));
 	const mainline = $derived(mainlineWorks(series));
 	const extras = $derived(sideWorks(series));
+	const collections = $derived(series.works.filter(work => work.collection));
 	const blurb = $derived(series.description || cover?.description || '');
 	const narrators = $derived([...new Set(series.works.flatMap((w) => books.get(w.bookId)?.narrator?.split(',').map((n) => n.trim()) ?? []))].filter(Boolean));
 	const percent = $derived(progress.total ? Math.round((progress.read / progress.total) * 100) : 0);
@@ -45,8 +46,10 @@
 		<p class="by">by {series.author}</p>
 		<p class="counts">
 			{#if progress.total}<span>{progress.total} released audiobook{progress.total === 1 ? '' : 's'}</span>
+			{:else if !mainline.length && collections.length}<span>Individual releases unknown</span>
 			{:else if !progress.upcoming}<span>Audio releases unconfirmed</span>{/if}
 			{#if progress.upcoming}<span class="announced">{progress.upcoming} announced</span>{/if}
+			{#if collections.length}<span>{collections.length} {collections.length === 1 ? 'collection' : 'collections'}</span>{/if}
 			{#if extras.length}<span>{extras.length} side {extras.length === 1 ? 'entry' : 'entries'}</span>{/if}
 			<!-- Story status, never audio coverage: a finished story can still be mid-production. -->
 			{#if series.status !== 'unknown'}<span>{series.status === 'complete' ? 'Story complete' : 'Story ongoing'}</span>{/if}
@@ -64,7 +67,7 @@
 
 <section class="progress-panel" aria-label="Your progress">
 	<div class="progress-top">
-		<strong class:current={progress.caughtUp}>{#if progress.caughtUp}<Icon name="check" size={15}/>Up to date{:else if progress.state === 'caught-up-partial'}All known audio read{:else if progress.read}{progress.read} of {progress.total} released audiobooks read{:else if progress.savedOutsideTotal}{progress.savedOutsideTotal} marked read{:else if !progress.total}No confirmed releases yet{:else}Not started{/if}</strong>
+		<strong class:current={progress.caughtUp}>{#if progress.caughtUp}<Icon name="check" size={15}/>Up to date{:else if progress.state === 'caught-up-partial'}All known audio read{:else if progress.read}{progress.read} of {progress.total} released audiobooks read{:else if progress.savedOutsideTotal}{progress.savedOutsideTotal} marked read{:else if !mainline.length && collections.length}Individual book progress unknown{:else if !progress.total}No confirmed releases yet{:else}Not started{/if}</strong>
 		{#if progress.nextUnread}<span class="up-next">Up next: {progress.nextUnread.number != null ? `Book ${progress.nextUnread.number} · ` : ''}{progress.nextUnread.title}</span>{/if}
 	</div>
 	{#if progress.total}<span class="track" aria-hidden="true"><span style:width={`${percent}%`}></span></span>{/if}
@@ -119,10 +122,18 @@
 	</section>
 {/if}
 
+{#if mainline.length}
 <section class="work-section" aria-label="Audiobooks in this series">
 	<div class="section-head"><h2>Audiobooks</h2><span class="small-note">In reading order</span></div>
 	<ul class="work-list">{#each mainline as work (work.id)}{@render workRow(work)}{/each}</ul>
 </section>
+{/if}
+{#if collections.length}
+	<section class="work-section" aria-label="Collections">
+		<div class="section-head"><h2>Collections</h2><span class="small-note">Tracked separately from individual books</span></div>
+		<ul class="work-list">{#each collections as work (work.id)}{@render workRow(work)}{/each}</ul>
+	</section>
+{/if}
 {#if extras.length}
 	<section class="work-section" aria-label="Side entries">
 		<div class="section-head"><h2>Side entries</h2><span class="small-note">Anthologies and shorts</span></div>

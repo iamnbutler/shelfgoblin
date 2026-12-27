@@ -18,6 +18,19 @@ calendar includes collections and dramatized recordings. A collection or
 a feed has no single book number. Preserve the listing ID for lookup and
 the original order in the underlying source.
 
+Version 1.5 recognizes explicit publisher packs, consecutive comma-separated
+volume lists and a matching range for a named trilogy or duology. A series
+name alone cannot prove a set. `groupSeries` accepts an optional fourth
+argument mapping a collection listing to its historical reading key. Only
+retained collections participate. Their `CatalogWork.collection` flag keeps
+the saved item outside mainline counts, even in a group with no individual
+volumes. `individualWorks` excludes collections from series rankings and
+last or next releases. The calendar can still show the set itself.
+Unrelated editions cannot inherit a collection's key or rating.
+An inspector series with saved sets includes `collectionListings` so its
+reader link still works even without individually listed books. The count
+does not confer a recording, link or release date on any individual book.
+
 ## Release evidence
 
 Version 1.1 adds optional per-recording proof to audio coverage. A producer

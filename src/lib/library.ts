@@ -249,7 +249,7 @@ export function setWorkRating(library: SeriesLibrary, series: CatalogSeries, wor
 /** Bulk action covers released audiobooks only. Announced volumes are left alone. */
 export function markSeriesRead(library: SeriesLibrary, series: CatalogSeries, at = new Date().toISOString(), now = new Date().toISOString()): SeriesLibrary {
 	let result = followSeries(library, series.id, true, now);
-	for (const work of series.works) if (workReleased(series, work, at) && workEntry(result, work)?.status !== 'read') result = setWorkStatus(result, series, work, 'read', now);
+	for (const work of series.works) if (!work.collection && workReleased(series, work, at) && workEntry(result, work)?.status !== 'read') result = setWorkStatus(result, series, work, 'read', now);
 	return result;
 }
 
@@ -307,7 +307,7 @@ export function seriesProgress(library: SeriesLibrary, series: CatalogSeries, no
 	const upcoming = mainline.filter((w) => release(w).state === 'scheduled').length;
 	const gaps = coverageCurrent ? [] : seriesGaps(series);
 	const mainlineIds = new Set(mainline.map((w) => w.id));
-	const side = series.works.filter((w) => !mainlineIds.has(w.id) && release(w).state === 'released');
+	const side = series.works.filter((w) => !w.collection && !mainlineIds.has(w.id) && release(w).state === 'released');
 	const sideRead = side.filter(isRead).length;
 
 	const unresolved = coverageCurrent
@@ -330,7 +330,7 @@ export function seriesProgress(library: SeriesLibrary, series: CatalogSeries, no
 		side: { read: sideRead, total: side.length }, sourceComplete: coverageCurrent, unresolved,
 		state: finished
 			? caughtUp ? 'caught-up' : 'caught-up-partial'
-			: read > 0 || savedOutsideTotal > 0 || series.works.some((w) => workEntry(library, w)?.status === 'reading') ? 'in-progress' : 'not-started'
+			: read > 0 || savedOutsideTotal > 0 || series.works.some((w) => !w.collection && workEntry(library, w)?.status === 'reading') ? 'in-progress' : 'not-started'
 	};
 }
 

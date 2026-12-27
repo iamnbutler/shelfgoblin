@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collapsePlaceholderDuplicates, defaultFilters, passesFilters, type CatalogBook, type ContentSignal } from './catalog.js';
-import { editionRelease, groupSeries, legacyWorkId, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
+import { editionRelease, groupSeries, individualWorks, nextAudioRelease, legacyWorkId, mainlineWorks, searchSeries, latestAudioRelease, matchingAudiobooks, resolveSeriesRef, seriesGaps, seriesStarter, seriesTitle, sideWorks, workRelease, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
 import { eligibleSeriesEntries, seriesEntry } from './recommendations.js';
 import { assessAudioCoverage, type AudioCoverage, type CoverageEdition } from './audio-coverage.js';
 import {
@@ -1149,5 +1149,54 @@ describe('retailer listings outside reviewed coverage', () => {
 	it('keeps the old shape readable and never promotes an unverified listing to a reviewed correction', () => {
 		expect(workRelease(s, s.works[0], when)).toMatchObject({ state: 'released', verified: false });
 		expect(workRelease(series, { ...w, verified: true, listingEvidence: [{ ...listing, observedAt: when }] }, when).state).toBe('unknown');
+	});
+});
+
+describe('historical collection reads', () => {
+	const pack = makeBook({ id: 'PAIR', title: 'Voyage: Publisher’s Pack', subtitle: 'Voyage, Book 1, 2', seriesNumber: null, edition: 'collection' });
+	const key = legacyWorkId(pack.seriesKey, 1, pack.title);
+	const retained = new Map([[pack.id, key]]);
+	const first = makeBook({ id: 'SOLO1', title: 'Voyage: The Shore', seriesNumber: 1 });
+	const second = makeBook({ id: 'SOLO2', title: 'Far Inland', seriesNumber: 2 });
+
+	it('retains a pack as its own reading identity, even without any individual releases', () => {
+		expect(groupSeries([pack])).toHaveLength(0);
+		const s = only(groupSeries([pack], [], new Map(), retained));
+		expect(mainlineWorks(s)).toEqual([]);
+		expect(s.works).toMatchObject([{ number: null, collection: true, id: key }]);
+		expect(sideWorks(s)).toEqual([]);
+		expect(individualWorks(s)).toEqual([]);
+		expect(latestAudioRelease(s, NOW)).toBeNull();
+		expect(nextAudioRelease(s, '2001-01-01')).toBeNull();
+		const listening = setWorkStatus(emptyLibrary(), s, s.works[0], 'reading', NOW);
+		expect(seriesProgress(listening, s, NOW).state).toBe('not-started');
+		expect(workEntry(listening, s.works[0])?.status).toBe('reading');
+		expect(seriesEntry(s, new Map([[pack.id, pack]]))).toBeNull();
+		expect(seriesProgress(emptyLibrary(), s, NOW)).toMatchObject({ total: 0, remaining: 0, caughtUp: false });
+		expect(markSeriesRead(emptyLibrary(), s, NOW).books).toEqual({});
+	});
+
+	it.each([true, false])('preserves a read and rating without transferring them to the first volume (pack first %s)', packFirst => {
+		const books = packFirst ? [pack, first, second] : [first, second, pack];
+		const old = only(groupSeries([{ ...pack, edition: 'audiobook', seriesNumber: 1 }]));
+		const saved = setWorkRating(emptyLibrary(), old, old.works[0], 4, NOW);
+		const s = only(groupSeries(books, [], new Map(), retained));
+		const byId = workIndex([s], books);
+		expect(s.works).toHaveLength(3);
+		expect(byId.get(key)?.work).toBe(byId.get(pack.id)?.work);
+		expect(byId.get(first.id)?.work.id).not.toBe(key);
+		expect(mainlineWorks(s).map(w => w.number)).toEqual([1, 2]);
+		const library = parseLibraryExport(libraryExport(saved), [s], new Map(books.map(b => [b.id, b])))!;
+		expect(workEntry(library, byId.get(pack.id)!.work)).toMatchObject({ status: 'read', rating: 4 });
+		expect(workEntry(library, byId.get(first.id)!.work)).toBeUndefined();
+		expect(seriesProgress(library, s, NOW)).toMatchObject({ read: 0, total: 2, remaining: 2 });
+		const all = markSeriesRead(emptyLibrary(), s, NOW);
+		expect(Object.keys(all.books)).toHaveLength(2);
+		expect(workEntry(all, byId.get(pack.id)!.work)).toBeUndefined();
+	});
+	it('rejects disputed historical keys instead of assigning a pack to an existing work', () => {
+		const other = { ...pack, id: 'PAIR2' };
+		expect(() => groupSeries([pack, other], [], new Map(), new Map([[pack.id, key], [other.id, key]]))).toThrow('Duplicate collection');
+		expect(() => groupSeries([pack, { ...first, workId: key }], [], new Map(), retained)).toThrow('collides');
 	});
 });

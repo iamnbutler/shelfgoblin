@@ -10,7 +10,7 @@
 		markReadThrough, parseLibrary, parseLibraryExport, parseSeriesLibrary, seriesProgress, setWorkRating, setWorkStatus, shelfLabels,
 		storageKeys, workEntry, type Library, type SeriesLibrary, type SeriesState, type ShelfStatus
 	} from '$lib/library';
-	import { editionRelease, groupSeries, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
+	import { editionRelease, groupSeries, individualWorks, latestAudioRelease, searchSeries, matchingAudiobooks, resolveSeriesRef, seriesPopularity, seriesStarter, seriesTitle, workIndex, workRelease, type CatalogSeries, type CatalogWork } from '$lib/series';
 	import { eligibleSeriesEntries, recommendSeries } from '$lib/recommendations';
 	import { isCalendarEdition } from '$lib/edition';
 	import { compareTitles } from '$lib/title-sort';
@@ -120,7 +120,7 @@
 
 	const sortSeries = (list: CatalogSeries[]) => [...list].sort((a, b) =>
 		sort === 'title' ? compareTitles(a.title, b.title) :
-		sort === 'volumes' ? b.works.length - a.works.length || seriesPopularity(b, bookIndex) - seriesPopularity(a, bookIndex) :
+		sort === 'volumes' ? individualWorks(b).length - individualWorks(a).length || seriesPopularity(b, bookIndex) - seriesPopularity(a, bookIndex) :
 		sort === 'new' ? (latestAudioRelease(b, today) ?? '').localeCompare(latestAudioRelease(a, today) ?? '') :
 		seriesPopularity(b, bookIndex) - seriesPopularity(a, bookIndex));
 	const indexSeries = $derived.by(() => {
@@ -250,18 +250,18 @@
 			save(setWorkStatus(library, hit.series, hit.work, status));
 			return announce(status ? `Saved as ${shelfLabels[status].toLowerCase()}` : 'Removed from your library');
 		}
-		// Full-cast, collection and unmatched editions are not mainline works, so follow the series
-		// instead. Clearing this control must never unfollow it — that is a series-level action.
+		// Editions without a reading identity can follow their parent series.
+		// Clearing this control must never unfollow it. That is a series-level action.
 		const parent = seriesOf(book);
 		if (!parent) return announce('This edition isn’t part of a series we track yet.');
 		if (!status) return announce(`${parent.title} is followed as a series. Open the series to stop following it.`);
 		save(followSeries(library, parent.id, true));
-		announce(`Following ${parent.title} · full-cast and collection editions are tracked through the series`);
+		announce(`Following ${parent.title} · this edition is tracked through the series`);
 	}
 	function saveBook(book: CatalogBook) { if (entryOf(book)) openBook(book); else setShelf(book, 'want'); }
 	function rateBook(book: CatalogBook, rating: number) {
 		const hit = works.get(book.id);
-		if (!hit) return announce('Only the numbered audiobooks in a series can be rated.');
+		if (!hit) return announce('This edition has no separate rating.');
 		save(setWorkRating(library, hit.series, hit.work, rating));
 	}
 	function setFilter(key: keyof ReaderFilters, value: boolean) {

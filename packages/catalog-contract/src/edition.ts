@@ -7,6 +7,8 @@ export interface EditionEvidence {
 	 * enough to identify a podcast, but the retailer's Podcast type is. */
 	contentType?: string | null;
 	contentDeliveryType?: string | null;
+	/** A literal range on the same product can corroborate an otherwise ambiguous trilogy title. */
+	seriesSequence?: string | null;
 }
 export type ExplicitEditionKind = 'collection' | 'dramatized' | 'podcast';
 
@@ -39,14 +41,32 @@ export function hasExplicitLaterVolume(evidence: EditionEvidence): boolean {
 	return explicitVolumeNumbers(evidence).some(number => number > 1);
 }
 
+function listedVolumes(text: string): boolean {
+	// Require the whole trailing list. A year, a thousands separator, "2nd edition"
+	// or multiple parts of one volume cannot become extra books.
+	const list = /\b(?:books?|volumes?|vols?\.?|novellas?)\s+#?([1-9]\d{0,2}(?:,\s+(?:(?:and|&)\s+)?[1-9]\d{0,2})+)\s*$/i.exec(text);
+	if (!list) return false;
+	const numbers = list[1].match(/\d+/g)!.map(Number);
+	return numbers.every((n, i) => !i || n === numbers[i - 1] + 1);
+}
+
+function rangedSet(evidence: EditionEvidence): boolean {
+	const span = /^([1-9]\d{0,2})\s*[-–—]\s*([1-9]\d{0,2})$/.exec(evidence.seriesSequence?.trim() ?? '');
+	if (!span) return false;
+	const length = Number(span[2]) - Number(span[1]) + 1;
+	return (length === 3 && /\btrilogy\s*$/i.test(evidence.title)) ||
+		(length === 2 && /\bduology\s*$/i.test(evidence.title));
+}
+
 /** Null means no explicit format label, not independently verified full audio.
  * A series name containing "Trilogy" and ordinary words such as "complete",
-	 * "collection", or "radio" are insufficient on their own. */
+ * "collection", or "radio" are insufficient on their own. */
 export function explicitEditionKind(evidence: EditionEvidence): ExplicitEditionKind | null {
 	if (/^podcast(?:parent|episode)?$/i.test(evidence.contentType?.trim() ?? '') ||
 		/^podcast(?:parent|episode)?$/i.test(evidence.contentDeliveryType?.trim() ?? '') ||
 		fields(evidence).some(text => /\bpodcasts?(?:\s+(?:series|feed))?\s*(?:\([^)]*\))?\s*$/i.test(text))) return 'podcast';
-	if (fields(evidence).some(text =>
+	if (rangedSet(evidence) || fields(evidence).some(text =>
+		listedVolumes(text) || /\bpublisher['’]s\s+pack(?:\s+(?:#|vol(?:ume)?\.?\s+)?[1-9]\d{0,2})?\s*$/i.test(text) ||
 		/\b(?:box(?:ed)?[ -]?set|omnibus|anthology|compilation)\b/i.test(text) ||
 		/\bbundle\s*(?:\([^)]*\))?\s*$/i.test(text) ||
 		/\b(?:complete|collected)\s+(?:(?:\d+|[a-z]+)[ -]+){0,3}(?:series|collection|saga|trilogy|duology|works|novels|stories)\b/i.test(text) ||

@@ -25,7 +25,9 @@
 	const siblings = $derived(series ? mainlineWorks(series).map((work) => ({ work, entry: workEntry(library, work), release: workRelease(series, work, now), book: books.get(work.bookId) })) : []);
 	const editionKind = $derived(listingEdition(book));
 	const volume = $derived(listingVolume(book));
-	const current = $derived(editionKind !== 'audiobook' ? null : series?.works.find((w) => w.id === book.id || w.bookId === book.id || w.editionIds.includes(book.id)) ?? null);
+	const current = $derived(series?.works.find((w) =>
+		(editionKind === 'audiobook' || (editionKind === 'collection' && (w.collection || book.edition === 'audiobook'))) &&
+		(w.id === book.id || w.bookId === book.id || w.editionIds.includes(book.id))) ?? null);
 	const firstRelease = $derived(series && current ? workRelease(series, current, now) : null);
 	const release = $derived(series && current ? editionRelease(series, current, book, now) : null);
 </script>
@@ -39,7 +41,7 @@
 			{:else if book.series}<p class="detail-series">{book.series}{volume != null ? ` · Book ${volume}` : ''}</p>{/if}
 			<p class="detail-rating"><span>★</span> <strong>{book.rating?.toFixed(2) ?? 'Not yet rated'}</strong> <small>{book.ratingCount.toLocaleString()} Audible ratings</small></p>
 			<label class="shelf-select">Your progress<select value={entry?.status ?? ''} onchange={(e) => onshelf(book, e.currentTarget.value as ShelfStatus | '')}><option value="">Not tracked</option>{#each Object.entries(shelfLabels) as [key, label] (key)}<option value={key}>{label}</option>{/each}</select></label>
-			{#if rateable && editionKind === 'audiobook'}<div class="your-rating"><span>Your rating</span>{#each [1,2,3,4,5] as value (value)}<button aria-label={`Rate ${value} ${value === 1 ? 'star' : 'stars'}`} class:filled={(entry?.rating ?? 0) >= value} onclick={() => onrating(book, entry?.rating === value ? 0 : value)}>★</button>{/each}</div>{:else}<p class="edition-note">{series ? 'Tracked through its series. ' : ''}Only numbered audiobooks carry their own progress and rating.</p>{/if}
+			{#if rateable && (editionKind === 'audiobook' || current)}<div class="your-rating"><span>Your rating</span>{#each [1,2,3,4,5] as value (value)}<button aria-label={`Rate ${value} ${value === 1 ? 'star' : 'stars'}`} class:filled={(entry?.rating ?? 0) >= value} onclick={() => onrating(book, entry?.rating === value ? 0 : value)}>★</button>{/each}</div>{:else}<p class="edition-note">{series ? 'Tracked through its series. ' : ''}This edition has no separate progress or rating.</p>{/if}
 		</div>
 	</div>
 	<div class="detail-body">

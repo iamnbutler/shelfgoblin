@@ -111,6 +111,8 @@ export interface SeriesHealth {
 	author: string;
 	workIds: string[];
 	knownWorks: number;
+	/** Whole sets with a public reading identity, counted separately from works. */
+	collectionListings?: number;
 	confirmedAudioWorks: number;
 	completeness: HealthScore;
 	evidenceQuality: HealthScore;

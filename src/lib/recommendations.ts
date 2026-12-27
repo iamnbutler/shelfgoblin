@@ -2,7 +2,7 @@ import {
 	bookPopularity, collapsePlaceholderDuplicates, defaultFilters, recommend,
 	type CatalogBook, type ReaderFilters, type Recommendation, type TasteWeights
 } from './catalog.js';
-import { workHasAudio, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
+import { individualWorks, workHasAudio, workIndex, type CatalogSeries, type CatalogWork } from './series.js';
 import { explicitEditionKind, hasExplicitLaterVolume } from './edition.js';
 import { buildSeriesContentIndex, passesDiscoveryFilters, type SeriesContentIndex } from './series-content.js';
 
@@ -32,8 +32,9 @@ export interface SeriesRecommendationOptions extends SeriesEntryOptions {
  * A genuinely unnumbered single-work series is also a usable starting point.
  * Do not use this gate to hide followed series from the reader's library. */
 export function seriesEntry(series: CatalogSeries, books: ReadonlyMap<string, CatalogBook>, options: SeriesEntryOptions = {}): SeriesEntry | null {
-	const numbered = series.works.some(work => work.number != null);
-	const work = numbered ? series.works.find(work => work.number === 1) : series.works.length === 1 ? series.works[0] : undefined;
+	const individual = individualWorks(series);
+	const numbered = individual.some(work => work.number != null);
+	const work = numbered ? individual.find(work => work.number === 1) : individual.length === 1 ? individual[0] : undefined;
 	if (!work || !workHasAudio(work)) return null;
 	// Legacy listings can omit the structured series number even while their title
 	// explicitly says "Volume 9". That is missing identity, not a standalone.

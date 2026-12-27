@@ -124,6 +124,8 @@ describe('public snapshot read boundary', () => {
 		{ ...report(), works: [{ ...work(), audio: { ...work().audio, listed: 'false' } }] },
 		{ ...report(), works: [work({ seriesId: 'not-in-snapshot' })] },
 		{ ...report(), works: [work(), work()] },
+		{ ...report(), series: [series({ collectionListings: -1 })] },
+		{ ...report(), series: [series({ collectionListings: 0.5 })] },
 		{ ...report(), series: [series(), series()] }
 	])('rejects incomplete or mismatched exports', (value) => {
 		expect(() => parseHealthSnapshot(value)).toThrow('unsupported or incomplete format');
@@ -167,6 +169,18 @@ describe('inspector rendering', () => {
 		expect(html).toContain('Evidence quality');
 		expect(html).toContain('/litrpg-hub/?view=series&amp;series=series');
 	});
+	it('opens a series with a collection while leaving its individual print book unlinked', () => {
+		const book = work({ formats: ['print'], flags: { ...work().flags, audiobook: false, audioVerified: false, audioDateVerified: false },
+			audio: { listed: false, state: 'none', releaseDate: null, retainedEditionCount: 0, confirmedEditionCount: 0 } });
+		const data = parseHealthSnapshot(report([book], [series({ collectionListings: 1, confirmedAudioWorks: 0 })]));
+		const html = render(SeriesInspector, { props: { series: data.series[0], works: data.works } }).body;
+		expect(html).toContain('1 separate collection listing');
+		expect(html).toContain('Series listings');
+		expect(html).toContain('Open in reader');
+		expect(html).toContain('No audio retained');
+		expect(html).not.toContain('Work listings');
+	});
+
 	it('shows links only for series and individual works with a listing', () => {
 		const noAudio = work({ id: 'no-audio', formats: ['print'], flags: { ...work().flags, audiobook: false },
 			audio: { state: 'none', releaseDate: null, retainedEditionCount: 0, confirmedEditionCount: 0 } });

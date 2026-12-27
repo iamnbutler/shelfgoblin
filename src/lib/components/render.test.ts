@@ -501,3 +501,35 @@ describe('catalog age', () => {
 		expect(footer('', '2026-02-30T10:00:00Z')).toBe('Median source check unknown');
 	});
 });
+
+it('keeps a pre-migration pack rating available while the reader and catalog roll out', () => {
+	const book = makeBook({ id: 'OLDSAVE', title: 'A Voyage: Publisher’s Pack', edition: 'audiobook', seriesNumber: 1 });
+	const books = bookMap([book]);
+	const series = groupSeries([book])[0];
+	const html = render(BookDetail, { props: {
+		book, series, books, library: emptyLibrary(), today: TODAY, now: NOW, rateable: true,
+		onclose: () => {}, onshelf: () => {}, onrating: () => {}, onlike: () => {}, onopen: () => {}, onseries: () => {}
+	} }).body;
+	expect(html).toContain('Your rating');
+});
+
+it('shows a retained pack under Collections, with its own read control and rating', () => {
+	const book = makeBook({ id: 'PACK1', title: 'A Voyage: Publisher’s Pack', edition: 'collection', seriesNumber: null });
+	const books = bookMap([book]);
+	const series = groupSeries([book], [], new Map(), new Map([[book.id, 'old-key']]))[0];
+	const library = setWorkStatus(emptyLibrary(), series, series.works[0], 'read', NOW);
+	const html = render(SeriesDetail, { props: {
+		series, books, library, progress: seriesProgress(library, series, NOW), today: TODAY, following: true,
+		onback: () => {}, onfollow: () => {}, onmarkall: () => {}, onwork: () => {}, onthrough: () => {}, onopenbook: () => {}, onlike: () => {}
+	} }).body;
+	expect(html).toContain('Tracked separately from individual books');
+	expect(html).toContain('Individual book progress unknown');
+	expect(html).toContain('aria-pressed="true"');
+	expect(html).not.toContain('In reading order');
+	const details = render(BookDetail, { props: {
+		book, series, books, library, today: TODAY, now: NOW,
+		onclose: () => {}, onshelf: () => {}, onrating: () => {}, onlike: () => {}, onopen: () => {}, onseries: () => {}
+	} }).body;
+	expect(details).toContain('Your rating');
+	expect(details).not.toContain('Book 1');
+});

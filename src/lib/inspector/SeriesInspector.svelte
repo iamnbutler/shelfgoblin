@@ -19,13 +19,15 @@
 
 <div class="detail-heading">
 	<h2>{series.title} <span>{series.author}</span></h2>
-	{#if works.some(hasListing)}
+	{#if works.some(hasListing) || series.collectionListings}
 		<a href={resolve(`/inspector/?view=listings&q=${encodeURIComponent(series.id)}`)}>Series listings <Icon name="arrow" size={14} /></a>
 		<a href={resolve(`/?view=series&series=${encodeURIComponent(series.id)}`)}>Open in reader <Icon name="arrow" size={14} /></a>
 	{/if}
 </div>
 <p class="totals">
-	{series.confirmedAudioWorks} of {works.length} works with verified audio · {missingWorks} with missing data ·
+	{series.confirmedAudioWorks} of {works.length} works with verified audio ·
+	{#if series.collectionListings}{series.collectionListings} separate collection {series.collectionListings === 1 ? 'listing' : 'listings'} · {/if}
+	{missingWorks} with missing data ·
 	Data completeness {percent(series.completeness)}% ({series.completeness.earned}/{series.completeness.possible}) ·
 	Evidence quality {percent(series.evidenceQuality)}% ({series.evidenceQuality.earned}/{series.evidenceQuality.possible})
 </p>
