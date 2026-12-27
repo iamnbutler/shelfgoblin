@@ -46,6 +46,20 @@ describe('safe processing summaries',()=>{
     expect(()=>stageSummary(input(151))).toThrow(/stage report/);
     expect(()=>stageSummary(input(8,5))).toThrow(/stage report/);
   });
+  it('counts catalog lookups independently from disabled individual review stages',()=>{
+    const normal=JSON.parse(receipt({},true).split('\n').at(-1)!);
+    const report=(attempted:number,completed=attempted)=>JSON.stringify({...normal,stages:{...normal.stages,
+      bibliography:{attempted,completed,errors:0,review:0,body:'PRIVATE'}}});
+    const summary=stageSummary(report(3));
+    expect(summary.markdown).toContain('Edition lookups | 3 | 3');
+    expect(summary.markdown).toContain('Review samples | 0 | 0 | 0 | 0 | Disabled');
+    expect(summary.markdown).not.toContain('PRIVATE');
+    expect(()=>stageSummary(report(4))).toThrow(/stage report/);
+    expect(()=>stageSummary(report(1,0))).toThrow(/stage report/);
+    normal.stages.readerAcquire.attempted=1;
+    expect(()=>stageSummary(report(0))).toThrow(/stage report/);
+    expect(stageSummary(JSON.stringify(normal)).markdown).toContain('Review samples | 1');
+  });
   it('escalates a complete batch of review holds but tolerates a single ambiguous record',()=>{
     expect(stageSummary(receipt({attempted:1,completed:0,errors:1,review:1})).degraded).toBe(false);
     const summary=stageSummary(receipt({attempted:10,completed:0,errors:10,review:10}));

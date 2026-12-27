@@ -122,6 +122,12 @@ retrying paid work. Publication also requires consistent generation timestamps,
 catalog totals, recording and library keys, and matching year, series, review
 and health projections.
 
+A scheduled run may check up to three registered first books for text editions.
+The summary counts completed lookups, including searches without a match.
+A lookup cannot confirm a recording or change a reader's progress. Automatic
+collection and analysis of individual comments are disabled. Existing reviewed
+summaries remain available.
+
 After primary work, a scheduled run may recheck overdue recordings already
 in the catalog. These optional checks require a healthy source and spare time.
 They start at eight checks a day and stop at 150, within the existing work
