@@ -109,7 +109,16 @@ and saves a private checkpoint before committing allowed public JSON. Private
 child logs stay on the ephemeral runner; raw evidence and test output are never
 uploaded as public artifacts. Checkpoint failure prevents public publication.
 Runner loss can still interrupt a checkpoint, so inspect a failed run before
-retrying paid work.
+retrying paid work. Publication also requires consistent generation timestamps,
+catalog totals, recording and library keys, and matching year, series, review
+and health projections.
+
+The run summary reports bounded stage counts and fixed stop reasons. A blocked
+source preserves the last accepted data. When a provider cannot authenticate,
+the worker stops paid processing and can still checkpoint and publish validated
+changes. The final stage check fails the run after deployment in this case.
+Check the stage summary and live verification before retrying. A stage alert
+alone does not call for another deployment.
 
 After a successful refresh creates a public catalog commit, the same workflow
 automatically deploys it to **https://shelfgobl.in/**. It verifies the worker's
@@ -124,8 +133,7 @@ Cloudflare accepted its deployment.
 `CLOUDFLARE_API_TOKEN` is provisioned as an encrypted Actions repository secret.
 It has Workers Scripts:Edit for the configured Cloudflare account and Workers
 Routes:Edit only for `shelfgobl.in`. It has no D1 or DNS-edit permission. The final step checks
-Cloudflare's token status and warns 45 days before expiry. The replacement
-credential is in the Dev vault as **Shelf Goblin Cloudflare Deploy 2027**.
+Cloudflare's token status and warns 45 days before expiry.
 Renew by **December 26, 2027** and replace the encrypted Actions secret.
 A developer's local Wrangler sign-in does not configure this CI credential.
 After deployment a credential-free step compares the live catalog, metadata

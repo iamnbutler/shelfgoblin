@@ -1,4 +1,5 @@
 import { appendFileSync, closeSync, openSync, readSync, statSync } from 'node:fs';
+import { stageSummary, failureNotice } from './catalog-result.mjs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -90,11 +91,20 @@ function summary(text) {
 
 /** @param {string | undefined} mode */
 function main(mode) {
+  if (mode === 'failure') {
+    let notice = failureNotice('');
+    try { notice = failureNotice(logTail(process.env.CATALOG_REFRESH_LOG ?? '')); } catch { /* Fixed message only. */ }
+    console.error('::error::' + notice + '.');
+    summary('**Refresh failed** ' + notice + '.');
+    return;
+  }
   const cwd = resolve(process.env.CATALOG_APP_ROOT ?? '.');
   checkOrigin(cwd);
   if (mode === 'receipt') {
     if (!process.env.CATALOG_REFRESH_LOG || !process.env.GITHUB_OUTPUT) throw new Error('Missing completion receipt paths.');
-    const receipt = parseWorkerResult(logTail(process.env.CATALOG_REFRESH_LOG));
+    const tail = logTail(process.env.CATALOG_REFRESH_LOG);
+    const receipt = parseWorkerResult(tail);
+    const stages = stageSummary(tail);
     const headSha = git(cwd, ['rev-parse', 'HEAD']).trim();
     const baseSha = process.env.CATALOG_BASE_SHA ?? '';
     const result = validatePublication({ ...receipt, baseSha, headSha,
@@ -102,11 +112,14 @@ function main(mode) {
       parentShas: git(cwd, ['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(' ').slice(1),
       changedPaths: receipt.publicCommit ? git(cwd, ['diff', '--name-only', '-z', baseSha, headSha]).split('\0').filter(Boolean) : [],
       remoteSha: receipt.publicCommit ? remoteMain(cwd) : '' });
-    appendFileSync(process.env.GITHUB_OUTPUT, `published=${result.published}\nsha=${result.sha}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `published=${result.published}\nsha=${result.sha}\ndegraded=${stages.degraded}\n`);
+    summary(stages.markdown);
+    console.log(stages.markdown);
+    for (const warning of stages.warnings) console.log('::warning::' + warning);
     summary(result.published
-      ? `Private checkpoint confirmed; public catalog commit verified: [${result.sha}](https://github.com/${REPOSITORY}/commit/${result.sha}). Cloudflare deployment is pending its separate checks.`
-      : 'Private checkpoint confirmed. Public catalog unchanged; no deployment needed.');
-    console.log(result.published ? 'Private checkpoint and public catalog commit verified.' : 'Private checkpoint verified; public catalog unchanged.');
+      ? `Private checkpoint confirmed. Verified public catalog commit [${result.sha}](https://github.com/${REPOSITORY}/commit/${result.sha}). Cloudflare deployment is pending its separate checks.`
+      : 'Private checkpoint confirmed. The public catalog is unchanged.');
+    console.log(result.published ? 'Private checkpoint and public catalog commit verified.' : 'Private checkpoint verified. The public catalog is unchanged.');
   } else if (mode === 'guard') {
     if (!deploymentAllowed(new Date(), process.env)) throw new Error('Outside deployment window.');
     const sha = process.env.CATALOG_DEPLOY_SHA ?? '';

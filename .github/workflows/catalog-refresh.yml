@@ -101,6 +101,7 @@ jobs:
       contents: write
     outputs:
       published: ${{ steps.publication.outputs.published }}
+      degraded: ${{ steps.publication.outputs.degraded }}
       sha: ${{ steps.publication.outputs.sha }}
     steps:
       - name: Check the UTC run window
@@ -180,7 +181,7 @@ jobs:
         # Capture the whole entrypoint, including those failures, on the runner.
         run: |
           if ! node --import tsx scripts/backend/automation/worker.ts > "$RUNNER_TEMP/catalog-refresh.log" 2>&1; then
-            echo 'Catalog refresh failed. Inspect the private checkpoint before retrying paid work; private output is not published.'
+            CATALOG_REFRESH_LOG="$RUNNER_TEMP/catalog-refresh.log" node ../app/scripts/catalog-deploy.mjs failure
             exit 1
           fi
           echo 'Catalog refresh finished and private progress was checkpointed.'
@@ -206,6 +207,12 @@ jobs:
         env:
           CATALOG_BASE_SHA: ${{ steps.app_base.outputs.sha }}
           CATALOG_REFRESH_LOG: ${{ runner.temp }}/catalog-refresh.log
+
+      - name: Flag interrupted stages when the catalog is unchanged
+        if: steps.publication.outputs.published == 'false' && steps.publication.outputs.degraded == 'true'
+        run: |
+          echo '::error::A catalog stage needs attention. Check the bounded stage summary.'
+          exit 1
 
   # A GITHUB_TOKEN push does not trigger ordinary push CI. Validate and deploy here,
   # on a fresh runner containing only the exact public commit, with no private checkout.
@@ -292,3 +299,9 @@ jobs:
         run: node scripts/catalog-live.mjs snapshot
         env:
           CATALOG_DEPLOY_SHA: ${{ needs.refresh.outputs.sha }}
+
+      - name: Flag interrupted stages after checking the live reader
+        if: needs.refresh.outputs.degraded == 'true'
+        run: |
+          echo '::error::A catalog stage needs attention. See the refresh summary before retrying.'
+          exit 1

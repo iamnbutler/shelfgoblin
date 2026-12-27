@@ -1,0 +1,59 @@
+/** Only bounded counters and a closed set of states may cross the runner boundary. */
+const stages = /** @type {const} */ ([
+  ['discovery', 'Publisher indexes', 2], ['sources', 'Publisher and author pages', 25],
+  ['audio', 'Recording checks', 25], ['extract', 'Description extraction', 10],
+  ['assess', 'Metadata assessment', 10], ['cover', 'Cover checks', 6],
+  ['readerAcquire', 'Review samples', 3], ['readerEnrich', 'Reader analysis', 6]
+]);
+const signals = new Map([
+  ['authentication', 'Authentication failed'], ['configuration', 'Configuration missing or unavailable'],
+  ['rate-limit', 'Rate limited'], ['interrupted', 'Interrupted'], ['source-blocked', 'Source blocked']
+]);
+const failures = new Map([
+  ['access', 'Worker access unavailable'], ['window', 'Outside the catalog run window'],
+  ['restore', 'Private backup could not be restored or verified'],
+  ['preflight', 'Checkout or checkpoint preflight failed'],
+  ['work', 'Processing stopped. Private progress was checkpointed'],
+  ['export', 'Export or consistency checks failed. Private progress was checkpointed'],
+  ['checkpoint', 'Private checkpoint could not be confirmed. Review it before retrying paid work'],
+  ['publication', 'Publication could not be confirmed. Check public main before retrying']
+]);
+
+/** @param {string} tail */
+export function failureNotice(tail) {
+  try {
+    const result = JSON.parse(tail.trimEnd().split('\n').at(-1) ?? '');
+    if (result?.ok === false && failures.has(result.phase)) return failures.get(result.phase);
+  } catch { /* Never interpolate the exception or the captured log. */ }
+  return 'Catalog processing failed. Check the private checkpoint before retrying paid work';
+}
+
+/** @param {string} tail */
+export function stageSummary(tail) {
+  const invalid = () => new Error('Missing or invalid stage report.');
+  let result;
+  try { result = JSON.parse(tail.trimEnd().split('\n').at(-1) ?? ''); } catch { throw invalid(); }
+  if (result?.ok !== true || result.privateCheckpoint !== true || typeof result.noEnrich !== 'boolean') throw invalid();
+  const lines = [result.noEnrich ? 'Paid enrichment was disabled.' : 'Paid enrichment was enabled.',
+    '', '| Stage | Attempts | Completed | Errors | Review | Status |', '|---|---:|---:|---:|---:|---|'];
+  const warnings = [];
+  let degraded = false;
+  for (const [key, label, limit] of stages) {
+    const stage = result.stages?.[key];
+    if (!stage) throw invalid();
+    const { attempted, completed, errors, review, stopped } = stage;
+    const paid = ['extract', 'assess', 'cover', 'readerEnrich'].includes(key);
+    if (![attempted, completed, errors, review].every(n => Number.isSafeInteger(n) && n >= 0 && n <= limit)
+      || completed + errors > attempted || (key === 'discovery' ? completed + errors + review > attempted : review > errors)
+      || (stopped !== undefined && !signals.has(stopped)) || (paid && result.noEnrich && attempted > 0)) throw invalid();
+    const outage = attempted > 0 && !completed && errors > review;
+    const status = signals.get(stopped) ?? (outage ? 'No successful attempts' : paid && result.noEnrich ? 'Disabled'
+      : !attempted ? 'No attempts' : review || errors ? 'Partial' : 'OK');
+    lines.push(`| ${label} | ${attempted} | ${completed} | ${errors} | ${review} | ${status} |`);
+    if (stopped || outage) warnings.push(`${label} — ${status}`);
+    if (['authentication', 'configuration', 'interrupted'].includes(stopped)
+      || (paid && (stopped === 'rate-limit' || outage)) || ((key === 'audio' || key === 'sources') && outage)) degraded = true;
+  }
+  if (degraded) lines.push('', 'A required stage needs attention. Validated data may still be deployed safely.');
+  return { degraded, warnings, markdown: lines.join('\n') };
+}
