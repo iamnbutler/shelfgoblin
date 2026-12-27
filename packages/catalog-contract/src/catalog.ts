@@ -73,6 +73,10 @@ export interface CatalogBook {
 	/** Whether the exact listing and artwork have been evaluated together.
 	 * A completed check can still be inconclusive or report a warning. */
 	marketingChecked?: boolean;
+	/** Matched recording metadata and a relevant store category. Catalog
+	 * support also requires a publisher represented by reviewed openings.
+	 * Neither value establishes content, literary quality or a safe cover. */
+	listingSupport?: 'category' | 'catalog';
 	/** A store's audience restriction or explicit catalog category. It makes
 	 * no claim about any scenes, relationships or literary merit. */
 	retailerAudience?: 'adult' | 'erotica';

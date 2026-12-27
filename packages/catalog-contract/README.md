@@ -67,9 +67,17 @@ every retained audio work. Neither presence nor a link establishes a release.
 
 The `discovery` entry point selects the canonical opening work and eligible
 edition before ranking. Catalog mode allows broader browsing and direct search.
-Feed mode selects verified, reviewed openings or listings with a matching cover
-observation, a clear genre match and a coherent description assessment. Genre
-labels can help prioritize a check. They do not qualify an opening on their own.
+Feed mode includes verified, reviewed openings and assessed listings with a
+matching cover observation, a clear genre match and a coherent description
+assessment. An exact recording without an assessment can also qualify when
+`listingSupport` confirms a relevant fiction category, consistent release,
+cast and format. This requires a completed check of the exact cover and
+listing, or `catalog` support plus an explicit genre declaration and no
+contrary artwork evidence. A matching release observation on or after the
+release day is mandatory. The producer recalculates support per export.
+Neither a publisher credit, a genre label nor popularity qualifies a book
+on its own. The field leaves content, evidence and reading history intact.
+
 Recommendations default to feed mode. Both respect content preferences. Use the selected book for display
 and the original series for the library and reading progress.
 

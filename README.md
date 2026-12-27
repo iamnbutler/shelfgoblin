@@ -31,13 +31,14 @@ across devices; browsing and a guest library also work without an account.
 
 ### Browsing and search
 
-The default grid and Similar promote series with a verified opening and
-catalog curation or reviewed features. Other openings need matching cover
-evidence and a positive genre and listing assessment, or a current cover
-check and an explicit genre label on a substantial listing. A historical
-cover check cannot establish the absence of adult content. Strong listing
-warnings keep a book out of the default grid. Popularity only orders the
-eligible results.
+The default grid and Similar select the opening recording before ranking.
+Curated or reviewed openings and assessed listings with matching cover
+evidence can qualify. For other listings the app requires a recorded release,
+a complete listing, a matched fiction category and either a completed check
+of the exact artwork and listing or an explicit genre declaration backed by
+a publisher represented in reviewed series. A conflicting assessment,
+outstanding marketing check or content warning blocks that additional path.
+An unassessed cover remains unknown. Popularity only orders eligible results.
 
 Search includes the wider catalog. **Filters → Include unscreened series**
 also opens it for browsing during this visit. Both paths still respect

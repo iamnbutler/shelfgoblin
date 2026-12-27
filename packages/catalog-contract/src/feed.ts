@@ -21,18 +21,24 @@ export function fitsFeed(series: CatalogSeries, work: CatalogWork, book: Catalog
 	if (filters.hideSexualized && (cover?.level === 'sexualized' || cover?.level === 'explicit')) return false;
 	if (work.verified && (series.curated || reviewedFeatures(book)?.size)) return true;
 
-	// Broader listings need independent genre evidence and an assessment of
-	// this artwork. A historical observation cannot clear a content warning.
-	// Older snapshots did not provide a completion flag. An explicit partial
-	// result cannot qualify while a separate marketing check is outstanding.
-	if (book.marketingChecked === false) return false;
-	if (!book.narrator?.trim() || !book.description.trim() || !cover ||
-		cover.level !== 'none' || !(cover.confidence >= 0.8) || cover.signal.verdict !== 'absent') return false;
-	return hasFeedAssessment(book);
+	// Respect an unfinished marketing check on either admission path.
+	if (book.marketingChecked === false || !book.narrator?.trim() || !book.description.trim()) return false;
+	const matchingArt = !!cover && cover.level === 'none' && cover.confidence >= 0.8 && cover.signal.verdict === 'absent';
+	if (book.assessment) return matchingArt && hasFeedAssessment(book);
+
+	// Never use catalog support to override a weak or conflicting observation.
+	if (book.coverAssessment && (!matchingArt || book.marketingChecked !== true)) return false;
+	if (!book.listingSupport || book.scope !== 'indexed' || !book.coverUrl || book.retailerAudience ||
+		book.issues.length || book.description.trim().length < 100 || !(book.runtimeMinutes && book.runtimeMinutes >= 120) ||
+		Object.values(book.content).some(signal => signal.verdict === 'present')) return false;
+	const receipts = work.listingEvidence?.filter(item => item.editionId === book.id);
+	if (!book.releaseDate || receipts?.length !== 1 || receipts[0].releaseDate !== book.releaseDate ||
+		!Number.isFinite(Date.parse(receipts[0].observedAt)) || receipts[0].observedAt.slice(0, 10) < book.releaseDate) return false;
+	if (matchingArt && book.marketingChecked === true) return true;
+	return book.listingSupport === 'catalog' && hasGenreDeclaration(book);
 }
 
-/** A label can prioritize a check. Genre and listing quality both need an
- * actual assessment before an unreviewed opening can enter the feed. */
+/** Model-based admission requires positive assessments for genre and listing quality. */
 export function hasFeedAssessment(book: CatalogBook): boolean {
 	const genre = book.assessment?.genre, quality = book.content.quality;
 	return !!genre && (genre.value === 'litrpg' || genre.value === 'progression') && genre.confidence >= 0.8 &&
@@ -42,6 +48,6 @@ export function hasFeedAssessment(book: CatalogBook): boolean {
 /** Prioritize explicit genre labels on substantial listings for review.
  * Leave general words like "crafting", "system" and "dungeon" out. */
 export function hasGenreDeclaration(book: Pick<CatalogBook, 'title' | 'subtitle' | 'series' | 'description'>): boolean {
-	return book.description.trim().length >= 100 && /\b(?:lit[ -]?rpg|gamelit|progression fantasy|isekai|xianxia|wuxia|dungeon core)\b/i
+	return book.description.trim().length >= 100 && /\b(?:lit[ -]?rpg|game[ -]?lit|progression fantasy|isekai|xianxia|wuxia|dungeon core|system apocalypse|cultivation (?:novel|fantasy|adventure|saga))\b/i
 		.test([book.title, book.subtitle, book.series].join(' '));
 }

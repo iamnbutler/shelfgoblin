@@ -377,6 +377,54 @@ describe('default discovery and the broader catalog', () => {
 			expect(feedEntry(entry(held),index(held))).toBeNull();
 		}
 	});
+	const backed = (override: Partial<CatalogBook> = {}) => book({
+		listingSupport: 'catalog', subtitle: 'A LitRPG Adventure',
+		description: 'A farming village wakes up inside the game. One artisan must rebuild the town before the guild returns to collect its tax.',
+		...override
+	});
+	const recorded = (b: CatalogBook) => {
+		const s = entry(b);
+		s.works[0].listingEvidence = [{ editionId: b.id, releaseDate: b.releaseDate, observedAt: '2026-01-02T00:00:00Z' }];
+		return s;
+	};
+	it('can surface an exact recording from a supported catalog without a model or ratings', () => {
+		const b = backed({ rating: null, ratingCount: 0 });
+		const s = recorded(b);
+		expect(feedEntry(s,index(b))?.book).toBe(b);
+		expect(recommendSeries(seed(),[s],index(b))[0]?.book).toBe(b);
+		expect(b.content.harem.verdict).toBe('unknown');
+		expect(b.content.quality.verdict).toBe('unknown');
+		expect(b.coverAssessment).toBeUndefined();
+	});
+	it('requires a completed, exact artwork and listing check for category support alone', () => {
+		const b = backed({ listingSupport:'category' });
+		const ok = checked({ ...b, marketingChecked:true });
+		expect(feedEntry(recorded(ok),index(ok))?.book).toBe(ok);
+		for (const v of [b,checked(b),{...ok,marketingChecked:false},{...ok,coverUrl:'https://example.com/changed.jpg'}]) {
+			expect(feedEntry(recorded(v),index(v))).toBeNull();
+		}
+	});
+	it('never transfers positive listing evidence between performances or preorders', () => {
+		const b = backed(), s = recorded(b), proof = s.works[0].listingEvidence![0];
+		for (const claims of [[],[{...proof,editionId:'ALT'}],[{...proof,releaseDate:'2026-01-01'}],
+			[{...proof,observedAt:'2024-12-01T12:00:00Z'}],[proof,proof]]) {
+			s.works[0].listingEvidence = claims;
+			expect(feedEntry(s,index(b))).toBeNull();
+		}
+	});
+	it('keeps content, scope, completeness and conflicting assessments ahead of additional evidence', () => {
+		const b = backed();
+		const warning = checked({...b, marketingChecked:true});
+		warning.coverAssessment!.level = 'suggestive';
+		const conflict = assessed(b);
+		conflict.assessment!.genre!.value = 'unrelated';
+		for(const v of [backed({subtitle:''}),backed({scope:'review'}),backed({retailerAudience:'adult'}),
+			backed({narrator:null}),backed({runtimeMinutes:null}),backed({coverUrl:null}),backed({issues:['Check the release']}),
+			backed({description:'Very short'}),flagged(b,'quality'),flagged(b,'harem'),flagged(b,'explicit'),
+			flagged(b,'aiNarration'),flagged(b,'sexualized'),backed({marketingChecked:false}),warning,conflict]) {
+			expect(feedEntry(recorded(v),index(v))).toBeNull();
+		}
+	});
 	it('keeps low-confidence warnings out of recommendations without mislabelling the work', () => {
 		const b = flagged(book(),'harem');
 		b.content.harem.confidence = 0.64;
