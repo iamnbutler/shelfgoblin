@@ -212,9 +212,25 @@ Routes:Edit only for `shelfgobl.in`. It has no D1 or DNS-edit permission. The fi
 Cloudflare's token status and warns 45 days before expiry.
 Renew by **December 26, 2027** and replace the encrypted Actions secret.
 A developer's local Wrangler sign-in does not configure this CI credential.
-After deployment a credential-free step compares the live catalog, metadata
-and health files byte for byte with the verified commit. If this step fails,
-check propagation and the deployed version before deciding whether to retry.
+
+After Cloudflare accepts the deployment, a credential-free step checks the
+checkout against the verified commit. One attempt must receive HTTP 200 and
+match the exact bytes of `meta.json`, `catalog.json` and `health.json`.
+Each retry starts over with a fresh query string. Redirects are rejected.
+Up to nine attempts share 100 seconds, including waits and response bodies.
+Each request gets at most 15 seconds. This leaves 20 seconds of the two-minute
+step for startup and reporting.
+
+Each failed attempt records the file, attempt number, HTTP status class,
+reason and elapsed time. A transport failure can occur before any status is
+available. A failed check leaves the deployment unconfirmed. Check the
+deployed version and run the following read-only check from a clean checkout
+of the exact published commit. It needs no credentials and starts no refresh
+or deployment.
+
+```sh
+CATALOG_DEPLOY_SHA="$(git rev-parse HEAD)" node scripts/catalog-live.mjs snapshot
+```
 
 Deployment reserves a fresh 15-minute window after runner delays and rechecks a
 five-minute reserve immediately before deploying. A late job is deferred; if
